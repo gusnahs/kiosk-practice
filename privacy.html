@@ -120,7 +120,7 @@
   <main class="doc">
     <div data-i="head">
       <h1>개인정보처리방침</h1>
-      <p class="date">시행일: 2026년 11월 19일</p>
+      <p class="date">시행일: 2026년 11월 26일</p>
       <p class="lead">
         한국 키오스크 연습(<a href="https://kioskpractice.kr/">https://kioskpractice.kr/</a>, 이하 ‘이 사이트’)은
         「개인정보 보호법」을 지키며, 이용자가 안심하고 연습할 수 있도록 다음과 같이 개인정보처리방침을 둡니다.
@@ -239,9 +239,10 @@
       <table>
         <tbody>
           <tr><th scope="row">보호책임자</th><td>한국 키오스크 연습 운영자</td></tr>
-          <tr><th scope="row">문의처</th><td><a href="https://github.com/gusnahs/kiosk-practice/issues" target="_blank" rel="noopener">GitHub 문의 게시판</a></td></tr>
+          <tr><th scope="row">문의처</th><td><a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener">네이버 블로그 문의 글</a> (댓글로 남겨 주세요)<br>외국어 문의: <a href="https://github.com/gusnahs/kiosk-practice/issues" target="_blank" rel="noopener">GitHub 문의 게시판</a></td></tr>
         </tbody>
       </table>
+      <p class="note">문의 글과 댓글은 네이버나 GitHub에 저장되고, 그 회사의 개인정보 처리방침이 적용됩니다. 운영자는 답을 드리는 데만 보며 따로 모아 두지 않습니다. 주민등록번호, 전화번호 같은 개인정보는 적지 말아 주세요.</p>
     </section>
 
     <section id="s10" aria-labelledby="h1-10" data-i="s10">
@@ -257,7 +258,7 @@
 
     <section id="s11" aria-labelledby="h1-11" data-i="s11">
       <h2 id="h1-11">11. 처리방침의 변경</h2>
-      <p>이 방침은 2026년 11월 19일부터 적용합니다. 내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+      <p>이 방침은 2026년 11월 26일부터 적용합니다. 내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
     </section>
   </main>
 
@@ -273,6 +274,7 @@ const SITE_LINK = '<a href="https://kioskpractice.kr/">https://kioskpractice.kr/
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const GH_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 const GH_ISSUES = 'https://github.com/gusnahs/kiosk-practice/issues';
+const NAVER_BLOG = 'https://blog.naver.com/goooomji/224492974990';
 const AGENCIES = names => `<ul>
         <li>${names[0]}: 1833-6972 (${ext('https://www.kopico.go.kr', 'www.kopico.go.kr')})</li>
         <li>${names[1]}: 118 (${ext('https://privacy.kisa.or.kr', 'privacy.kisa.or.kr')})</li>
@@ -290,7 +292,7 @@ const I18N = {
     tocLabel: 'Contents',
     notice: 'This English text is a translation for your convenience. If it differs from the Korean original, the Korean version applies.',
     head: `<h1>Privacy Policy</h1>
-      <p class="date">Effective date: November 19, 2026</p>
+      <p class="date">Effective date: November 26, 2026</p>
       <p class="lead">Korea Kiosk Practice (${SITE_LINK}, “this site”) complies with Korea's Personal Information Protection Act and sets out the following privacy policy so that you can practice with peace of mind.</p>`,
     summary: `<h2>In short</h2>
       <ul>
@@ -344,12 +346,13 @@ const I18N = {
         <li>The site is served only over an encrypted connection (HTTPS).</li>
       </ul>`,
     s9: `<h2 id="h1-9">9. Privacy officer and contact</h2>
-      ${rows([['Privacy officer', 'Operator of Korea Kiosk Practice'], ['Contact', ext(GH_ISSUES, 'GitHub feedback board')]])}`,
+      ${rows([['Privacy officer', 'Operator of Korea Kiosk Practice'], ['Contact', `${ext(GH_ISSUES, 'GitHub feedback board')}<br>In Korean: ${ext(NAVER_BLOG, 'comments on our Naver blog post')}`]])}
+      <p class="note">Posts and comments are stored by Naver or GitHub, and their privacy policies apply. The operator reads them only to answer you and does not collect them separately. Please do not write personal information such as ID or phone numbers.</p>`,
     s10: `<h2 id="h1-10">10. Help with privacy violations</h2>
       <p>If you need advice or help with a privacy violation, you can contact the following Korean agencies.</p>
       ${AGENCIES(['Personal Information Dispute Mediation Committee', 'Personal Information Infringement Report Center', "Supreme Prosecutors' Office", 'Korean National Police Agency'])}`,
     s11: `<h2 id="h1-11">11. Changes to this policy</h2>
-      <p>This policy applies from November 19, 2026. If it changes, we will announce it on this page together with the effective date.</p>`,
+      <p>This policy applies from November 26, 2026. If it changes, we will announce it on this page together with the effective date.</p>`,
   },
   ja: {
     title: 'プライバシーポリシー · 韓国キオスク練習',
@@ -358,7 +361,7 @@ const I18N = {
     tocLabel: '目次',
     notice: 'この日本語の文章は参考のための翻訳です。韓国語の原文と違いがある場合は、韓国語版が優先されます。',
     head: `<h1>プライバシーポリシー</h1>
-      <p class="date">施行日:2026年11月19日</p>
+      <p class="date">施行日:2026年11月26日</p>
       <p class="lead">韓国キオスク練習(${SITE_LINK}、以下「本サイト」)は、韓国の「個人情報保護法」を守り、利用者が安心して練習できるよう、次のとおりプライバシーポリシーを定めます。</p>`,
     summary: `<h2>かんたんにまとめると</h2>
       <ul>
@@ -412,12 +415,13 @@ const I18N = {
         <li>サイトは暗号化された接続(HTTPS)でのみ提供しています。</li>
       </ul>`,
     s9: `<h2 id="h1-9">9. 個人情報保護責任者とお問い合わせ</h2>
-      ${rows([['保護責任者', '韓国キオスク練習の運営者'], ['お問い合わせ先', ext(GH_ISSUES, 'GitHubのお問い合わせ掲示板')]])}`,
+      ${rows([['保護責任者', '韓国キオスク練習の運営者'], ['お問い合わせ先', `${ext(GH_ISSUES, 'GitHubのお問い合わせ掲示板')}<br>韓国語の場合: ${ext(NAVER_BLOG, 'NAVERブログのお問い合わせ記事(コメント)')}`]])}
+      <p class="note">書き込みやコメントはNAVERまたはGitHubに保存され、各社のプライバシーポリシーが適用されます。運営者は回答のためにだけ読み、別に集めることはありません。身分証番号や電話番号などの個人情報は書かないでください。</p>`,
     s10: `<h2 id="h1-10">10. 権利侵害の救済方法</h2>
       <p>個人情報の侵害について相談や助けが必要な場合は、次の韓国の機関に問い合わせることができます。</p>
       ${AGENCIES(['個人情報紛争調停委員会', '個人情報侵害申告センター', '大検察庁', '警察庁'])}`,
     s11: `<h2 id="h1-11">11. ポリシーの変更</h2>
-      <p>このポリシーは2026年11月19日から適用します。内容が変わる場合は、施行日とともにこのページでお知らせします。</p>`,
+      <p>このポリシーは2026年11月26日から適用します。内容が変わる場合は、施行日とともにこのページでお知らせします。</p>`,
   },
   'zh-Hans': {
     title: '隐私政策 · 韩国自助机练习',
@@ -426,7 +430,7 @@ const I18N = {
     tocLabel: '目录',
     notice: '本中文内容是为方便阅读而提供的翻译。如与韩语原文有出入,以韩语版本为准。',
     head: `<h1>隐私政策</h1>
-      <p class="date">生效日期:2026年11月19日</p>
+      <p class="date">生效日期:2026年11月26日</p>
       <p class="lead">韩国自助机练习(${SITE_LINK},以下简称“本网站”)遵守韩国《个人信息保护法》,为了让用户安心练习,制定以下隐私政策。</p>`,
     summary: `<h2>简单来说</h2>
       <ul>
@@ -480,12 +484,13 @@ const I18N = {
         <li>网站只通过加密连接(HTTPS)提供。</li>
       </ul>`,
     s9: `<h2 id="h1-9">9. 个人信息保护负责人和联系方式</h2>
-      ${rows([['保护负责人', '韩国自助机练习运营者'], ['联系方式', ext(GH_ISSUES, 'GitHub 留言板')]])}`,
+      ${rows([['保护负责人', '韩国自助机练习运营者'], ['联系方式', `${ext(GH_ISSUES, 'GitHub 留言板')}<br>韩语咨询: ${ext(NAVER_BLOG, 'NAVER 博客咨询文章(评论)')}`]])}
+      <p class="note">留言和评论保存在 NAVER 或 GitHub,适用各公司的隐私政策。运营者只为回复而阅读,不会另外收集。请不要填写身份证号码、电话号码等个人信息。</p>`,
     s10: `<h2 id="h1-10">10. 权益受侵害时的救济方法</h2>
       <p>如因个人信息受到侵害需要咨询或帮助,可以联系以下韩国机构。</p>
       ${AGENCIES(['个人信息纠纷调解委员会', '个人信息侵害举报中心', '大检察厅', '警察厅'])}`,
     s11: `<h2 id="h1-11">11. 政策的变更</h2>
-      <p>本政策自2026年11月19日起适用。内容如有变更,将连同生效日期在本页面公布。</p>`,
+      <p>本政策自2026年11月26日起适用。内容如有变更,将连同生效日期在本页面公布。</p>`,
   },
   'zh-Hant': {
     title: '隱私權政策 · 韓國自助機練習',
@@ -494,7 +499,7 @@ const I18N = {
     tocLabel: '目錄',
     notice: '本中文內容是為方便閱讀而提供的翻譯。如與韓文原文有出入,以韓文版本為準。',
     head: `<h1>隱私權政策</h1>
-      <p class="date">生效日期:2026年11月19日</p>
+      <p class="date">生效日期:2026年11月26日</p>
       <p class="lead">韓國自助機練習(${SITE_LINK},以下簡稱「本網站」)遵守韓國《個人資料保護法》,為了讓使用者安心練習,訂定以下隱私權政策。</p>`,
     summary: `<h2>簡單來說</h2>
       <ul>
@@ -548,12 +553,13 @@ const I18N = {
         <li>網站只透過加密連線(HTTPS)提供。</li>
       </ul>`,
     s9: `<h2 id="h1-9">9. 個人資料保護負責人與聯絡方式</h2>
-      ${rows([['保護負責人', '韓國自助機練習經營者'], ['聯絡方式', ext(GH_ISSUES, 'GitHub 留言板')]])}`,
+      ${rows([['保護負責人', '韓國自助機練習經營者'], ['聯絡方式', `${ext(GH_ISSUES, 'GitHub 留言板')}<br>韓文詢問: ${ext(NAVER_BLOG, 'NAVER 部落格詢問文章(留言)')}`]])}
+      <p class="note">留言和評論儲存在 NAVER 或 GitHub,適用各公司的隱私權政策。經營者只為回覆而閱讀,不會另外蒐集。請不要填寫身分證號碼、電話號碼等個人資料。</p>`,
     s10: `<h2 id="h1-10">10. 權益受侵害時的救濟方法</h2>
       <p>如因個人資料受到侵害需要諮詢或協助,可以聯絡以下韓國機關。</p>
       ${AGENCIES(['個人資料糾紛調解委員會', '個人資料侵害申報中心', '大檢察廳', '警察廳'])}`,
     s11: `<h2 id="h1-11">11. 政策的變更</h2>
-      <p>本政策自2026年11月19日起適用。內容如有變更,將連同生效日期在本頁面公告。</p>`,
+      <p>本政策自2026年11月26日起適用。內容如有變更,將連同生效日期在本頁面公告。</p>`,
   },
 };
 
