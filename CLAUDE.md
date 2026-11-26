@@ -167,7 +167,8 @@ settings.json에 hooks를 등록한다. "매번 X 할 때마다 Y 해줘" 같은
   - 저장소: https://github.com/gusnahs/kiosk-practice (공개, `main` 브랜치의 루트를 그대로 서비스)
   - 사이트 주소: https://kioskpractice.kr/ (예전 주소 https://gusnahs.github.io/kiosk-practice/ 로 들어와도 새 주소로 넘어간다)
   - 도메인: `kioskpractice.kr`(가비아에서 구입·DNS 관리). 가비아 DNS에 A 레코드 4개(`@` → 185.199.108.153·109.153·110.153·111.153)와 CNAME(`www` → `gusnahs.github.io.`)를 넣어 두었다. 저장소 루트의 `CNAME` 파일(내용 `kioskpractice.kr`)이 GitHub Pages에 도메인을 알려 주므로 지우지 않는다. GitHub 계정 설정(Settings → Pages)에서 도메인 인증(Verified)도 해 두었고, 이를 위한 TXT 레코드(`_github-pages-challenge-gusnahs`)가 가비아에 있으니 지우지 않는다. HTTPS 강제(Enforce HTTPS)는 켜져 있다.
-  - 사이트 안에 주소를 적는 곳: `about.html`("자녀분께" 주소), `privacy.html`(맨 위 사이트 주소), `guide-*.html`(canonical·hreflang). 도메인을 바꾸면 이 세 곳을 함께 고친다.
+  - 사이트 안에 주소를 적는 곳: `about.html`("자녀분께" 주소), `privacy.html`(맨 위 사이트 주소), `guide-*.html`(canonical·hreflang), `index.html`·`about.html`·`privacy.html`의 `<head>` hreflang과 스크립트의 canonical 주소(`index.html`은 `SITE_URL`). 도메인을 바꾸면 이곳들을 함께 고친다.
+  - canonical(검색용 대표 주소): `index.html`·`about.html`·`privacy.html`은 언어를 스크립트로 고르기 때문에 HTML에 적지 않고 스크립트가 넣는다. 한국어는 꼬리 없는 주소, 다른 언어는 `?lang=` 주소이고, `index.html`·`?lang=ko`·`?practice=` 같은 주소도 이 하나로 모인다(Search Console의 "사용자가 선택한 표준이 없는 중복 페이지"를 막으려고). Search Console의 "리디렉션이 포함된 페이지"는 http·www·예전 github.io 주소가 새 주소로 넘어가는 것이라 정상이다.
   - 커밋 작성자 이메일은 GitHub 비공개 주소(`358472646+gusnahs@users.noreply.github.com`)를 이 저장소에만 설정해 두었다. 개인 이메일을 쓰지 않는다.
   - 저장소가 공개라서 이 CLAUDE.md도 누구나 볼 수 있다. 비밀번호·키·개인정보를 적지 않는다.
   - 구글 애드센스: 게시자 번호 `pub-7426969547164889`(공개되는 번호라 적어 둠). 사이트 확인은 모든 페이지 `<head>`의 `<meta name="google-adsense-account" content="ca-pub-7426969547164889">`로 하고(광고 스크립트는 아직 넣지 않음), 루트의 `ads.txt`에 `google.com, pub-7426969547164889, DIRECT, f08c47fec0942fa0` 한 줄을 둔다. 새 HTML 페이지를 만들면 이 메타 태그도 넣는다.

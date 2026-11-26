@@ -595,6 +595,11 @@ const I18N = {
     document.querySelectorAll('[data-i]').forEach(el => { if (t[el.dataset.i] != null) el.innerHTML = t[el.dataset.i]; });
   }
   document.querySelectorAll('.langs a').forEach(a => { if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); });
+  // 검색용 대표 주소(canonical): 한국어는 꼬리 없는 주소, 다른 언어는 ?lang= 주소. 같은 화면이 여러 주소로 열려도 하나로 모임
+  const canon = document.createElement('link');
+  canon.rel = 'canonical';
+  canon.href = 'https://kioskpractice.kr/about.html' + (lang === 'ko' ? '' : '?lang=' + lang);
+  document.head.appendChild(canon);
   if (asked) {
     document.querySelectorAll('a[data-keep]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + lang; });
   }

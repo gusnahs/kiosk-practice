@@ -10146,6 +10146,8 @@ function browserLang() {
 const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
 // 문의하기: 한국어는 네이버 블로그 문의 글(댓글), 다른 언어는 GitHub 문의 게시판
 const CONTACT = { ko: 'https://blog.naver.com/goooomji/224492974990', other: 'https://github.com/gusnahs/kiosk-practice/issues' };
+// 검색용 대표 주소(canonical). index.html·?lang=ko·?practice= 같은 주소도 고른 언어의 첫 화면 주소 하나로 모음
+const SITE_URL = 'https://kioskpractice.kr/';
 function applyStatic() {
   document.documentElement.lang = lang;
   document.title = T('한국 키오스크 연습');
@@ -10158,6 +10160,9 @@ function applyStatic() {
   $$('a[data-page]').forEach(a => { a.href = a.dataset.page + (keepLang ? `?lang=${lang}` : ''); });
   $$('a[data-guide]').forEach(a => { a.href = curLang().guide; });
   $$('a[data-contact]').forEach(a => { a.href = lang === 'ko' ? CONTACT.ko : CONTACT.other; });
+  let canon = $('link[rel="canonical"]');
+  if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+  canon.href = SITE_URL + (lang === 'ko' ? '' : `?lang=${lang}`);
   $$('.lang-flag').forEach(el => { el.innerHTML = flagSVG(curLang().flag); });
   $$('.lang-cur').forEach(el => { el.textContent = curLang().name; });
   $$('.lang-code').forEach(el => { el.textContent = curLang().code; });
