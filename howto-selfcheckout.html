@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>편의점·마트 셀프 계산대 쓰는 법 — 바코드 찍기·봉투·결제 | 한국 키오스크 연습</title>
+<meta name="description" content="편의점과 마트의 셀프 계산대(무인 계산대)에서 바코드 찍기, 개수 바꾸기, 봉투 사기, 결제, 영수증까지 순서대로 알려 드려요. 술처럼 직원 확인이 필요한 경우도 정리했어요.">
+<link rel="canonical" href="https://kioskpractice.kr/howto-selfcheckout.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="편의점·마트 셀프 계산대 쓰는 법 — 바코드 찍기·봉투·결제">
+<meta property="og:description" content="편의점과 마트의 셀프 계산대(무인 계산대)에서 바코드 찍기, 개수 바꾸기, 봉투 사기, 결제, 영수증까지 순서대로 알려 드려요. 술처럼 직원 확인이 필요한 경우도 정리했어요.">
+<meta name="theme-color" content="#3F3A36">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-adsense-account" content="ca-pub-7426969547164889">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%86%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #EEE8E1;
+    --paper: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #57534E;
+    --line: #E4DDD4;
+    --soft: #F7F3EE;
+    --accent: #4338CA;
+    --accent-soft: #EEF0FF;
+    --ok: #15803D;
+    --ok-soft: #ECFDF3;
+    --ok-line: #86C99B;
+    --guide: #FFE27A;
+    --guide-line: #E2BC3C;
+    --focus: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    font-size: 20px;
+    line-height: 1.7;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  html:lang(ja) body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hans) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hant) body { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  [lang="ko"] { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+
+  .wrap { width: min(100%, 820px); margin: 0 auto; padding: 16px 16px 40px; }
+  .back { display: inline-flex; align-items: center; min-height: 52px; padding: 0 18px; background: #fff; border: 2px solid #CFC7BD; border-radius: 14px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; background: #fff; border: 2px solid #CFC7BD; border-radius: 999px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .doc { margin-top: 14px; padding: 28px 28px 32px; background: var(--paper); border-radius: 22px; box-shadow: 0 6px 20px rgba(40, 25, 10, .08); }
+  .hero { text-align: center; }
+  .hero-emoji { font-size: 56px; line-height: 1.1; }
+  h1 { margin-top: 6px; font-size: 32px; line-height: 1.3; font-weight: 900; }
+  .lead { margin-top: 12px; font-size: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 8px 22px; background: var(--accent); border-radius: 16px; color: #fff; font-size: 21px; font-weight: 900; line-height: 1.3; text-align: center; text-decoration: none; }
+  .btn.big { margin-top: 18px; min-height: 64px; font-size: 23px; }
+  .tries { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .box { margin-top: 24px; padding: 16px 20px; border-radius: 16px; }
+  .box h2 { padding: 0; border: none; font-size: 23px; }
+  .box ul { margin-top: 8px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+  .box.tips { background: var(--ok-soft); border: 3px solid var(--ok-line); }
+  .toc { margin-top: 22px; padding: 16px 20px; background: var(--soft); border-radius: 16px; }
+  .toc p { font-weight: 800; }
+  .toc ol { margin-top: 6px; padding-left: 1.4em; }
+
+  section { margin-top: 36px; scroll-margin-top: 16px; }
+  h2 { padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 25px; line-height: 1.4; font-weight: 900; }
+  h3 { margin-top: 20px; font-size: 22px; font-weight: 900; }
+  section > p, section > ul, section > ol, section > dl, section > table { margin-top: 12px; }
+  section ul, section ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+  .note { margin-top: 12px; color: var(--muted); }
+
+  .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+  .steps li { position: relative; padding: 14px 16px 14px 64px; background: var(--soft); border-radius: 16px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--accent); border-radius: 50%; color: #fff; font-weight: 900; }
+  .steps b { display: block; font-size: 22px; }
+  .hint-box { display: inline-block; padding: 0 8px; background: var(--guide); border: 2px solid var(--guide-line); border-radius: 8px; font-weight: 800; }
+
+  table { width: 100%; border-collapse: collapse; }
+  caption { padding: 4px 0 8px; text-align: left; font-size: 22px; font-weight: 900; }
+  th, td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { background: var(--soft); font-weight: 800; }
+  td.ko { font-weight: 900; font-size: 22px; white-space: nowrap; }
+  td.sound { color: var(--muted); }
+  .words table + table { margin-top: 18px; }
+
+  .faq dt { margin-top: 14px; font-weight: 900; }
+  .faq dt:first-child { margin-top: 0; }
+  .faq dt::before { content: 'Q. '; color: var(--accent); }
+  .faq dd { margin-top: 2px; }
+  .practice { padding: 20px; background: var(--accent-soft); border-radius: 18px; text-align: center; }
+  .practice h2 { border: none; padding: 0; }
+  .practice p { margin-top: 10px; }
+
+  .foot { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 10px 10px 32px; }
+    .doc { padding: 22px 14px 26px; border-radius: 18px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 23px; }
+    .lead { font-size: 21px; }
+    .steps li { padding: 12px 12px 12px 56px; }
+    .steps li::before { left: 10px; width: 34px; height: 34px; }
+    th, td { padding: 6px 5px; }
+    td.ko { font-size: 20px; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+    thead th { white-space: nowrap; }
+    .tries .btn { width: 100%; }
+  }
+
+  body { word-break: keep-all; }
+  .cards { margin-top: 14px; display: grid; gap: 12px; }
+  .card-link { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; }
+  .card-link:hover { border-color: var(--accent); }
+  .card-emoji { flex: none; font-size: 40px; line-height: 1; }
+  .card-link b { display: block; font-size: 22px; line-height: 1.35; }
+  .card-link span.d { display: block; color: var(--muted); font-size: 20px; line-height: 1.5; }
+  .family { margin-top: 24px; padding: 16px 20px; background: #FFF7E0; border: 3px solid var(--guide-line); border-radius: 16px; }
+  .family h2 { padding: 0; border: none; font-size: 23px; }
+  .family p { margin-top: 8px; }
+  .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
+  .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
+  .missions li::before { content: '🎯 '; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 한국 키오스크 연습</a>
+
+  <main class="doc">
+    <article>
+      <header class="hero">
+        <div class="hero-emoji" aria-hidden="true">🛒</div>
+        <h1>편의점·마트 셀프 계산대 쓰는 법</h1>
+        <p class="lead">마트와 편의점에 셀프 계산대가 많아졌어요. 물건의 바코드를 스캐너에 비추면 화면에 담기고, 결제까지 직접 해요. 처음엔 바코드가 잘 안 찍혀 당황하기 쉬운데, 요령을 알면 금방 익숙해져요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./">👆 연습하러 가기</a>
+        </div>
+      </header>
+
+      <div class="box tips">
+        <h2>먼저 알아 두세요</h2>
+        <ul>
+          <li>바코드는 물건에 그려진 검은 줄무늬예요. 스캐너의 빨간 불빛에 바코드가 닿게 비추면 '삑' 소리와 함께 화면에 담겨요.</li>
+          <li>같은 물건이 여러 개면 하나씩 찍거나, 화면에서 개수를 바꿔요.</li>
+          <li>술처럼 나이를 확인해야 하는 물건은 직원이 확인해야 결제할 수 있어요.</li>
+          <li>막히면 화면의 직원 호출 버튼을 누르거나 근처 직원에게 말씀하세요.</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>순서대로 따라 하기</h2>
+        
+        <ol class="steps">
+          <li><b>계산을 시작해요</b>화면의 '시작'이나 '계산 시작'을 눌러요. 바로 바코드를 찍으면 시작되는 기계도 있어요.</li>
+          <li><b>바코드를 찍어요</b>물건의 바코드를 스캐너에 비추거나 스캐너 위에 올려요. 화면에 물건 이름과 값이 나오면 담긴 거예요.</li>
+          <li><b>바코드가 없는 물건은 화면에서 골라요</b>과일·채소처럼 바코드가 없는 물건은 화면의 '바코드 없는 상품' 같은 메뉴에서 찾아 고르는 곳도 있어요. 잘 모르겠으면 직원을 불러요.</li>
+          <li><b>목록과 개수를 확인해요</b>잘못 찍었으면 '삭제'나 '취소'로 빼요. 기계에 따라 직원 확인이 필요할 수 있어요.</li>
+          <li><b>봉투가 필요하면 골라요</b>봉투를 살지 화면에서 골라요. 파는 봉투 종류는 가게마다 달라요.</li>
+          <li><b>적립하고 결제해요</b>포인트 적립이 필요 없으면 건너뛰어요. 카드를 넣거나 대서 결제해요. 휴대폰 결제를 받는 곳도 있어요.</li>
+          <li><b>영수증과 물건을 챙겨요</b>영수증이 필요하면 출력을 고르고, 물건을 빠짐없이 챙겨요.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>화면에 자주 나오는 말</h2>
+        <table>
+          <thead><tr><th scope="col">화면의 말</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">바코드</td><td>물건에 있는 검은 줄무늬 표</td></tr>
+            <tr><td class="ko">스캐너</td><td>바코드를 읽는 곳 (빨간 불빛)</td></tr>
+            <tr><td class="ko">계산 시작</td><td>계산을 시작하는 버튼</td></tr>
+            <tr><td class="ko">삭제 / 취소</td><td>잘못 찍은 물건 빼기</td></tr>
+            <tr><td class="ko">수량</td><td>개수</td></tr>
+            <tr><td class="ko">봉투</td><td>물건을 담을 봉투</td></tr>
+            <tr><td class="ko">직원 호출</td><td>직원 부르기</td></tr>
+            <tr><td class="ko">적립</td><td>포인트 쌓기</td></tr>
+            <tr><td class="ko">결제</td><td>돈 내기</td></tr>
+            <tr><td class="ko">영수증</td><td>산 물건과 값이 적힌 종이</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>이럴 땐 이렇게 하세요</h2>
+        <dl class="faq">
+          <dt>바코드가 안 찍혀요.</dt>
+          <dd>바코드가 구겨지지 않게 펴서 스캐너에 천천히 가까이 대 보세요. 그래도 안 되면 직원을 불러요.</dd>
+          <dt>같은 물건을 두 번 찍었어요.</dt>
+          <dd>목록에서 그 물건의 개수를 줄이거나 '삭제'로 빼요. 기계에 따라 직원이 확인해야 할 수도 있어요.</dd>
+          <dt>현금으로 내고 싶어요.</dt>
+          <dd>셀프 계산대는 카드만 받는 곳이 많아요. 현금은 직원이 있는 계산대를 이용하세요.</dd>
+        </dl>
+      </section>
+
+      <div class="family">
+        <h2>👪 자녀분께</h2>
+        <p>부모님과 장 보러 갔을 때 셀프 계산대에서 바코드 찍기를 한 번 맡겨 보세요. '삑 소리가 나면 담긴 것' 하나만 알면 나머지는 화면이 알려 줘요.</p>
+      </div>
+
+      <section class="practice">
+        <h2>직접 눌러 보며 연습해 보세요</h2>
+        <p>'한국 키오스크 연습'에서 실제와 비슷한 화면을 눌러 볼 수 있어요. 회원가입 없이 무료이고, 실제로 주문되거나 결제되지 않아요. 노란 '지금 할 일' 칸이 다음에 누를 곳을 알려 줘요.</p>
+        <p>셀프 계산대는 아직 연습 화면이 없어요. 장바구니를 확인하고 적립을 건너뛴 뒤 카드로 결제하는 순서는 카페 주문 연습으로 미리 익힐 수 있어요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./?practice=cafe">☕ 카페 주문 연습하기</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>다른 키오스크 사용법</h2>
+        <div class="cards">
+          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
+          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
+          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
+          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
+          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
+          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
+          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
+          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
+          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
+          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
+          <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
+        </div>
+        <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
+      </section>
+    </article>
+  </main>
+
+  <p class="foot">
+    <a class="back" href="./">← 한국 키오스크 연습</a>
+    <a class="back" href="howto.html">키오스크 사용법 모음</a>
+    <a class="back" href="about.html">사이트 소개</a>
+    <a class="back" href="privacy.html">개인정보처리방침</a>
+  </p>
+</div>
+</body>
+</html>

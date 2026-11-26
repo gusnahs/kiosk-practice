@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무인민원발급기로 주민등록등본 떼는 법 — 지문 확인·수수료·서류 고르기 | 한국 키오스크 연습</title>
+<meta name="description" content="주민센터·구청 등에 있는 무인민원발급기로 주민등록등본과 초본을 떼는 순서, 지문 본인 확인, 수수료 내는 법, 자주 막히는 곳을 정리했어요.">
+<link rel="canonical" href="https://kioskpractice.kr/howto-civil.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="무인민원발급기로 주민등록등본 떼는 법 — 지문 확인·수수료·서류 고르기">
+<meta property="og:description" content="주민센터·구청 등에 있는 무인민원발급기로 주민등록등본과 초본을 떼는 순서, 지문 본인 확인, 수수료 내는 법, 자주 막히는 곳을 정리했어요.">
+<meta name="theme-color" content="#3F3A36">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-adsense-account" content="ca-pub-7426969547164889">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%86%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #EEE8E1;
+    --paper: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #57534E;
+    --line: #E4DDD4;
+    --soft: #F7F3EE;
+    --accent: #4338CA;
+    --accent-soft: #EEF0FF;
+    --ok: #15803D;
+    --ok-soft: #ECFDF3;
+    --ok-line: #86C99B;
+    --guide: #FFE27A;
+    --guide-line: #E2BC3C;
+    --focus: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    font-size: 20px;
+    line-height: 1.7;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  html:lang(ja) body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hans) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hant) body { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  [lang="ko"] { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+
+  .wrap { width: min(100%, 820px); margin: 0 auto; padding: 16px 16px 40px; }
+  .back { display: inline-flex; align-items: center; min-height: 52px; padding: 0 18px; background: #fff; border: 2px solid #CFC7BD; border-radius: 14px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; background: #fff; border: 2px solid #CFC7BD; border-radius: 999px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .doc { margin-top: 14px; padding: 28px 28px 32px; background: var(--paper); border-radius: 22px; box-shadow: 0 6px 20px rgba(40, 25, 10, .08); }
+  .hero { text-align: center; }
+  .hero-emoji { font-size: 56px; line-height: 1.1; }
+  h1 { margin-top: 6px; font-size: 32px; line-height: 1.3; font-weight: 900; }
+  .lead { margin-top: 12px; font-size: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 8px 22px; background: var(--accent); border-radius: 16px; color: #fff; font-size: 21px; font-weight: 900; line-height: 1.3; text-align: center; text-decoration: none; }
+  .btn.big { margin-top: 18px; min-height: 64px; font-size: 23px; }
+  .tries { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .box { margin-top: 24px; padding: 16px 20px; border-radius: 16px; }
+  .box h2 { padding: 0; border: none; font-size: 23px; }
+  .box ul { margin-top: 8px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+  .box.tips { background: var(--ok-soft); border: 3px solid var(--ok-line); }
+  .toc { margin-top: 22px; padding: 16px 20px; background: var(--soft); border-radius: 16px; }
+  .toc p { font-weight: 800; }
+  .toc ol { margin-top: 6px; padding-left: 1.4em; }
+
+  section { margin-top: 36px; scroll-margin-top: 16px; }
+  h2 { padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 25px; line-height: 1.4; font-weight: 900; }
+  h3 { margin-top: 20px; font-size: 22px; font-weight: 900; }
+  section > p, section > ul, section > ol, section > dl, section > table { margin-top: 12px; }
+  section ul, section ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+  .note { margin-top: 12px; color: var(--muted); }
+
+  .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+  .steps li { position: relative; padding: 14px 16px 14px 64px; background: var(--soft); border-radius: 16px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--accent); border-radius: 50%; color: #fff; font-weight: 900; }
+  .steps b { display: block; font-size: 22px; }
+  .hint-box { display: inline-block; padding: 0 8px; background: var(--guide); border: 2px solid var(--guide-line); border-radius: 8px; font-weight: 800; }
+
+  table { width: 100%; border-collapse: collapse; }
+  caption { padding: 4px 0 8px; text-align: left; font-size: 22px; font-weight: 900; }
+  th, td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { background: var(--soft); font-weight: 800; }
+  td.ko { font-weight: 900; font-size: 22px; white-space: nowrap; }
+  td.sound { color: var(--muted); }
+  .words table + table { margin-top: 18px; }
+
+  .faq dt { margin-top: 14px; font-weight: 900; }
+  .faq dt:first-child { margin-top: 0; }
+  .faq dt::before { content: 'Q. '; color: var(--accent); }
+  .faq dd { margin-top: 2px; }
+  .practice { padding: 20px; background: var(--accent-soft); border-radius: 18px; text-align: center; }
+  .practice h2 { border: none; padding: 0; }
+  .practice p { margin-top: 10px; }
+
+  .foot { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 10px 10px 32px; }
+    .doc { padding: 22px 14px 26px; border-radius: 18px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 23px; }
+    .lead { font-size: 21px; }
+    .steps li { padding: 12px 12px 12px 56px; }
+    .steps li::before { left: 10px; width: 34px; height: 34px; }
+    th, td { padding: 6px 5px; }
+    td.ko { font-size: 20px; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+    thead th { white-space: nowrap; }
+    .tries .btn { width: 100%; }
+  }
+
+  body { word-break: keep-all; }
+  .cards { margin-top: 14px; display: grid; gap: 12px; }
+  .card-link { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; }
+  .card-link:hover { border-color: var(--accent); }
+  .card-emoji { flex: none; font-size: 40px; line-height: 1; }
+  .card-link b { display: block; font-size: 22px; line-height: 1.35; }
+  .card-link span.d { display: block; color: var(--muted); font-size: 20px; line-height: 1.5; }
+  .family { margin-top: 24px; padding: 16px 20px; background: #FFF7E0; border: 3px solid var(--guide-line); border-radius: 16px; }
+  .family h2 { padding: 0; border: none; font-size: 23px; }
+  .family p { margin-top: 8px; }
+  .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
+  .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
+  .missions li::before { content: '🎯 '; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 한국 키오스크 연습</a>
+
+  <main class="doc">
+    <article>
+      <header class="hero">
+        <div class="hero-emoji" aria-hidden="true">🏛️</div>
+        <h1>무인민원발급기로 주민등록등본 떼는 법</h1>
+        <p class="lead">무인민원발급기는 창구에 줄 서지 않고 주민등록등본 같은 서류를 뗄 수 있는 기계예요. 주민센터·구청 같은 관공서뿐 아니라 지역에 따라 지하철역, 병원, 은행 등에도 있어요. 화면 순서만 알면 몇 분이면 끝나요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./">👆 연습하러 가기</a>
+        </div>
+      </header>
+
+      <div class="box tips">
+        <h2>먼저 알아 두세요</h2>
+        <ul>
+          <li>본인 확인은 보통 지문으로 해요. 주민등록증을 만들 때 등록한 지문을 대요. 모바일 신분증으로 확인할 수 있는 기계도 있어요.</li>
+          <li>수수료가 있어요. 예를 들어 주민등록등본은 200원인 곳이 많지만, 지역과 서류에 따라 다를 수 있어요.</li>
+          <li>천 원짜리 지폐와 동전을 받는 기계가 많고, 카드를 받는 기계도 있어요. 동전을 조금 챙기면 편해요.</li>
+          <li>가족관계증명서처럼 관공서 안에 있는 기계에서만 뗄 수 있는 서류도 있어요.</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>순서대로 따라 하기</h2>
+        
+        <ol class="steps">
+          <li><b>뗄 서류를 골라요</b>첫 화면에서 '주민등록' 같은 분류를 누르고 '주민등록표 등본'이나 '초본'을 골라요.</li>
+          <li><b>주민등록번호를 눌러요</b>화면의 숫자판으로 내 주민등록번호를 눌러요. 옆 사람이 보지 않게 몸으로 화면을 가리면 좋아요.</li>
+          <li><b>지문으로 본인 확인을 해요</b>지문 인식기에 손가락을 올려요. 잘 안 되면 손가락을 닦고 가운데에 반듯하게 다시 대 보세요.</li>
+          <li><b>발급 내용을 골라요</b>등본은 세대원 정보나 주민등록번호 뒷자리를 보이게 할지 같은 항목을 골라요. 서류를 낼 곳에서 정해 준 형식이 있으면 그대로 고르고, 없으면 화면에 미리 골라진 대로 두어도 되는 경우가 많아요.</li>
+          <li><b>부수를 정하고 수수료를 내요</b>몇 장 뗄지 정하면 수수료가 나와요. 현금이나 카드로 내요.</li>
+          <li><b>서류와 거스름돈을 챙겨요</b>서류가 나오면 꺼내고, 현금으로 냈다면 거스름돈도 꼭 챙겨요.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>화면에 자주 나오는 말</h2>
+        <table>
+          <thead><tr><th scope="col">화면의 말</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">주민등록표 등본</td><td>세대 전체(같이 사는 가족 등)가 나오는 서류</td></tr>
+            <tr><td class="ko">주민등록표 초본</td><td>한 사람의 주소 변동 같은 내용이 나오는 서류</td></tr>
+            <tr><td class="ko">발급</td><td>서류를 뽑음</td></tr>
+            <tr><td class="ko">본인 확인</td><td>내가 맞는지 확인하기</td></tr>
+            <tr><td class="ko">지문 인식</td><td>손가락 지문으로 확인하기</td></tr>
+            <tr><td class="ko">세대원</td><td>같은 세대에 사는 사람</td></tr>
+            <tr><td class="ko">부수</td><td>몇 장</td></tr>
+            <tr><td class="ko">수수료</td><td>서류를 떼는 값</td></tr>
+            <tr><td class="ko">거스름돈</td><td>내고 남은 돈</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>이럴 땐 이렇게 하세요</h2>
+        <dl class="faq">
+          <dt>지문 인식이 계속 안 돼요.</dt>
+          <dd>손가락을 닦고 다른 손가락으로도 해 보세요. 그래도 안 되면 주민센터 창구에 가세요. 지문을 다시 등록해야 할 수도 있어요.</dd>
+          <dt>인터넷으로는 안 되나요?</dt>
+          <dd>정부24 누리집이나 앱에서도 주민등록등본을 받을 수 있어요. 인증서나 간편 인증으로 로그인해야 해요.</dd>
+          <dt>기계가 어디 있는지 모르겠어요.</dt>
+          <dd>주민센터·구청에 많고, 지역에 따라 지하철역이나 병원 등에도 있어요. 사는 지역 구청 누리집에서 설치 장소를 찾아볼 수 있어요.</dd>
+        </dl>
+      </section>
+
+      <div class="family">
+        <h2>👪 자녀분께</h2>
+        <p>부모님께 '지문 대는 곳'과 '동전 준비' 두 가지만 알려 드려도 훨씬 편해져요. 처음 한 번은 주민센터 안의 기계에서 같이 해 보세요. 막히면 바로 창구에 물어볼 수 있어요.</p>
+      </div>
+
+      <section class="practice">
+        <h2>직접 눌러 보며 연습해 보세요</h2>
+        <p>'한국 키오스크 연습'에서 실제와 비슷한 화면을 눌러 볼 수 있어요. 회원가입 없이 무료이고, 실제로 주문되거나 결제되지 않아요. 노란 '지금 할 일' 칸이 다음에 누를 곳을 알려 줘요.</p>
+        <p>무인민원발급기는 아직 연습 화면이 없어요. 서류를 고르고 숫자판으로 본인 확인을 한 뒤 수수료를 내고 뽑는 순서는 병원 증명서 발급과 비슷해서, 그 연습으로 미리 눌러 볼 수 있어요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./?practice=certificate">📄 병원 증명서 발급 연습하기</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>다른 키오스크 사용법</h2>
+        <div class="cards">
+          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
+          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
+          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
+          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
+          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
+          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
+          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
+          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
+          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
+          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
+          <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
+        </div>
+        <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
+      </section>
+    </article>
+  </main>
+
+  <p class="foot">
+    <a class="back" href="./">← 한국 키오스크 연습</a>
+    <a class="back" href="howto.html">키오스크 사용법 모음</a>
+    <a class="back" href="about.html">사이트 소개</a>
+    <a class="back" href="privacy.html">개인정보처리방침</a>
+  </p>
+</div>
+</body>
+</html>
