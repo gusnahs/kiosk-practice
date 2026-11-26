@@ -831,7 +831,7 @@
     </button>
     <button class="sound-toggle" id="homeSound" data-app="sound" aria-pressed="false"></button>
     <p class="page-note" id="soundNote"></p>
-    <p class="page-links"><a href="about.html" data-page="about.html" data-t="사이트 소개">사이트 소개</a> <a href="privacy.html" data-page="privacy.html" data-t="개인정보처리방침">개인정보처리방침</a> <a href="guide-en.html" data-guide data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</a> <a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener" data-contact data-t="문의하기">문의하기</a></p>
+    <p class="page-links"><a href="about.html" data-page="about.html" data-t="사이트 소개">사이트 소개</a> <a href="privacy.html" data-page="privacy.html" data-t="개인정보처리방침">개인정보처리방침</a> <a href="howto.html" data-ko-only>키오스크 사용법</a> <a href="guide-en.html" data-guide data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</a> <a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener" data-contact data-t="문의하기">문의하기</a></p>
   </section>
 
   <!-- ===== 미션 목록 ===== -->
@@ -844,7 +844,7 @@
     <h1 id="missionTitle" tabindex="-1" data-t="🎯 미션 모드">🎯 미션 모드</h1>
     <p class="page-sub" data-t="미션을 골라 그대로 해 보세요. 막히면 '💡 도움말'을 누르면 다음에 누를 곳이 반짝여요.">미션을 골라 그대로 해 보세요. 막히면 '💡 도움말'을 누르면 다음에 누를 곳이 반짝여요.</p>
     <div id="missionList" class="mission-group-list"></div>
-    <p class="page-links"><a href="about.html" data-page="about.html" data-t="사이트 소개">사이트 소개</a> <a href="privacy.html" data-page="privacy.html" data-t="개인정보처리방침">개인정보처리방침</a> <a href="guide-en.html" data-guide data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</a> <a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener" data-contact data-t="문의하기">문의하기</a></p>
+    <p class="page-links"><a href="about.html" data-page="about.html" data-t="사이트 소개">사이트 소개</a> <a href="privacy.html" data-page="privacy.html" data-t="개인정보처리방침">개인정보처리방침</a> <a href="howto.html" data-ko-only>키오스크 사용법</a> <a href="guide-en.html" data-guide data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</a> <a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener" data-contact data-t="문의하기">문의하기</a></p>
   </section>
 
   <!-- ===== 연습 화면 ===== -->
@@ -10159,6 +10159,7 @@ function applyStatic() {
   const keepLang = lang !== 'ko' || new URLSearchParams(location.search).has('lang');
   $$('a[data-page]').forEach(a => { a.href = a.dataset.page + (keepLang ? `?lang=${lang}` : ''); });
   $$('a[data-guide]').forEach(a => { a.href = curLang().guide; });
+  $$('[data-ko-only]').forEach(el => { el.hidden = lang !== 'ko'; });
   $$('a[data-contact]').forEach(a => { a.href = lang === 'ko' ? CONTACT.ko : CONTACT.other; });
   let canon = $('link[rel="canonical"]');
   if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }

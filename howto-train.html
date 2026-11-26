@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기차표 발매기로 승차권 사는 법 — 일반실·특실, 창측·내측, 호차 찾기 | 한국 키오스크 연습</title>
+<meta name="description" content="기차역 승차권 발매기에서 도착역, 날짜, 시각, 인원, 열차와 좌석을 고르고 결제하는 순서와 일반실·특실, 창측·내측, 순방향·역방향의 뜻을 알려 드려요.">
+<link rel="canonical" href="https://kioskpractice.kr/howto-train.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기차표 발매기로 승차권 사는 법 — 일반실·특실, 창측·내측, 호차 찾기">
+<meta property="og:description" content="기차역 승차권 발매기에서 도착역, 날짜, 시각, 인원, 열차와 좌석을 고르고 결제하는 순서와 일반실·특실, 창측·내측, 순방향·역방향의 뜻을 알려 드려요.">
+<meta name="theme-color" content="#3F3A36">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-adsense-account" content="ca-pub-7426969547164889">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%86%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #EEE8E1;
+    --paper: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #57534E;
+    --line: #E4DDD4;
+    --soft: #F7F3EE;
+    --accent: #4338CA;
+    --accent-soft: #EEF0FF;
+    --ok: #15803D;
+    --ok-soft: #ECFDF3;
+    --ok-line: #86C99B;
+    --guide: #FFE27A;
+    --guide-line: #E2BC3C;
+    --focus: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    font-size: 20px;
+    line-height: 1.7;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  html:lang(ja) body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hans) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  html:lang(zh-Hant) body { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; line-break: strict; }
+  [lang="ko"] { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+
+  .wrap { width: min(100%, 820px); margin: 0 auto; padding: 16px 16px 40px; }
+  .back { display: inline-flex; align-items: center; min-height: 52px; padding: 0 18px; background: #fff; border: 2px solid #CFC7BD; border-radius: 14px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; background: #fff; border: 2px solid #CFC7BD; border-radius: 999px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  .langs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .doc { margin-top: 14px; padding: 28px 28px 32px; background: var(--paper); border-radius: 22px; box-shadow: 0 6px 20px rgba(40, 25, 10, .08); }
+  .hero { text-align: center; }
+  .hero-emoji { font-size: 56px; line-height: 1.1; }
+  h1 { margin-top: 6px; font-size: 32px; line-height: 1.3; font-weight: 900; }
+  .lead { margin-top: 12px; font-size: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 8px 22px; background: var(--accent); border-radius: 16px; color: #fff; font-size: 21px; font-weight: 900; line-height: 1.3; text-align: center; text-decoration: none; }
+  .btn.big { margin-top: 18px; min-height: 64px; font-size: 23px; }
+  .tries { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .box { margin-top: 24px; padding: 16px 20px; border-radius: 16px; }
+  .box h2 { padding: 0; border: none; font-size: 23px; }
+  .box ul { margin-top: 8px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+  .box.tips { background: var(--ok-soft); border: 3px solid var(--ok-line); }
+  .toc { margin-top: 22px; padding: 16px 20px; background: var(--soft); border-radius: 16px; }
+  .toc p { font-weight: 800; }
+  .toc ol { margin-top: 6px; padding-left: 1.4em; }
+
+  section { margin-top: 36px; scroll-margin-top: 16px; }
+  h2 { padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 25px; line-height: 1.4; font-weight: 900; }
+  h3 { margin-top: 20px; font-size: 22px; font-weight: 900; }
+  section > p, section > ul, section > ol, section > dl, section > table { margin-top: 12px; }
+  section ul, section ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+  .note { margin-top: 12px; color: var(--muted); }
+
+  .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+  .steps li { position: relative; padding: 14px 16px 14px 64px; background: var(--soft); border-radius: 16px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--accent); border-radius: 50%; color: #fff; font-weight: 900; }
+  .steps b { display: block; font-size: 22px; }
+  .hint-box { display: inline-block; padding: 0 8px; background: var(--guide); border: 2px solid var(--guide-line); border-radius: 8px; font-weight: 800; }
+
+  table { width: 100%; border-collapse: collapse; }
+  caption { padding: 4px 0 8px; text-align: left; font-size: 22px; font-weight: 900; }
+  th, td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { background: var(--soft); font-weight: 800; }
+  td.ko { font-weight: 900; font-size: 22px; white-space: nowrap; }
+  td.sound { color: var(--muted); }
+  .words table + table { margin-top: 18px; }
+
+  .faq dt { margin-top: 14px; font-weight: 900; }
+  .faq dt:first-child { margin-top: 0; }
+  .faq dt::before { content: 'Q. '; color: var(--accent); }
+  .faq dd { margin-top: 2px; }
+  .practice { padding: 20px; background: var(--accent-soft); border-radius: 18px; text-align: center; }
+  .practice h2 { border: none; padding: 0; }
+  .practice p { margin-top: 10px; }
+
+  .foot { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 10px 10px 32px; }
+    .doc { padding: 22px 14px 26px; border-radius: 18px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 23px; }
+    .lead { font-size: 21px; }
+    .steps li { padding: 12px 12px 12px 56px; }
+    .steps li::before { left: 10px; width: 34px; height: 34px; }
+    th, td { padding: 6px 5px; }
+    td.ko { font-size: 20px; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+    thead th { white-space: nowrap; }
+    .tries .btn { width: 100%; }
+  }
+
+  body { word-break: keep-all; }
+  .cards { margin-top: 14px; display: grid; gap: 12px; }
+  .card-link { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; }
+  .card-link:hover { border-color: var(--accent); }
+  .card-emoji { flex: none; font-size: 40px; line-height: 1; }
+  .card-link b { display: block; font-size: 22px; line-height: 1.35; }
+  .card-link span.d { display: block; color: var(--muted); font-size: 20px; line-height: 1.5; }
+  .family { margin-top: 24px; padding: 16px 20px; background: #FFF7E0; border: 3px solid var(--guide-line); border-radius: 16px; }
+  .family h2 { padding: 0; border: none; font-size: 23px; }
+  .family p { margin-top: 8px; }
+  .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
+  .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
+  .missions li::before { content: '🎯 '; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 한국 키오스크 연습</a>
+
+  <main class="doc">
+    <article>
+      <header class="hero">
+        <div class="hero-emoji" aria-hidden="true">🚄</div>
+        <h1>기차표 발매기로 승차권 사는 법</h1>
+        <p class="lead">KTX·SRT 같은 고속열차와 일반열차 표는 역 발매기에서 살 수 있어요. 고를 것이 많아 보이지만 '어디로, 언제, 몇 명, 어느 자리' 순서로 나와요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./?practice=train">🚄 기차표 연습하기</a>
+        </div>
+      </header>
+
+      <div class="box tips">
+        <h2>먼저 알아 두세요</h2>
+        <ul>
+          <li>앱이나 누리집으로 미리 예매했다면 발매기의 '예약 승차권 발권'에서 종이 표로 뽑을 수 있어요.</li>
+          <li>경로(만 65세 이상) 할인으로 사면 열차 안에서 신분증을 확인할 수 있으니 꼭 가지고 타세요.</li>
+          <li>명절이나 주말에는 표가 빨리 팔려요. 미리 사 두면 좋아요.</li>
+          <li>좌석이 모두 팔리면 서서 가는 입석을 파는 경우도 있어요.</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>순서대로 따라 하기</h2>
+        
+        <ol class="steps">
+          <li><b>'승차권 구입'을 눌러요</b>첫 화면에서 '승차권 구입'을 골라요.</li>
+          <li><b>도착역을 골라요</b>출발역은 보통 지금 있는 역으로 정해져 있어요. 가는 역(도착역)을 골라요.</li>
+          <li><b>날짜와 시각을 골라요</b>타는 날짜와 몇 시 이후 열차를 볼지 골라요.</li>
+          <li><b>인원을 골라요</b>어른, 어린이, 경로(만 65세 이상) 수를 정해요. 어린이와 경로는 보통 할인돼요.</li>
+          <li><b>열차와 좌석 등급을 골라요</b>출발·도착 시각이 적힌 열차 목록에서 고르고, '일반실'이나 '특실'을 골라요. '매진'이면 다른 열차를 골라요.</li>
+          <li><b>좌석을 정해요</b>기계가 정해 주는 '자동 배정'과 좌석표에서 직접 고르는 방법이 있어요. 창가는 '창측', 통로 쪽은 '내측'이에요. 기차가 가는 쪽을 보고 앉고 싶으면 '순방향'을 골라요.</li>
+          <li><b>결제하고 승차권을 받아요</b>카드로 결제하면 승차권이 나와요. 열차 번호, 호차(몇 번째 칸), 좌석 번호가 적혀 있어요.</li>
+          <li><b>타는 곳과 호차를 찾아요</b>역 전광판에서 내 열차 번호를 찾아 타는 곳 번호를 확인해요. 승강장 바닥이나 기둥에 적힌 호차 번호 앞에서 기다려요.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>화면에 자주 나오는 말</h2>
+        <table>
+          <thead><tr><th scope="col">화면의 말</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">승차권 구입</td><td>표 사기</td></tr>
+            <tr><td class="ko">예약 승차권 발권</td><td>미리 예매한 표 뽑기</td></tr>
+            <tr><td class="ko">도착역</td><td>내리는 역</td></tr>
+            <tr><td class="ko">어른 / 어린이 / 경로</td><td>어른 / 아이 / 만 65세 이상</td></tr>
+            <tr><td class="ko">일반실 / 특실</td><td>보통 칸 / 더 넓고 비싼 칸</td></tr>
+            <tr><td class="ko">매진</td><td>자리가 다 팔림</td></tr>
+            <tr><td class="ko">입석</td><td>서서 가는 표</td></tr>
+            <tr><td class="ko">창측 / 내측</td><td>창가 / 통로 쪽</td></tr>
+            <tr><td class="ko">순방향 / 역방향</td><td>가는 쪽을 보고 / 등지고 앉기</td></tr>
+            <tr><td class="ko">호차</td><td>몇 번째 칸</td></tr>
+            <tr><td class="ko">타는 곳</td><td>열차 타는 승강장 번호</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>이럴 땐 이렇게 하세요</h2>
+        <dl class="faq">
+          <dt>원하는 열차가 매진이에요.</dt>
+          <dd>다른 시간 열차를 보거나 날짜를 바꿔 보세요. 입석을 파는지 확인해 볼 수도 있어요.</dd>
+          <dt>역방향 자리가 걸렸어요.</dt>
+          <dd>좌석을 직접 고르면 순방향 자리를 고를 수 있어요. 남은 자리가 적으면 고르기 어려울 수 있어요.</dd>
+          <dt>열차 칸을 못 찾겠어요.</dt>
+          <dd>승차권의 호차 숫자를 보고, 승강장에 적힌 같은 숫자 앞에서 기다리면 돼요.</dd>
+        </dl>
+      </section>
+
+      <div class="family">
+        <h2>👪 자녀분께</h2>
+        <p>표를 산 뒤에는 '승차권의 호차와 좌석 번호를 보고, 승강장의 같은 호차 번호 앞에서 기다리면 돼요'라고 알려 드리세요.</p>
+      </div>
+
+      <section class="practice">
+        <h2>직접 눌러 보며 연습해 보세요</h2>
+        <p>'한국 키오스크 연습'에서 실제와 비슷한 화면을 눌러 볼 수 있어요. 회원가입 없이 무료이고, 실제로 주문되거나 결제되지 않아요. 노란 '지금 할 일' 칸이 다음에 누를 곳을 알려 줘요.</p>
+        <div class="tries" style="justify-content:center">
+          <a class="btn" href="./?practice=train">🚄 기차표 연습하기</a>
+        </div>
+        <p>미션 모드에서는 이런 미션도 해 볼 수 있어요.</p>
+        <ul class="missions">
+          <li>부산 가는 가장 빠른 고속열차를 어른 1명, 일반실로 사기</li>
+          <li>대전 가는 열차를 어른 1명, 경로 1명으로 사기</li>
+          <li>동대구 가는 고속열차 특실을 어른 1명으로 사기</li>
+          <li>내일 오전 9시 이후에 대전 가는 첫 열차를 어른 1명으로 사기</li>
+          <li>강릉 가는 열차를 어른 1명, 순방향 창가 자리로 사기</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>다른 키오스크 사용법</h2>
+        <div class="cards">
+          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
+          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
+          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
+          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
+          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
+          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
+        </div>
+        <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
+      </section>
+    </article>
+  </main>
+
+  <p class="foot">
+    <a class="back" href="./">← 한국 키오스크 연습</a>
+    <a class="back" href="howto.html">키오스크 사용법 모음</a>
+    <a class="back" href="about.html">사이트 소개</a>
+    <a class="back" href="privacy.html">개인정보처리방침</a>
+  </p>
+</div>
+</body>
+</html>
