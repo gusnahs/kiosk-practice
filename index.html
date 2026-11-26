@@ -83,6 +83,56 @@
     container-type: size;
   }
 
+  /* 배경: 매장 벽 타일처럼 */
+  body { background-image: linear-gradient(rgba(255, 255, 255, .38) 2px, transparent 2px), linear-gradient(90deg, rgba(255, 255, 255, .38) 2px, transparent 2px); background-size: 64px 64px; }
+
+  /* ================= 시작 화면 (키오스크 모양) ================= */
+  .start-page { gap: 20px; }
+  .machine { width: min(100%, 540px); margin: 2px auto 0; padding: 12px 14px 0; background: #2A2725; border: 3px solid #141211; border-radius: 34px 34px 16px 16px; box-shadow: 0 16px 28px rgba(40, 25, 10, .28); }
+  .machine-sign { padding: 2px 0 10px; color: #F6EFE6; font-size: 21px; font-weight: 900; letter-spacing: .5px; text-align: center; }
+  .machine-screen { padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; background: #FBF6F0; border: 5px solid #111; border-radius: 20px; text-align: center; }
+  .machine-icons { font-size: 26px; line-height: 1.3; white-space: nowrap; }
+  .start-h1 { font-size: 32px; font-weight: 900; line-height: 1.3; }
+  .start-h1:focus { outline: none; }
+  .start-sub { font-size: 21px; color: var(--muted); }
+  .start-go { width: 100%; min-height: 84px; padding: 8px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--action); border: none; border-radius: 22px; color: #fff; font-size: 30px; font-weight: 900; }
+  .start-go:active { background: var(--action-press); }
+  .start-go .start-finger { font-size: 34px; animation: tap 1.4s ease-in-out infinite; }
+  .start-go.again { width: min(100%, 540px); margin: 0 auto; }
+  .start-mission { width: 100%; min-height: 66px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; background: #fff; border: 3px solid var(--mission); border-radius: 18px; color: var(--mission); font-size: 22px; font-weight: 900; }
+  .start-count { padding: 2px 10px; border-radius: 999px; background: var(--mission-soft); font-size: 20px; }
+  .start-free { font-size: 20px; color: var(--muted); }
+  .machine-slots { padding: 14px 18px 16px; display: flex; justify-content: space-between; gap: 18px; }
+  .m-slot-group { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+  .m-slot-icon { font-size: 22px; line-height: 1; }
+  .m-slot { flex: 1; height: 12px; border-radius: 6px; background: #0E0D0C; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .1); }
+  .machine-base { width: min(56%, 300px); height: 20px; margin: -20px auto 0; background: #1B1917; border-radius: 0 0 14px 14px; }
+  .sv { width: min(100%, 640px); margin: 0 auto; padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; background: #fff; border: 3px solid var(--line); border-radius: 22px; }
+  .sv h2 { font-size: 24px; font-weight: 900; }
+  .sv-text { font-size: 21px; color: var(--muted); }
+  .sv-cards { display: grid; gap: 10px; }
+  .sv-card { padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; background: var(--soft); border-radius: 16px; }
+  .sv-emoji { grid-row: span 2; font-size: 38px; line-height: 1; }
+  .sv-card b { font-size: 22px; font-weight: 900; line-height: 1.3; }
+  .sv-card span:last-child { font-size: 20px; color: var(--muted); }
+  .sv-steps { margin: 0; padding: 0; list-style: none; counter-reset: sv; display: flex; flex-direction: column; gap: 10px; }
+  .sv-steps li { position: relative; padding: 10px 12px 10px 58px; background: var(--soft); border-radius: 16px; font-size: 21px; counter-increment: sv; }
+  .sv-steps li::before { content: counter(sv); position: absolute; left: 12px; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; background: var(--ink); border-radius: 50%; color: #fff; font-weight: 900; }
+  .sv-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sv-chip { min-height: 86px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; font-size: 20px; font-weight: 800; line-height: 1.2; text-align: center; }
+  .sv-chip > span:first-child { font-size: 28px; line-height: 1; }
+  .sv-chip:active { border-color: var(--ink); }
+  .sv-links { display: flex; flex-direction: column; gap: 8px; }
+  .sv-link { min-height: 56px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 14px; color: var(--ink); font-size: 21px; font-weight: 800; text-decoration: none; }
+  .sv-link.more { background: #EEF0FF; color: var(--mission); }
+  .sv-link:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .sv-faq dt { margin-top: 10px; font-size: 21px; font-weight: 900; }
+  .sv-faq dt:first-child { margin-top: 0; }
+  .sv-faq dt::before { content: 'Q. '; color: var(--mission); }
+  .sv-faq dd { font-size: 20px; color: var(--muted); }
+  .sv-family { background: #FFF7E0; border-color: var(--guide-line); }
+  .sv-url { font-size: 26px; font-weight: 900; text-align: center; letter-spacing: .5px; }
+
   /* ================= 첫 화면 · 미션 목록 ================= */
   .page {
     width: min(100%, 720px);
@@ -811,12 +861,102 @@
 <body>
 <div class="app">
 
-  <!-- ===== 첫 화면 ===== -->
-  <section class="page" id="homeView" aria-labelledby="homeTitle">
+  <!-- ===== 시작 화면 (키오스크 모양) — '시작하기'를 누르면 연습 고르기로 ===== -->
+  <section class="page start-page" id="startView" aria-labelledby="startTitle">
     <div class="page-top home-top">
       <button class="top-btn lang-btn" data-app="lang-open" aria-haspopup="dialog"><span class="flag sm lang-flag"></span><span class="lang-cur"></span></button>
     </div>
     <div class="lang-suggest" id="langSuggest" role="status" hidden></div>
+    <div class="machine">
+      <div class="machine-sign" data-t="한국 키오스크 연습">한국 키오스크 연습</div>
+      <div class="machine-screen">
+        <div class="machine-icons" aria-hidden="true">☕ 🍔 🍲 🏥 🚌 🚇 🚄</div>
+        <h1 class="start-h1" id="startTitle" tabindex="-1" data-t="키오스크, 미리 눌러 보면 쉬워요">키오스크, 미리 눌러 보면 쉬워요</h1>
+        <p class="start-sub" data-t="카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.">카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.</p>
+        <button class="start-go hint" data-app="home"><span data-t="시작하기">시작하기</span> <span class="start-finger" aria-hidden="true">👆</span></button>
+        <button class="start-mission" data-app="missions"><span data-t="🎯 미션 모드로 도전하기">🎯 미션 모드로 도전하기</span> <span class="start-count" id="startMissionCount"></span></button>
+        <p class="start-free" data-t="무료 · 회원가입 없음 · 실제로 결제되지 않아요">무료 · 회원가입 없음 · 실제로 결제되지 않아요</p>
+      </div>
+      <div class="machine-slots" aria-hidden="true">
+        <span class="m-slot-group"><span class="m-slot-icon">💳</span><span class="m-slot"></span></span>
+        <span class="m-slot-group"><span class="m-slot-icon">🧾</span><span class="m-slot"></span></span>
+      </div>
+    </div>
+    <div class="machine-base" aria-hidden="true"></div>
+
+    <section class="sv" aria-labelledby="svWho">
+      <h2 id="svWho" data-t="이런 분께 좋아요">이런 분께 좋아요</h2>
+      <div class="sv-cards">
+        <div class="sv-card"><span class="sv-emoji" aria-hidden="true">👵</span><b data-t="키오스크가 낯선 부모님 세대">키오스크가 낯선 부모님 세대</b><span data-t="뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요">뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요</span></div>
+        <div class="sv-card"><span class="sv-emoji" aria-hidden="true">👪</span><b data-t="부모님께 알려 드리고 싶은 자녀">부모님께 알려 드리고 싶은 자녀</b><span data-t="링크 하나만 보내 드리면 휴대폰에서 바로 열려요">링크 하나만 보내 드리면 휴대폰에서 바로 열려요</span></div>
+        <div class="sv-card"><span class="sv-emoji" aria-hidden="true">🌏</span><b data-t="한국 키오스크가 처음인 외국인">한국 키오스크가 처음인 외국인</b><span data-t="영어·일본어·중국어 화면과 안내가 있어요">영어·일본어·중국어 화면과 안내가 있어요</span></div>
+      </div>
+    </section>
+
+    <section class="sv" aria-labelledby="svHow">
+      <h2 id="svHow" data-t="이렇게 연습해요">이렇게 연습해요</h2>
+      <ol class="sv-steps">
+        <li data-t="연습할 키오스크를 골라요">연습할 키오스크를 골라요</li>
+        <li data-t="노란 '지금 할 일' 칸을 보며 차례대로 눌러요">노란 '지금 할 일' 칸을 보며 차례대로 눌러요</li>
+        <li data-t="미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요">미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요</li>
+      </ol>
+    </section>
+
+    <section class="sv" aria-labelledby="svWhat">
+      <h2 id="svWhat" data-t="이런 걸 연습해요">이런 걸 연습해요</h2>
+      <div class="sv-chips" id="startChips"></div>
+    </section>
+
+    <section class="sv" aria-labelledby="svHowto" data-ko-only>
+      <h2 id="svHowto">키오스크 사용법 글</h2>
+      <p class="sv-text">키오스크마다 순서와 화면에 나오는 말, 막혔을 때 할 일을 쉬운 말로 정리했어요.</p>
+      <div class="sv-links">
+          <a class="sv-link" href="howto-cafe.html"><span aria-hidden="true">☕</span>카페 키오스크 주문하는 법</a>
+          <a class="sv-link" href="howto-burger.html"><span aria-hidden="true">🍔</span>햄버거 가게 키오스크 주문하는 법</a>
+          <a class="sv-link" href="howto-restaurant.html"><span aria-hidden="true">🍲</span>식당 테이블 태블릿으로 주문하는 법</a>
+          <a class="sv-link" href="howto-hospital.html"><span aria-hidden="true">🏥</span>병원 무인 접수기·수납기 쓰는 법</a>
+          <a class="sv-link" href="howto-airportbus.html"><span aria-hidden="true">🚌</span>공항버스 승차권 키오스크 쓰는 법</a>
+          <a class="sv-link" href="howto-subway.html"><span aria-hidden="true">🚇</span>지하철 1회용 교통카드 사는 법</a>
+          <a class="sv-link" href="howto-train.html"><span aria-hidden="true">🚄</span>기차표 발매기로 승차권 사는 법</a>
+        <a class="sv-link more" href="howto.html">📖 사용법 모음 전체 보기</a>
+      </div>
+    </section>
+    <section class="sv" aria-labelledby="svGuide" data-not-ko hidden>
+      <h2 id="svGuide" data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</h2>
+      <p class="sv-text" data-t="한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.">한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.</p>
+      <div class="sv-links"><a class="sv-link more" href="guide-en.html" data-guide><span aria-hidden="true">📖</span><span data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</span></a></div>
+    </section>
+
+    <section class="sv" aria-labelledby="svFaq">
+      <h2 id="svFaq" data-t="자주 묻는 질문">자주 묻는 질문</h2>
+      <dl class="sv-faq">
+          <dt data-t="정말 돈이 나가지 않나요?">정말 돈이 나가지 않나요?</dt>
+          <dd data-t="네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.">네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.</dd>
+          <dt data-t="휴대폰으로도 되나요?">휴대폰으로도 되나요?</dt>
+          <dd data-t="네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.">네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.</dd>
+          <dt data-t="글씨를 읽기 어려우면요?">글씨를 읽기 어려우면요?</dt>
+          <dd data-t="'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.">'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.</dd>
+          <dt data-t="실제 키오스크와 똑같나요?">실제 키오스크와 똑같나요?</dt>
+          <dd data-t="가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.">가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.</dd>
+      </dl>
+    </section>
+
+    <section class="sv sv-family" aria-labelledby="svFamily">
+      <h2 id="svFamily" data-t="👪 자녀분께">👪 자녀분께</h2>
+      <p class="sv-text" data-t="부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.">부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.</p>
+      <p class="sv-url">kioskpractice.kr</p>
+    </section>
+
+    <button class="start-go again" data-app="home"><span data-t="시작하기">시작하기</span> <span aria-hidden="true">👆</span></button>
+    <p class="page-links"><a href="about.html" data-page="about.html" data-t="사이트 소개">사이트 소개</a> <a href="privacy.html" data-page="privacy.html" data-t="개인정보처리방침">개인정보처리방침</a> <a href="howto.html" data-ko-only>키오스크 사용법</a> <a href="guide-en.html" data-guide data-t="외국인용 키오스크 안내">외국인용 키오스크 안내</a> <a href="https://blog.naver.com/goooomji/224492974990" target="_blank" rel="noopener" data-contact data-t="문의하기">문의하기</a></p>
+  </section>
+
+  <!-- ===== 첫 화면 (연습 고르기) ===== -->
+  <section class="page" id="homeView" aria-labelledby="homeTitle" hidden>
+    <div class="page-top">
+      <button class="top-btn" data-app="start" data-t="← 시작 화면">← 시작 화면</button>
+      <button class="top-btn lang-btn" data-app="lang-open" aria-haspopup="dialog"><span class="flag sm lang-flag"></span><span class="lang-cur"></span></button>
+    </div>
     <header class="page-head">
       <div class="page-emoji" aria-hidden="true">👆</div>
       <h1 id="homeTitle" tabindex="-1" data-t="한국 키오스크 연습">한국 키오스크 연습</h1>
@@ -2081,6 +2221,38 @@ addLang('en', {
     "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "Your cart has items you haven't ordered yet. Please order them first",
     "필요한 것을 먼저 골라 주세요": "Please choose what you need first",
     "직원을 불렀어요. 곧 자리로 와요": "Staff have been called and will come to your table soon",
+    // 시작 화면
+    "'시작하기'를 눌러 보세요": "Tap 'Start'",
+    "키오스크, 미리 눌러 보면 쉬워요": "Kiosks are easier once you practice",
+    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "Practice cafe, restaurant, hospital, airport bus, subway and train ticket kiosks on screens like the real ones.",
+    "시작하기": "Start",
+    "🎯 미션 모드로 도전하기": "🎯 Try mission mode",
+    "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "Free · No sign-up · Nothing is really charged",
+    "이런 분께 좋아요": "Who it is for",
+    "키오스크가 낯선 부모님 세대": "Older adults new to kiosks",
+    "뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요": "Take your time without worrying about the line behind you",
+    "부모님께 알려 드리고 싶은 자녀": "Family who want to help their parents",
+    "링크 하나만 보내 드리면 휴대폰에서 바로 열려요": "Just send one link and it opens on their phone",
+    "한국 키오스크가 처음인 외국인": "Visitors using Korean kiosks for the first time",
+    "영어·일본어·중국어 화면과 안내가 있어요": "Screens and guides in English, Japanese and Chinese",
+    "이렇게 연습해요": "How it works",
+    "연습할 키오스크를 골라요": "Choose a kiosk to practice",
+    "노란 '지금 할 일' 칸을 보며 차례대로 눌러요": "Follow the yellow 'What to do' box and tap step by step",
+    "미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요": "Stuck in mission mode? Tap '💡 Help' and the button to tap will flash",
+    "이런 걸 연습해요": "What you can practice",
+    "한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.": "Step-by-step guides to Korean kiosks and the Korean words on their screens.",
+    "자주 묻는 질문": "Questions",
+    "정말 돈이 나가지 않나요?": "Am I really not charged?",
+    "네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.": "Yes. Inserting a card and paying are only pretend. We never ask for card numbers or personal information.",
+    "휴대폰으로도 되나요?": "Does it work on a phone?",
+    "네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.": "Yes. It opens in the web browser on a phone, tablet or computer. There is nothing to install.",
+    "글씨를 읽기 어려우면요?": "What if the text is hard to read?",
+    "'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.": "Turn on the 'Sound' button and the instructions are read aloud each time the screen changes.",
+    "실제 키오스크와 똑같나요?": "Is it the same as a real kiosk?",
+    "가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.": "Screens differ a little from shop to shop, but the order of steps is mostly the same, so practice helps you stay calm at a real one.",
+    "👪 자녀분께": "👪 For family members",
+    "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "Send this site's address to your parents' phone. Trying it together the first time helps even more.",
+    "← 시작 화면": "← Start screen",
   },
 });
 addLang('ja', {
@@ -3102,6 +3274,38 @@ addLang('ja', {
     "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "カートにまだ注文していないメニューがあります。先に注文してください",
     "필요한 것을 먼저 골라 주세요": "先に必要なものを選んでください",
     "직원을 불렀어요. 곧 자리로 와요": "スタッフを呼びました。すぐ席に来ます",
+    // 시작 화면
+    "'시작하기'를 눌러 보세요": "「はじめる」を押してください",
+    "키오스크, 미리 눌러 보면 쉬워요": "キオスクは、前もって押してみれば簡単です",
+    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "カフェ・食堂・病院・空港バス・地下鉄・列車の切符のキオスクを、本物に近い画面で練習できます。",
+    "시작하기": "はじめる",
+    "🎯 미션 모드로 도전하기": "🎯 ミッションモードに挑戦",
+    "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "無料 · 会員登録なし · 実際には支払われません",
+    "이런 분께 좋아요": "こんな方におすすめ",
+    "키오스크가 낯선 부모님 세대": "キオスクに慣れていないシニア世代",
+    "뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요": "後ろの行列を気にせず、ゆっくり押してみられます",
+    "부모님께 알려 드리고 싶은 자녀": "親に教えてあげたい家族",
+    "링크 하나만 보내 드리면 휴대폰에서 바로 열려요": "リンクを一つ送るだけで、スマホですぐ開けます",
+    "한국 키오스크가 처음인 외국인": "韓国のキオスクが初めての外国人",
+    "영어·일본어·중국어 화면과 안내가 있어요": "英語・日本語・中国語の画面と案内があります",
+    "이렇게 연습해요": "練習のしかた",
+    "연습할 키오스크를 골라요": "練習するキオスクを選びます",
+    "노란 '지금 할 일' 칸을 보며 차례대로 눌러요": "黄色の「やること」を見ながら順番に押します",
+    "미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요": "ミッションモードで迷ったら「💡 ヘルプ」を押します。押す場所が光ります",
+    "이런 걸 연습해요": "練習できること",
+    "한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.": "韓国のキオスクの使い方の順番と、画面に出る韓国語をまとめました。",
+    "자주 묻는 질문": "よくある質問",
+    "정말 돈이 나가지 않나요?": "本当にお金はかかりませんか?",
+    "네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.": "はい。カードの挿入や支払いはすべてまねだけです。カード番号や個人情報は受け取りません。",
+    "휴대폰으로도 되나요?": "スマホでも使えますか?",
+    "네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.": "はい。スマホ、タブレット、パソコンのブラウザですぐ開けます。アプリを入れる必要はありません。",
+    "글씨를 읽기 어려우면요?": "文字が読みにくいときは?",
+    "'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.": "「音声」ボタンをオンにすると、画面が変わるたびに案内を読み上げます。",
+    "실제 키오스크와 똑같나요?": "本物のキオスクと同じですか?",
+    "가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.": "画面は店ごとに少しずつ違いますが、選ぶ順番はほとんど同じなので、練習しておけば本番でも慌てにくくなります。",
+    "👪 자녀분께": "👪 ご家族の方へ",
+    "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "ご両親のスマホにこのサイトのアドレスを送ってあげてください。最初の一回は隣で一緒に押してみるとさらに安心です。",
+    "← 시작 화면": "← スタート画面",
   },
 });
 addLang('zh-Hans', {
@@ -4123,6 +4327,38 @@ addLang('zh-Hans', {
     "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "购物车里还有没下单的菜。请先下单",
     "필요한 것을 먼저 골라 주세요": "请先选择需要的东西",
     "직원을 불렀어요. 곧 자리로 와요": "已呼叫店员,马上会来座位",
+    // 시작 화면
+    "'시작하기'를 눌러 보세요": "请点“开始”",
+    "키오스크, 미리 눌러 보면 쉬워요": "自助机,提前按一按就不难",
+    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真实画面相似的界面,练习咖啡店、餐厅、医院、机场巴士、地铁和火车票的自助机。",
+    "시작하기": "开始",
+    "🎯 미션 모드로 도전하기": "🎯 挑战任务模式",
+    "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免费 · 无需注册 · 不会真的付款",
+    "이런 분께 좋아요": "适合这样的人",
+    "키오스크가 낯선 부모님 세대": "不熟悉自助机的长辈",
+    "뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요": "不用担心后面排队的人,慢慢按",
+    "부모님께 알려 드리고 싶은 자녀": "想教父母使用的子女",
+    "링크 하나만 보내 드리면 휴대폰에서 바로 열려요": "只要发一个链接,手机上就能直接打开",
+    "한국 키오스크가 처음인 외국인": "第一次用韩国自助机的外国人",
+    "영어·일본어·중국어 화면과 안내가 있어요": "有英语、日语、中文画面和说明",
+    "이렇게 연습해요": "练习方法",
+    "연습할 키오스크를 골라요": "选择要练习的自助机",
+    "노란 '지금 할 일' 칸을 보며 차례대로 눌러요": "看着黄色的“现在要做”框,一步一步按",
+    "미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요": "在任务模式卡住时,点“💡 帮助”,要按的地方会闪烁",
+    "이런 걸 연습해요": "可以练习这些",
+    "한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.": "整理了韩国自助机的使用步骤和画面上会出现的韩语。",
+    "자주 묻는 질문": "常见问题",
+    "정말 돈이 나가지 않나요?": "真的不会扣钱吗?",
+    "네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.": "是的。插卡和付款都只是模拟,不会收集卡号或个人信息。",
+    "휴대폰으로도 되나요?": "用手机也可以吗?",
+    "네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.": "可以。在手机、平板或电脑的浏览器中直接打开,不用安装应用。",
+    "글씨를 읽기 어려우면요?": "字看不清楚怎么办?",
+    "'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.": "打开“声音”按钮后,每次画面变化都会朗读说明。",
+    "실제 키오스크와 똑같나요?": "和真的自助机一样吗?",
+    "가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.": "每家店的画面略有不同,但操作顺序大多相似,提前练习能让您实际使用时少些慌张。",
+    "👪 자녀분께": "👪 给子女的话",
+    "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "把这个网站的网址发到父母的手机上。第一次在旁边一起按一按会更好。",
+    "← 시작 화면": "← 开始画面",
   },
 });
 addLang('zh-Hant', {
@@ -5144,6 +5380,38 @@ addLang('zh-Hant', {
     "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "購物車裡還有沒下單的菜。請先下單",
     "필요한 것을 먼저 골라 주세요": "請先選擇需要的東西",
     "직원을 불렀어요. 곧 자리로 와요": "已呼叫店員,馬上會來座位",
+    // 시작 화면
+    "'시작하기'를 눌러 보세요": "請點「開始」",
+    "키오스크, 미리 눌러 보면 쉬워요": "自助機,事先按按看就不難",
+    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真實畫面相似的介面,練習咖啡店、餐廳、醫院、機場巴士、地鐵和火車票的自助機。",
+    "시작하기": "開始",
+    "🎯 미션 모드로 도전하기": "🎯 挑戰任務模式",
+    "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免費 · 不用註冊 · 不會真的付款",
+    "이런 분께 좋아요": "適合這樣的人",
+    "키오스크가 낯선 부모님 세대": "不熟悉自助機的長輩",
+    "뒤에 줄 선 사람 걱정 없이 천천히 눌러 봐요": "不用擔心後面排隊的人,慢慢按",
+    "부모님께 알려 드리고 싶은 자녀": "想教父母使用的子女",
+    "링크 하나만 보내 드리면 휴대폰에서 바로 열려요": "只要傳一個連結,手機上就能直接打開",
+    "한국 키오스크가 처음인 외국인": "第一次用韓國自助機的外國人",
+    "영어·일본어·중국어 화면과 안내가 있어요": "有英文、日文、中文畫面和說明",
+    "이렇게 연습해요": "練習方法",
+    "연습할 키오스크를 골라요": "選擇要練習的自助機",
+    "노란 '지금 할 일' 칸을 보며 차례대로 눌러요": "看著黃色的「現在要做」框,一步一步按",
+    "미션 모드에서 막히면 '💡 도움말'을 눌러요. 누를 곳이 반짝여요": "在任務模式卡住時,點「💡 幫助」,要按的地方會閃爍",
+    "이런 걸 연습해요": "可以練習這些",
+    "한국 키오스크를 쓰는 순서와 화면에 나오는 한국어를 정리했어요.": "整理了韓國自助機的使用步驟和畫面上會出現的韓文。",
+    "자주 묻는 질문": "常見問題",
+    "정말 돈이 나가지 않나요?": "真的不會扣錢嗎?",
+    "네. 카드 넣기와 결제는 모두 흉내만 내요. 카드 번호나 개인정보는 받지 않아요.": "是的。插卡和付款都只是模擬,不會蒐集卡號或個人資料。",
+    "휴대폰으로도 되나요?": "用手機也可以嗎?",
+    "네. 휴대폰, 태블릿, 컴퓨터의 인터넷 창에서 바로 열려요. 앱을 깔지 않아도 돼요.": "可以。在手機、平板或電腦的瀏覽器中直接打開,不用安裝App。",
+    "글씨를 읽기 어려우면요?": "字看不清楚怎麼辦?",
+    "'소리' 버튼을 켜면 화면이 바뀔 때마다 안내를 소리로 읽어 드려요.": "打開「聲音」按鈕後,每次畫面變化都會朗讀說明。",
+    "실제 키오스크와 똑같나요?": "和真的自助機一樣嗎?",
+    "가게마다 화면은 조금씩 달라요. 그래도 고르는 순서는 대부분 비슷해서, 연습해 두면 실제로도 덜 당황할 수 있어요.": "每家店的畫面略有不同,但操作順序大多相似,事先練習能讓您實際使用時少些慌張。",
+    "👪 자녀분께": "👪 給子女的話",
+    "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "把這個網站的網址傳到父母的手機上。第一次在旁邊一起按按看會更好。",
+    "← 시작 화면": "← 開始畫面",
   },
 });
 /* @@LANG-PACKS@@ */
@@ -10061,12 +10329,26 @@ function toggleSound() {
   else stopSpeaking();
 }
 
+// 시작 화면의 '이런 걸 연습해요' 단추와 미션 개수
+function renderStart() {
+  $('#startChips').innerHTML = Object.entries(PRACTICES).map(([id, p]) => `
+    <button class="sv-chip" data-app="practice" data-arg="${id}"><span aria-hidden="true">${p.emoji}</span>${E(p.title)}</button>`).join('');
+  $('#startMissionCount').textContent = `${MISSIONS.filter(m => doneMissions.has(m.id)).length}/${MISSIONS.length}`;
+}
+
 function showView(view) {
   app.view = view;
+  $('#startView').hidden = view !== 'start';
   $('#homeView').hidden = view !== 'home';
   $('#missionView').hidden = view !== 'missions';
   $('#practiceView').hidden = view !== 'practice';
   if (view !== 'practice') { clearTimers(); hideToast(); }
+  if (view === 'start') {
+    renderStart();
+    $('#startView').scrollTop = 0;
+    $('#startTitle').focus({ preventScroll: true });
+    if (app.sound) speak(T("'시작하기'를 눌러 보세요"));
+  }
   if (view === 'home') {
     renderHome();
     $('#homeView').scrollTop = 0;
@@ -10160,6 +10442,7 @@ function applyStatic() {
   $$('a[data-page]').forEach(a => { a.href = a.dataset.page + (keepLang ? `?lang=${lang}` : ''); });
   $$('a[data-guide]').forEach(a => { a.href = curLang().guide; });
   $$('[data-ko-only]').forEach(el => { el.hidden = lang !== 'ko'; });
+  $$('[data-not-ko]').forEach(el => { el.hidden = lang === 'ko'; });
   $$('a[data-contact]').forEach(a => { a.href = lang === 'ko' ? CONTACT.ko : CONTACT.other; });
   let canon = $('link[rel="canonical"]');
   if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
@@ -10225,6 +10508,7 @@ function setLang(id) {
   updateSoundButtons();
   hideToast();
   $('#toast').textContent = '';
+  if (app.view === 'start') renderStart();
   if (app.view === 'home') renderHome();
   if (app.view === 'missions') renderMissions();
   if (app.view === 'practice' && state) { renderPracticeHeader(); render(); }
@@ -10236,6 +10520,7 @@ function setLang(id) {
    16) 버튼 연결
    ===================================================================== */
 const APP_ACTIONS = {
+  start: () => showView('start'),
   home: () => showView('home'),
   missions: () => showView('missions'),
   practice: id => startPractice(id),
@@ -10273,7 +10558,7 @@ document.addEventListener('keydown', e => {
 lang = detectLang();
 applyStatic();
 if (speech.supported && 'onvoiceschanged' in window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
-showView('home');
+showView('start');
 if (!new URLSearchParams(location.search).has('lang')) showLangSuggest(browserLang());
 // 안내 페이지의 '직접 해 보기' 버튼: ?practice=cafe 처럼 들어오면 그 연습을 바로 시작
 const directPractice = new URLSearchParams(location.search).get('practice');
