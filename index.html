@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국 키오스크 연습</title>
-<meta name="description" content="카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
+<meta name="description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한국 키오스크 연습 · Korea Kiosk Practice">
-<meta property="og:description" content="카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
+<meta property="og:description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
 <meta name="theme-color" content="#3F3A36">
 <meta name="format-detection" content="telephone=no">
 <meta name="google-adsense-account" content="ca-pub-7426969547164889">
@@ -100,6 +100,7 @@
   .page-head p, .page-sub { font-size: 21px; color: var(--muted); }
   .page-h2 { font-size: 24px; font-weight: 800; }
   .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .home-grid .home-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-card {
     min-height: 176px;
     padding: 16px 10px;
@@ -704,6 +705,31 @@
   .toast.show { opacity: 1; transform: none; }
 
   /* ================= 휴대폰 ================= */
+  /* 식당 테이블 주문 */
+  .start-table { padding: 6px 18px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 22px; font-weight: 800; }
+  .table-tools { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 0; }
+  .table-tool { min-height: 56px; padding: 4px 8px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .table-warn { flex: none; margin: 0 12px 8px; }
+  .tline-list { width: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .tline { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 2px solid var(--line); text-align: left; }
+  .tline .row-art { width: 52px; height: 52px; }
+  .row-art .art-emoji { font-size: 34px; }
+  .tline .row-art .art-emoji { font-size: 28px; }
+  .tline-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tline-end { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 20px; }
+  .tline-end b { font-size: 21px; }
+  .call-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .call-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 16px; background: var(--soft); border: 2px solid transparent; }
+  .call-row.on { border-color: var(--action); }
+  .call-emoji { flex: none; font-size: 30px; line-height: 1; }
+  .call-name { flex: 1; min-width: 0; font-size: 21px; font-weight: 800; line-height: 1.2; }
+  .call-row .qty { flex: none; background: #fff; }
+  .call-row .qty-btn { width: 48px; height: 48px; }
+  .call-row .qty-num { min-width: 32px; }
+  .call-toggle { flex: none; min-width: 112px; min-height: 54px; padding: 0 10px; border-radius: 12px; border: 2px solid #CFC7BD; background: #fff; font-size: 20px; font-weight: 800; }
+  .call-toggle[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+  .ordered-foot .btn.big { flex: 1; min-width: 0; padding: 4px 8px; font-size: 22px; line-height: 1.15; }
+  .big-emoji { font-size: 56px; line-height: 1; }
   @media (max-width: 520px) {
     .app { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
     .stage { gap: 8px; }
@@ -768,6 +794,8 @@
     .arrow { font-size: 30px; }
     .key { min-height: 50px; }
     .verify .title { display: none; }
+    .table-tools { padding-top: 6px; }
+    .table-tool { min-height: 48px; }
   }
   @media (max-height: 560px) {
     .app { height: auto; min-height: 100dvh; container-type: normal; }
@@ -902,6 +930,11 @@ const M_KO = {
   countItem: (name, q) => `${name} ${q}개`,
   totalLine: (c, w) => `총 ${c}개 · ${w}`,
   countTotal: c => `총 ${c}개`,
+  tableNo: n => `${n}번 테이블`,
+  countUnit: (name, q, unit) => `${name} ${q}${unit}`,
+  qtyUnit: (q, unit) => `${q}${unit}`,
+  cartLine: w => `합계 ${w}`,
+  callLine: list => `부탁한 것: ${list}`,
   inCartBadge: n => `✓ ${n}개`,
   inCartAria: n => `${n}개 담음`,
   reqHelp: () => '<span class="req">필수</span> 표시는 꼭 골라야 해요',
@@ -999,6 +1032,12 @@ const M_KO = {
   dCustomExtra: l => `미션에 없는 '${l}'도 하셨어요`,
   dQty: (n, w, g, u) => `${josa(n, '을', '를')} ${w}${u} 대신 ${g}${u} 담으셨어요`,
   dExtraItem: n => `미션에 없는 '${n}'도 담으셨어요`,
+  dTMissing: n => `${josa(n, '을', '를')} 주문하지 않으셨어요`,
+  dTQty: (n, w, g, u) => `${josa(n, '을', '를')} ${w}${u} 대신 ${g}${u} 주문하셨어요`,
+  dTExtra: n => `미션에 없는 '${n}'도 주문하셨어요`,
+  dLater: n => `${josa(n, '을', '를')} '추가 주문하기'로 따로 시키지 않으셨어요`,
+  dCall: (n, w, g, u) => (g ? `${josa(n, '을', '를')} ${w}${u} 대신 ${g}${u} 부탁하셨어요` : `직원 호출로 ${josa(n, '을', '를')} 부탁하지 않으셨어요`),
+  dRemoved: n => `${josa(n, '을', '를')} 장바구니에서 빼지 않으셨어요`,
   dUpsell: s => `디저트 권유 창에서 '${s}' 대신 디저트를 담으셨어요`,
   dPick: (what, w, g) => `${what}에서 '${w}' 대신 '${g}'${pick(g, '을', '를')} 고르셨어요`,
   dCopies: (w, g) => `${w}부 대신 ${g}부를 고르셨어요`,
@@ -1045,6 +1084,17 @@ addLang('en', {
     countItem: (name, q) => `${name} × ${q}`,
     totalLine: (c, w) => `${c} item${c === 1 ? '' : 's'} · ${w}`,
     countTotal: c => `${c} item${c === 1 ? '' : 's'}`,
+    tableNo: n => `Table ${n}`,
+    countUnit: (name, q) => `${name} × ${q}`,
+    qtyUnit: q => `× ${q}`,
+    cartLine: w => `Total ${w}`,
+    callLine: list => `Requested: ${list}`,
+    dTMissing: n => `You didn't order ${n}`,
+    dTQty: (n, w, g) => `${n}: you ordered ${g} instead of ${w}`,
+    dTExtra: n => `You also ordered '${n}', which wasn't in the mission`,
+    dLater: n => `You didn't order ${n} separately with 'Order more'`,
+    dCall: (n, w, g) => (g ? `${n}: you asked for ${g} instead of ${w}` : `You didn't ask for ${n} with 'Call staff'`),
+    dRemoved: n => `You didn't remove ${n} from the cart`,
     inCartBadge: n => `✓ ${n}`,
     inCartAria: n => `${n} in cart`,
     reqHelp: () => 'You must choose the items marked <span class="req">Required</span>',
@@ -1878,7 +1928,7 @@ addLang('en', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "You've already paid. Go through the gate",
     "카드를 단말기에 대기": "Tap the card on the reader",
     // 검색 설명
-    "카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe and burger orders, hospital check-in, payment and certificates, airport bus, subway and train tickets, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe, burger and restaurant orders, hospital check-in, payment and certificates, airport bus, subway and train tickets, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
     // 기차표
     "기차표": "Train ticket",
     "기차역에서 승차권 사기": "Buy a ticket at the train station",
@@ -1950,6 +2000,87 @@ addLang('en', {
     "이미 지난 시각이에요. 다른 시각을 골라 주세요": "That time has passed. Please choose another time",
     "창측": "window side",
     "내측": "aisle side",
+    // 식당 테이블 주문
+    "식당 주문": "Restaurant order",
+    "식탁 태블릿으로 주문하기": "Order on the table tablet",
+    "이 가게는 고기를 처음 주문할 때 2인분부터, 추가 주문은 1인분부터 시킬 수 있어요": "At this restaurant, your first meat order must be at least 2 servings. After that, you can add 1 serving at a time",
+    "술은 직원이 신분증을 확인할 수 있어요": "Staff may check your ID when you order alcohol",
+    "한상가득": "Hansang Gadeuk",
+    "맵기": "Spiciness",
+    "맵기를 골라 보세요": "Choose how spicy",
+    "순한맛": "Mild",
+    "보통맛": "Normal",
+    "매운맛": "Spicy",
+    "라면사리 추가": "Add ramyeon noodles",
+    "추가": "Add",
+    "고기": "Meat",
+    "인분": "servings",
+    "식사": "Meals",
+    "찌개": "Stews",
+    "병": "bottles",
+    "삼겹살": "Pork belly",
+    "목살": "Pork neck",
+    "소갈비살": "Beef rib meat",
+    "공기밥": "Bowl of rice",
+    "물냉면": "Cold noodle soup",
+    "비빔냉면": "Spicy cold noodles",
+    "김치찌개": "Kimchi stew",
+    "된장찌개": "Soybean paste stew",
+    "순두부찌개": "Soft tofu stew",
+    "계란찜": "Steamed egg",
+    "소주": "Soju",
+    "맥주": "Beer",
+    "물": "Water",
+    "앞접시": "Small plates",
+    "수저 세트": "Cutlery",
+    "벌": "sets",
+    "물티슈": "Wet wipes",
+    "반찬 더 주세요": "More side dishes",
+    "직원만 부르기": "Just call staff",
+    "다 드셨으면 카운터로 가요": "When you have finished eating, go to the counter",
+    "직원에게 '7번 테이블이요'라고 말해요": "Tell the staff your table number: 'Table 7'",
+    "카드를 내면 계산이 끝나요": "Hand over your card to pay",
+    "함께 온 사람과 나눠 내려면 '따로 계산해 주세요'라고 말해요": "To split the bill, say 'ttaro gyesanhae juseyo' (separate checks, please)",
+    "김치찌개 1개(보통맛)와 공기밥 1개 주문하기": "Order 1 kimchi stew (Normal spiciness) and 1 bowl of rice",
+    "삼겹살 2인분과 콜라 1병 주문하기": "Order 2 servings of pork belly and 1 cola",
+    "된장찌개 1개를 주문하고, 직원 호출로 물 1병과 앞접시 2개 부탁하기": "Order 1 soybean paste stew, then use 'Call staff' to ask for 1 bottle of water and 2 small plates",
+    "물냉면 1개를 주문한 다음, 추가 주문으로 계란찜 1개 시키기": "Order 1 cold noodle soup, then use 'Order more' to order 1 steamed egg",
+    "비빔냉면 1개와 사이다 1병을 담았다가, 사이다는 빼고 주문하기": "Put 1 spicy cold noodles and 1 lemon-lime soda in the cart, then remove the soda and order",
+    "장바구니": "Cart",
+    "다 담으셨으면 '장바구니'를 눌러 보세요": "When you're done, tap 'Cart'",
+    "먹고 싶은 메뉴를 눌러 보세요": "Tap a dish you want to eat",
+    "장바구니 확인": "Check your cart",
+    "주문하기": "Order",
+    "확인하셨으면 '주문하기'를 눌러 보세요": "If everything is right, tap 'Order'",
+    "주문이 주방에 들어갔어요": "Your order went to the kitchen",
+    "음식은 직원이 자리로 가져다줘요.": "Staff will bring the food to your table.",
+    "추가 주문하기": "Order more",
+    "다 먹었어요": "Done eating",
+    "'추가 주문하기'나 '다 먹었어요'를 눌러 보세요": "Tap 'Order more' or 'Done eating'",
+    "계산은 카운터에서 해요": "Pay at the counter",
+    "테이블 번호": "Table number",
+    "카운터에 가서 테이블 번호를 말하고 계산해요": "Go to the counter, say your table number and pay",
+    "직원 호출": "Call staff",
+    "주문 내역": "My orders",
+    "이대로 주문할까요?": "Order these items?",
+    "주문하면 화면에서 취소할 수 없어요. 바꾸려면 직원을 불러 주세요": "Once you order, you can't cancel it on the screen. To change it, call the staff",
+    "주문 금액": "Order total",
+    "주문할 메뉴가 맞으면 '확인'을 눌러 보세요": "If the order is right, tap 'OK'",
+    "무엇이 필요하세요?": "What do you need?",
+    "필요한 것과 개수를 고르고 호출하면 직원이 자리로 와요.": "Choose what you need and how many, then call. Staff will come to your table.",
+    "✓ 골랐어요": "✓ Selected",
+    "고르기": "Select",
+    "호출하기": "Call",
+    "다 고르셨으면 '호출하기'를 눌러 보세요": "When you're done, tap 'Call'",
+    "필요한 것을 골라 보세요": "Choose what you need",
+    "지금까지 합계": "Total so far",
+    "계산은 다 드신 뒤 카운터에서 해요.": "Pay at the counter after you finish eating.",
+    "아직 주문한 메뉴가 없어요.": "You haven't ordered anything yet.",
+    "지금까지 주문한 메뉴와 합계를 확인해 보세요": "Check what you've ordered and the total so far",
+    "먼저 메뉴를 주문해 주세요": "Please order something first",
+    "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "Your cart has items you haven't ordered yet. Please order them first",
+    "필요한 것을 먼저 골라 주세요": "Please choose what you need first",
+    "직원을 불렀어요. 곧 자리로 와요": "Staff have been called and will come to your table soon",
   },
 });
 addLang('ja', {
@@ -1974,6 +2105,17 @@ addLang('ja', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `計${c}点・${w}`,
     countTotal: c => `計${c}点`,
+    tableNo: n => `${n}番テーブル`,
+    countUnit: (name, q, unit) => `${name} ${q}${unit}`,
+    qtyUnit: (q, unit) => `${q}${unit}`,
+    cartLine: w => `合計 ${w}`,
+    callLine: list => `頼んだもの: ${list}`,
+    dTMissing: n => `${n}を注文していません`,
+    dTQty: (n, w, g, u) => `${n}を${w}${u}ではなく${g}${u}注文しました`,
+    dTExtra: n => `ミッションにない「${n}」も注文しました`,
+    dLater: n => `${n}を「追加注文する」で別に頼んでいません`,
+    dCall: (n, w, g, u) => (g ? `${n}を${w}${u}ではなく${g}${u}頼みました` : `スタッフ呼び出しで${n}を頼んでいません`),
+    dRemoved: n => `${n}をカートから外していません`,
     inCartBadge: n => `✓ ${n}`,
     inCartAria: n => `${n}個入っています`,
     reqHelp: () => '<span class="req">必須</span>の項目は必ず選んでください',
@@ -2807,7 +2949,7 @@ addLang('ja', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "支払いはもう終わっています。改札を通ってみましょう",
     "카드를 단말기에 대기": "カードを読み取り機にタッチする",
     // 검색 설명
-    "카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガーの注文、病院の受付・会計・証明書発行、空港バスの乗車券、地下鉄の交通カード、列車の乗車券のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガー・食堂の注文、病院の受付・会計・証明書発行、空港バスの乗車券、地下鉄の交通カード、列車の乗車券のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
     // 기차표
     "기차표": "列車の切符",
     "기차역에서 승차권 사기": "駅で乗車券を買う",
@@ -2879,6 +3021,87 @@ addLang('ja', {
     "이미 지난 시각이에요. 다른 시각을 골라 주세요": "すでに過ぎた時刻です。別の時刻を選んでください",
     "창측": "窓側",
     "내측": "通路側",
+    // 식당 테이블 주문
+    "식당 주문": "食堂の注文",
+    "식탁 태블릿으로 주문하기": "テーブルのタブレットで注文",
+    "이 가게는 고기를 처음 주문할 때 2인분부터, 추가 주문은 1인분부터 시킬 수 있어요": "この店では、肉は最初の注文は2人前から、追加注文は1人前から頼めます",
+    "술은 직원이 신분증을 확인할 수 있어요": "お酒はスタッフが身分証を確認することがあります",
+    "한상가득": "ハンサンカドゥク",
+    "맵기": "辛さ",
+    "맵기를 골라 보세요": "辛さを選んでください",
+    "순한맛": "甘口",
+    "보통맛": "中辛",
+    "매운맛": "辛口",
+    "라면사리 추가": "ラーメン麺の追加",
+    "추가": "追加",
+    "고기": "肉",
+    "인분": "人前",
+    "식사": "食事",
+    "찌개": "チゲ",
+    "병": "本",
+    "삼겹살": "サムギョプサル",
+    "목살": "豚肩ロース",
+    "소갈비살": "牛カルビ",
+    "공기밥": "ご飯",
+    "물냉면": "水冷麺",
+    "비빔냉면": "ビビン冷麺",
+    "김치찌개": "キムチチゲ",
+    "된장찌개": "テンジャンチゲ",
+    "순두부찌개": "スンドゥブチゲ",
+    "계란찜": "ケランチム",
+    "소주": "焼酎",
+    "맥주": "ビール",
+    "물": "水",
+    "앞접시": "取り皿",
+    "수저 세트": "スプーンと箸",
+    "벌": "組",
+    "물티슈": "ウェットティッシュ",
+    "반찬 더 주세요": "おかずのおかわり",
+    "직원만 부르기": "スタッフだけ呼ぶ",
+    "다 드셨으면 카운터로 가요": "食べ終わったらレジへ行きます",
+    "직원에게 '7번 테이블이요'라고 말해요": "スタッフに「7番テーブルです」と言います",
+    "카드를 내면 계산이 끝나요": "カードを出せばお会計が終わります",
+    "함께 온 사람과 나눠 내려면 '따로 계산해 주세요'라고 말해요": "一緒に来た人と別々に払うなら「タロ ケサネ ジュセヨ(別々にお願いします)」と言います",
+    "김치찌개 1개(보통맛)와 공기밥 1개 주문하기": "キムチチゲ1つ(中辛)とご飯1つを注文する",
+    "삼겹살 2인분과 콜라 1병 주문하기": "サムギョプサル2人前とコーラ1本を注文する",
+    "된장찌개 1개를 주문하고, 직원 호출로 물 1병과 앞접시 2개 부탁하기": "テンジャンチゲを1つ注文し、スタッフ呼び出しで水1本と取り皿2枚を頼む",
+    "물냉면 1개를 주문한 다음, 추가 주문으로 계란찜 1개 시키기": "水冷麺を1つ注文したあと、追加注文でケランチムを1つ頼む",
+    "비빔냉면 1개와 사이다 1병을 담았다가, 사이다는 빼고 주문하기": "ビビン冷麺1つとサイダー1本をカートに入れてから、サイダーを外して注文する",
+    "장바구니": "カート",
+    "다 담으셨으면 '장바구니'를 눌러 보세요": "選び終わったら「カート」を押してください",
+    "먹고 싶은 메뉴를 눌러 보세요": "食べたいメニューを押してください",
+    "장바구니 확인": "カートの確認",
+    "주문하기": "注文する",
+    "확인하셨으면 '주문하기'를 눌러 보세요": "確認したら「注文する」を押してください",
+    "주문이 주방에 들어갔어요": "注文が厨房に届きました",
+    "음식은 직원이 자리로 가져다줘요.": "料理はスタッフが席まで運んでくれます。",
+    "추가 주문하기": "追加注文する",
+    "다 먹었어요": "食べ終わりました",
+    "'추가 주문하기'나 '다 먹었어요'를 눌러 보세요": "「追加注文する」か「食べ終わりました」を押してください",
+    "계산은 카운터에서 해요": "お会計はレジでします",
+    "테이블 번호": "テーブル番号",
+    "카운터에 가서 테이블 번호를 말하고 계산해요": "レジでテーブル番号を伝えて会計します",
+    "직원 호출": "スタッフ呼び出し",
+    "주문 내역": "注文履歴",
+    "이대로 주문할까요?": "この内容で注文しますか?",
+    "주문하면 화면에서 취소할 수 없어요. 바꾸려면 직원을 불러 주세요": "注文すると画面では取り消せません。変えたいときはスタッフを呼んでください",
+    "주문 금액": "注文金額",
+    "주문할 메뉴가 맞으면 '확인'을 눌러 보세요": "注文内容が合っていれば「確認」を押してください",
+    "무엇이 필요하세요?": "何が必要ですか?",
+    "필요한 것과 개수를 고르고 호출하면 직원이 자리로 와요.": "必要なものと数を選んで呼び出すと、スタッフが席に来ます。",
+    "✓ 골랐어요": "✓ 選択済み",
+    "고르기": "選ぶ",
+    "호출하기": "呼び出す",
+    "다 고르셨으면 '호출하기'를 눌러 보세요": "選び終わったら「呼び出す」を押してください",
+    "필요한 것을 골라 보세요": "必要なものを選んでください",
+    "지금까지 합계": "これまでの合計",
+    "계산은 다 드신 뒤 카운터에서 해요.": "お会計は食べ終わってからレジでします。",
+    "아직 주문한 메뉴가 없어요.": "まだ注文したメニューはありません。",
+    "지금까지 주문한 메뉴와 합계를 확인해 보세요": "これまでに注文したメニューと合計を確認してください",
+    "먼저 메뉴를 주문해 주세요": "先にメニューを注文してください",
+    "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "カートにまだ注文していないメニューがあります。先に注文してください",
+    "필요한 것을 먼저 골라 주세요": "先に必要なものを選んでください",
+    "직원을 불렀어요. 곧 자리로 와요": "スタッフを呼びました。すぐ席に来ます",
   },
 });
 addLang('zh-Hans', {
@@ -2903,6 +3126,17 @@ addLang('zh-Hans', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `共${c}件 · ${w}`,
     countTotal: c => `共${c}件`,
+    tableNo: n => `${n}号桌`,
+    countUnit: (name, q, unit) => `${name} ${q}${unit}`,
+    qtyUnit: (q, unit) => `${q}${unit}`,
+    cartLine: w => `合计 ${w}`,
+    callLine: list => `已请求:${list}`,
+    dTMissing: n => `没有点${n}`,
+    dTQty: (n, w, g, u) => `${n}点了${g}${u},而不是${w}${u}`,
+    dTExtra: n => `还点了任务里没有的“${n}”`,
+    dLater: n => `没有用“加点”另外点${n}`,
+    dCall: (n, w, g, u) => (g ? `${n}要了${g}${u},而不是${w}${u}` : `没有用“呼叫店员”要${n}`),
+    dRemoved: n => `没有把${n}从购物车里删掉`,
     inCartBadge: n => `✓ ${n}`,
     inCartAria: n => `已加入${n}个`,
     reqHelp: () => '标有<span class="req">必选</span>的项目一定要选',
@@ -3736,7 +3970,7 @@ addLang('zh-Hans', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已经付过款了。请通过闸机",
     "카드를 단말기에 대기": "在读卡器上刷卡",
     // 검색 설명
-    "카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店和汉堡店点餐、医院挂号·缴费·打印证明、机场巴士车票、地铁交通卡和火车票等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店、汉堡店和餐厅点餐、医院挂号·缴费·打印证明、机场巴士车票、地铁交通卡和火车票等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
     // 기차표
     "기차표": "火车票",
     "기차역에서 승차권 사기": "在火车站买车票",
@@ -3808,6 +4042,87 @@ addLang('zh-Hans', {
     "이미 지난 시각이에요. 다른 시각을 골라 주세요": "这个时间已经过了。请选择其他时间",
     "창측": "靠窗",
     "내측": "靠走道",
+    // 식당 테이블 주문
+    "식당 주문": "餐厅点餐",
+    "식탁 태블릿으로 주문하기": "用餐桌平板点餐",
+    "이 가게는 고기를 처음 주문할 때 2인분부터, 추가 주문은 1인분부터 시킬 수 있어요": "本店烤肉第一次点需2份起,加点可1份起",
+    "술은 직원이 신분증을 확인할 수 있어요": "点酒时店员可能会查看身份证件",
+    "한상가득": "满桌饭馆",
+    "맵기": "辣度",
+    "맵기를 골라 보세요": "请选择辣度",
+    "순한맛": "微辣",
+    "보통맛": "中辣",
+    "매운맛": "重辣",
+    "라면사리 추가": "加泡面",
+    "추가": "加",
+    "고기": "烤肉",
+    "인분": "份",
+    "식사": "主食",
+    "찌개": "汤锅",
+    "병": "瓶",
+    "삼겹살": "五花肉",
+    "목살": "猪颈肉",
+    "소갈비살": "牛肋条",
+    "공기밥": "米饭",
+    "물냉면": "水冷面",
+    "비빔냉면": "拌冷面",
+    "김치찌개": "泡菜锅",
+    "된장찌개": "大酱汤",
+    "순두부찌개": "嫩豆腐锅",
+    "계란찜": "蒸蛋",
+    "소주": "烧酒",
+    "맥주": "啤酒",
+    "물": "水",
+    "앞접시": "小碟子",
+    "수저 세트": "勺子和筷子",
+    "벌": "套",
+    "물티슈": "湿巾",
+    "반찬 더 주세요": "加小菜",
+    "직원만 부르기": "只叫店员",
+    "다 드셨으면 카운터로 가요": "吃完后去柜台",
+    "직원에게 '7번 테이블이요'라고 말해요": "跟店员说“7号桌”",
+    "카드를 내면 계산이 끝나요": "递上卡就能结账",
+    "함께 온 사람과 나눠 내려면 '따로 계산해 주세요'라고 말해요": "想和同伴分开付,就说“ttaro gyesanhae juseyo”(请分开结账)",
+    "김치찌개 1개(보통맛)와 공기밥 1개 주문하기": "点1份泡菜锅(中辣)和1碗米饭",
+    "삼겹살 2인분과 콜라 1병 주문하기": "点2份五花肉和1瓶可乐",
+    "된장찌개 1개를 주문하고, 직원 호출로 물 1병과 앞접시 2개 부탁하기": "点1份大酱汤,再用“呼叫店员”要1瓶水和2个小碟子",
+    "물냉면 1개를 주문한 다음, 추가 주문으로 계란찜 1개 시키기": "点1份水冷面后,再用“加点”点1份蒸蛋",
+    "비빔냉면 1개와 사이다 1병을 담았다가, 사이다는 빼고 주문하기": "把1份拌冷面和1瓶汽水加入购物车后,删掉汽水再下单",
+    "장바구니": "购物车",
+    "다 담으셨으면 '장바구니'를 눌러 보세요": "选好后请点“购物车”",
+    "먹고 싶은 메뉴를 눌러 보세요": "请点想吃的菜",
+    "장바구니 확인": "确认购物车",
+    "주문하기": "下单",
+    "확인하셨으면 '주문하기'를 눌러 보세요": "确认后请点“下单”",
+    "주문이 주방에 들어갔어요": "订单已送到厨房",
+    "음식은 직원이 자리로 가져다줘요.": "店员会把菜送到座位上。",
+    "추가 주문하기": "加点",
+    "다 먹었어요": "吃完了",
+    "'추가 주문하기'나 '다 먹었어요'를 눌러 보세요": "请点“加点”或“吃完了”",
+    "계산은 카운터에서 해요": "请到柜台结账",
+    "테이블 번호": "桌号",
+    "카운터에 가서 테이블 번호를 말하고 계산해요": "到柜台说出桌号再结账",
+    "직원 호출": "呼叫店员",
+    "주문 내역": "点餐记录",
+    "이대로 주문할까요?": "就这样下单吗?",
+    "주문하면 화면에서 취소할 수 없어요. 바꾸려면 직원을 불러 주세요": "下单后无法在屏幕上取消。要修改请叫店员",
+    "주문 금액": "点餐金额",
+    "주문할 메뉴가 맞으면 '확인'을 눌러 보세요": "内容没错的话请点“确认”",
+    "무엇이 필요하세요?": "需要什么?",
+    "필요한 것과 개수를 고르고 호출하면 직원이 자리로 와요.": "选好需要的东西和数量后呼叫,店员会来座位。",
+    "✓ 골랐어요": "✓ 已选",
+    "고르기": "选择",
+    "호출하기": "呼叫",
+    "다 고르셨으면 '호출하기'를 눌러 보세요": "选好后请点“呼叫”",
+    "필요한 것을 골라 보세요": "请选择需要的东西",
+    "지금까지 합계": "目前合计",
+    "계산은 다 드신 뒤 카운터에서 해요.": "吃完后到柜台结账。",
+    "아직 주문한 메뉴가 없어요.": "还没有点任何菜。",
+    "지금까지 주문한 메뉴와 합계를 확인해 보세요": "请确认目前点的菜和合计",
+    "먼저 메뉴를 주문해 주세요": "请先点菜",
+    "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "购物车里还有没下单的菜。请先下单",
+    "필요한 것을 먼저 골라 주세요": "请先选择需要的东西",
+    "직원을 불렀어요. 곧 자리로 와요": "已呼叫店员,马上会来座位",
   },
 });
 addLang('zh-Hant', {
@@ -3832,6 +4147,17 @@ addLang('zh-Hant', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `共${c}件 · ${w}`,
     countTotal: c => `共${c}件`,
+    tableNo: n => `${n}號桌`,
+    countUnit: (name, q, unit) => `${name} ${q}${unit}`,
+    qtyUnit: (q, unit) => `${q}${unit}`,
+    cartLine: w => `合計 ${w}`,
+    callLine: list => `已請求:${list}`,
+    dTMissing: n => `沒有點${n}`,
+    dTQty: (n, w, g, u) => `${n}點了${g}${u},而不是${w}${u}`,
+    dTExtra: n => `還點了任務裡沒有的「${n}」`,
+    dLater: n => `沒有用「加點」另外點${n}`,
+    dCall: (n, w, g, u) => (g ? `${n}要了${g}${u},而不是${w}${u}` : `沒有用「呼叫店員」要${n}`),
+    dRemoved: n => `沒有把${n}從購物車裡刪掉`,
     inCartBadge: n => `✓ ${n}`,
     inCartAria: n => `已加入${n}個`,
     reqHelp: () => '標有<span class="req">必選</span>的項目一定要選',
@@ -4665,7 +4991,7 @@ addLang('zh-Hant', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已經付過款了。請通過閘門",
     "카드를 단말기에 대기": "在感應器上刷卡",
     // 검색 설명
-    "카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店和漢堡店點餐、醫院掛號·繳費·列印證明、機場巴士車票、地鐵交通卡和火車票等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店、漢堡店和餐廳點餐、醫院掛號·繳費·列印證明、機場巴士車票、地鐵交通卡和火車票等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
     // 기차표
     "기차표": "火車票",
     "기차역에서 승차권 사기": "在火車站買車票",
@@ -4737,6 +5063,87 @@ addLang('zh-Hant', {
     "이미 지난 시각이에요. 다른 시각을 골라 주세요": "這個時間已經過了。請選擇其他時間",
     "창측": "靠窗",
     "내측": "靠走道",
+    // 식당 테이블 주문
+    "식당 주문": "餐廳點餐",
+    "식탁 태블릿으로 주문하기": "用餐桌平板點餐",
+    "이 가게는 고기를 처음 주문할 때 2인분부터, 추가 주문은 1인분부터 시킬 수 있어요": "本店烤肉第一次點需2份起,加點可1份起",
+    "술은 직원이 신분증을 확인할 수 있어요": "點酒時店員可能會查看身分證件",
+    "한상가득": "滿桌飯館",
+    "맵기": "辣度",
+    "맵기를 골라 보세요": "請選擇辣度",
+    "순한맛": "小辣",
+    "보통맛": "中辣",
+    "매운맛": "大辣",
+    "라면사리 추가": "加泡麵",
+    "추가": "加",
+    "고기": "烤肉",
+    "인분": "份",
+    "식사": "主食",
+    "찌개": "湯鍋",
+    "병": "瓶",
+    "삼겹살": "五花肉",
+    "목살": "豬頸肉",
+    "소갈비살": "牛肋條",
+    "공기밥": "白飯",
+    "물냉면": "水冷麵",
+    "비빔냉면": "拌冷麵",
+    "김치찌개": "泡菜鍋",
+    "된장찌개": "大醬湯",
+    "순두부찌개": "嫩豆腐鍋",
+    "계란찜": "蒸蛋",
+    "소주": "燒酒",
+    "맥주": "啤酒",
+    "물": "水",
+    "앞접시": "小盤子",
+    "수저 세트": "湯匙和筷子",
+    "벌": "套",
+    "물티슈": "濕紙巾",
+    "반찬 더 주세요": "加小菜",
+    "직원만 부르기": "只叫店員",
+    "다 드셨으면 카운터로 가요": "吃完後去櫃台",
+    "직원에게 '7번 테이블이요'라고 말해요": "跟店員說「7號桌」",
+    "카드를 내면 계산이 끝나요": "遞上卡就能結帳",
+    "함께 온 사람과 나눠 내려면 '따로 계산해 주세요'라고 말해요": "想和同伴分開付,就說「ttaro gyesanhae juseyo」(請分開結帳)",
+    "김치찌개 1개(보통맛)와 공기밥 1개 주문하기": "點1份泡菜鍋(中辣)和1碗白飯",
+    "삼겹살 2인분과 콜라 1병 주문하기": "點2份五花肉和1瓶可樂",
+    "된장찌개 1개를 주문하고, 직원 호출로 물 1병과 앞접시 2개 부탁하기": "點1份大醬湯,再用「呼叫店員」要1瓶水和2個小盤子",
+    "물냉면 1개를 주문한 다음, 추가 주문으로 계란찜 1개 시키기": "點1份水冷麵後,再用「加點」點1份蒸蛋",
+    "비빔냉면 1개와 사이다 1병을 담았다가, 사이다는 빼고 주문하기": "把1份拌冷麵和1瓶汽水加入購物車後,刪掉汽水再下單",
+    "장바구니": "購物車",
+    "다 담으셨으면 '장바구니'를 눌러 보세요": "選好後請點「購物車」",
+    "먹고 싶은 메뉴를 눌러 보세요": "請點想吃的菜",
+    "장바구니 확인": "確認購物車",
+    "주문하기": "下單",
+    "확인하셨으면 '주문하기'를 눌러 보세요": "確認後請點「下單」",
+    "주문이 주방에 들어갔어요": "訂單已送到廚房",
+    "음식은 직원이 자리로 가져다줘요.": "店員會把菜送到座位上。",
+    "추가 주문하기": "加點",
+    "다 먹었어요": "吃完了",
+    "'추가 주문하기'나 '다 먹었어요'를 눌러 보세요": "請點「加點」或「吃完了」",
+    "계산은 카운터에서 해요": "請到櫃台結帳",
+    "테이블 번호": "桌號",
+    "카운터에 가서 테이블 번호를 말하고 계산해요": "到櫃台說出桌號再結帳",
+    "직원 호출": "呼叫店員",
+    "주문 내역": "點餐紀錄",
+    "이대로 주문할까요?": "就這樣下單嗎?",
+    "주문하면 화면에서 취소할 수 없어요. 바꾸려면 직원을 불러 주세요": "下單後無法在螢幕上取消。要修改請叫店員",
+    "주문 금액": "點餐金額",
+    "주문할 메뉴가 맞으면 '확인'을 눌러 보세요": "內容沒錯的話請點「確認」",
+    "무엇이 필요하세요?": "需要什麼?",
+    "필요한 것과 개수를 고르고 호출하면 직원이 자리로 와요.": "選好需要的東西和數量後呼叫,店員會來座位。",
+    "✓ 골랐어요": "✓ 已選",
+    "고르기": "選擇",
+    "호출하기": "呼叫",
+    "다 고르셨으면 '호출하기'를 눌러 보세요": "選好後請點「呼叫」",
+    "필요한 것을 골라 보세요": "請選擇需要的東西",
+    "지금까지 합계": "目前合計",
+    "계산은 다 드신 뒤 카운터에서 해요.": "吃完後到櫃台結帳。",
+    "아직 주문한 메뉴가 없어요.": "還沒有點任何菜。",
+    "지금까지 주문한 메뉴와 합계를 확인해 보세요": "請確認目前點的菜和合計",
+    "먼저 메뉴를 주문해 주세요": "請先點菜",
+    "장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요": "購物車裡還有沒下單的菜。請先下單",
+    "필요한 것을 먼저 골라 주세요": "請先選擇需要的東西",
+    "직원을 불렀어요. 곧 자리로 와요": "已呼叫店員,馬上會來座位",
   },
 });
 /* @@LANG-PACKS@@ */
@@ -4799,6 +5206,11 @@ const PRACTICES = {
     title: '햄버거 주문', emoji: '🍔', desc: '버거 세트 주문하기', store: 'burger',
     flow: ['start', 'where', 'menu', 'cart', 'pay', 'insert', { screen: 'pager', when: s => s.orderType === 'here' }, 'done'],
   },
+  restaurant: {
+    title: '식당 주문', emoji: '🍲', desc: '식탁 태블릿으로 주문하기', store: 'hansang',
+    // 대기 화면 → 메뉴판 → 장바구니 → (확인 창) → 주문 완료 → '추가 주문하기'면 메뉴판으로, '다 먹었어요'면 계산 안내
+    flow: ['start', 'tableMenu', 'tableCart', 'tableOrdered', 'tableBill'],
+  },
   reception: {
     title: '병원 접수', emoji: '🏥', desc: '진료 접수하기', hospital: 'reception',
     flow: ['hospitalStart', 'visit', { screen: 'consent', when: s => s.visit === 'first' }, 'verify', 'idcheck', 'symptom', 'dept', 'confirm', 'ticket'],
@@ -4846,6 +5258,8 @@ const PRACTICES = {
 const COFFEE_OPTIONS = ['temp', 'size', 'shot', 'syrup', 'iceAmount'];
 const LATTE_OPTIONS = ['temp', 'size', 'sweet', 'iceAmount'];
 const COLD_OPTIONS = ['size', 'iceAmount'];
+const MEAT_NOTE = '이 가게는 고기를 처음 주문할 때 2인분부터, 추가 주문은 1인분부터 시킬 수 있어요';
+const ADULT_NOTE = '술은 직원이 신분증을 확인할 수 있어요';
 const DEFAULT_PAY_METHODS = [
   { id: 'card', label: '카드 결제', emoji: '💳' },
   { id: 'mobile', label: '휴대폰 결제', emoji: '📱' },
@@ -5079,6 +5493,68 @@ const STORES = {
       { id: 'cone', category: 'dessert', name: '아이스크림콘', price: 1500, options: [], info: { kcal: 150, allergens: ['우유'] }, art: { kind: 'cone' } },
       { id: 'pie', category: 'dessert', name: '애플파이', price: 2000, tag: 'new', options: [], info: { kcal: 260, allergens: ['밀', '대두', '우유'] }, art: { kind: 'pie' } },
       { id: 'sundae', category: 'dessert', name: '초코 선데', price: 2500, options: [], info: { kcal: 300, allergens: ['우유', '대두'] }, art: { kind: 'sundae' } },
+    ],
+  },
+
+  // 식당 테이블 주문: 식탁 위 태블릿으로 주문하고, 계산은 나갈 때 카운터에서 (후불)
+  hansang: {
+    name: '한상가득',
+    table: true,
+    tableNo: 7,
+    theme: { brand: '#7F1D1D', action: '#B91C1C', press: '#991B1B', soft: '#FEF2F2', pulse: '185, 28, 28' },
+    logoArt: { kind: 'pot', soup: '#DC2626', bits: 'kimchi' },
+    meatFirst: 2, // 고기는 처음 주문할 때 2인분부터, 추가 주문은 1인분부터
+    tags: {
+      best: { label: '인기', color: '#B91C1C' },
+      recommend: { label: '추천', color: '#15803D' },
+    },
+    optionGroups: {
+      spicy: {
+        title: '맵기', required: true, guide: '맵기를 골라 보세요',
+        choices: [{ id: 'mild', label: '순한맛', price: 0 }, { id: 'normal', label: '보통맛', price: 0 }, { id: 'hot', label: '매운맛', price: 0 }],
+      },
+      noodle: {
+        title: '라면사리 추가',
+        choices: [{ id: 'none', label: '안 함', price: 0, default: true }, { id: 'add', label: '추가', price: 1500, cartText: '라면사리 추가' }],
+      },
+    },
+    categories: [
+      { id: 'meat', label: '고기', unit: '인분' },
+      { id: 'meal', label: '식사', unit: '개' },
+      { id: 'stew', label: '찌개', unit: '개' },
+      { id: 'drink', label: '음료', unit: '병' },
+    ],
+    menu: [
+      { id: 'samgyeop', category: 'meat', name: '삼겹살', price: 15000, tag: 'best', meat: true, options: [], emoji: '🥓', desc: MEAT_NOTE },
+      { id: 'moksal', category: 'meat', name: '목살', price: 15000, meat: true, options: [], emoji: '🥩', desc: MEAT_NOTE },
+      { id: 'galbisal', category: 'meat', name: '소갈비살', price: 22000, soldOut: true, meat: true, options: [], emoji: '🍖' },
+      { id: 'rice', category: 'meal', name: '공기밥', price: 1000, options: [], emoji: '🍚' },
+      { id: 'mulnaeng', category: 'meal', name: '물냉면', price: 9000, tag: 'best', options: [], art: { kind: 'bowl', soup: '#D8CBA6' } },
+      { id: 'bibimnaeng', category: 'meal', name: '비빔냉면', price: 9000, options: [], art: { kind: 'bowl', soup: '#E9DFC4', sauce: '#C2410C' } },
+      { id: 'kimchi', category: 'stew', name: '김치찌개', price: 9000, tag: 'best', options: ['spicy', 'noodle'], art: { kind: 'pot', soup: '#DC2626', bits: 'kimchi' } },
+      { id: 'doenjang', category: 'stew', name: '된장찌개', price: 8000, options: [], art: { kind: 'pot', soup: '#A16207', bits: 'tofu' } },
+      { id: 'sundubu', category: 'stew', name: '순두부찌개', price: 9000, options: ['spicy'], art: { kind: 'pot', soup: '#EA580C', bits: 'sundubu' } },
+      { id: 'egg', category: 'stew', name: '계란찜', price: 5000, tag: 'recommend', options: [], art: { kind: 'pot', soup: '#FCD34D', bits: 'egg' } },
+      { id: 'cola', category: 'drink', name: '콜라', price: 2000, options: [], emoji: '🥤' },
+      { id: 'cider', category: 'drink', name: '사이다', price: 2000, options: [], emoji: '🫧' },
+      { id: 'soju', category: 'drink', name: '소주', price: 5000, adult: true, options: [], emoji: '🍶', desc: ADULT_NOTE },
+      { id: 'beer', category: 'drink', name: '맥주', price: 5000, adult: true, options: [], emoji: '🍺', desc: ADULT_NOTE },
+    ],
+    // 직원 호출로 부탁할 수 있는 것 (once: 개수 없이 고르기만)
+    calls: [
+      { id: 'water', label: '물', emoji: '💧', unit: '병' },
+      { id: 'plate', label: '앞접시', emoji: '🍽️', unit: '개' },
+      { id: 'spoon', label: '수저 세트', emoji: '🥢', unit: '벌' },
+      { id: 'tissue', label: '물티슈', emoji: '🧻', unit: '개' },
+      { id: 'banchan', label: '반찬 더 주세요', emoji: '🥬', once: true },
+      { id: 'staff', label: '직원만 부르기', emoji: '🙋', once: true },
+    ],
+    callMax: 5,
+    billSteps: [
+      '다 드셨으면 카운터로 가요',
+      "직원에게 '7번 테이블이요'라고 말해요",
+      '카드를 내면 계산이 끝나요',
+      "함께 온 사람과 나눠 내려면 '따로 계산해 주세요'라고 말해요",
     ],
   },
 };
@@ -5322,6 +5798,16 @@ const MISSIONS = [
     expect: { orderType: 'togo', items: [{ id: 'cheese', qty: 1, set: null, custom: { add: ['patty'], remove: ['onion'] } }] } },
   { id: 'burger-large-set', practice: 'burger', text: '치킨버거 큰 세트(감자튀김, 사이다 얼음 적게)를 매장에서 먹기로 주문하기',
     expect: { orderType: 'here', items: [{ id: 'chicken', qty: 1, set: { size: 'large', side: 'fries', drink: 'cider', ice: 'less' } }] } },
+  { id: 'table-kimchi', practice: 'restaurant', text: '김치찌개 1개(보통맛)와 공기밥 1개 주문하기',
+    expect: { rounds: [[{ id: 'kimchi', qty: 1, choices: { spicy: 'normal' } }, { id: 'rice', qty: 1 }]] } },
+  { id: 'table-samgyeop', practice: 'restaurant', text: '삼겹살 2인분과 콜라 1병 주문하기',
+    expect: { rounds: [[{ id: 'samgyeop', qty: 2 }, { id: 'cola', qty: 1 }]] } },
+  { id: 'table-call', practice: 'restaurant', text: '된장찌개 1개를 주문하고, 직원 호출로 물 1병과 앞접시 2개 부탁하기',
+    expect: { rounds: [[{ id: 'doenjang', qty: 1 }]], call: { water: 1, plate: 2 } } },
+  { id: 'table-more', practice: 'restaurant', text: '물냉면 1개를 주문한 다음, 추가 주문으로 계란찜 1개 시키기',
+    expect: { rounds: [[{ id: 'mulnaeng', qty: 1 }], [{ id: 'egg', qty: 1 }]] } },
+  { id: 'table-fix', practice: 'restaurant', text: '비빔냉면 1개와 사이다 1병을 담았다가, 사이다는 빼고 주문하기',
+    expect: { rounds: [[{ id: 'bibimnaeng', qty: 1 }]], removed: ['cider'] } },
   { id: 'reception-first-internal', practice: 'reception', text: '처음 방문으로 내과 접수하기',
     expect: { visit: 'first', dept: 'internal' } },
   { id: 'reception-return-ortho', practice: 'reception', text: '전에 와 본 적 있는 환자로 정형외과 접수하기',
@@ -5454,7 +5940,34 @@ function burgerArt(a) {
     </g>`);
 }
 
+// 뚝배기 안 건더기
+const POT_BITS = {
+  kimchi: '<rect x="30" y="43" width="12" height="7" rx="2" fill="#F8FAFC" opacity=".9"/><path d="M52 44 q6 -5 13 1 q-7 4 -13 -1 z" fill="#991B1B"/><circle cx="62" cy="53" r="3" fill="#16A34A"/>',
+  tofu: '<rect x="32" y="42" width="11" height="9" rx="2" fill="#FEFCE8"/><rect x="56" y="44" width="11" height="9" rx="2" fill="#FEFCE8"/><circle cx="48" cy="53" r="3" fill="#16A34A"/>',
+  sundubu: '<path d="M34 47 q8 -9 16 0 q8 9 16 0 q-8 10 -16 4 q-8 6 -16 -4 z" fill="#FFF7ED"/><circle cx="62" cy="43" r="3" fill="#16A34A"/>',
+  egg: '<circle cx="40" cy="46" r="2.5" fill="#16A34A"/><circle cx="56" cy="51" r="2.5" fill="#16A34A"/><circle cx="62" cy="44" r="2" fill="#16A34A"/>',
+};
 const ART = {
+  // 뚝배기 (찌개·계란찜): soup 국물 색, bits 건더기
+  pot: a => svg(`
+    <ellipse cx="50" cy="87" rx="36" ry="6" fill="#000" opacity=".12"/>
+    <rect x="5" y="46" width="13" height="8" rx="4" fill="#3B2A20"/><rect x="82" y="46" width="13" height="8" rx="4" fill="#3B2A20"/>
+    <path d="M12 48 Q12 85 50 85 Q88 85 88 48 Z" fill="#4A3426"/>
+    <ellipse cx="50" cy="48" rx="38" ry="12" fill="#2B1D15"/>
+    <ellipse cx="50" cy="48" rx="33" ry="9" fill="${a.soup}"/>
+    ${POT_BITS[a.bits] || ''}
+    <path d="M36 31 q-5 -7 0 -14 M50 29 q-5 -7 0 -14 M64 31 q-5 -7 0 -14" stroke="#B8C2CC" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`),
+  // 냉면 그릇: soup 육수·면 색, sauce 비빔 양념
+  bowl: a => svg(`
+    <ellipse cx="50" cy="89" rx="30" ry="5" fill="#000" opacity=".12"/>
+    <path d="M32 82 h36 l-3 6 h-30 z" fill="#94A3B8"/>
+    <path d="M10 44 Q14 84 50 84 Q86 84 90 44 Z" fill="#CBD5E1"/>
+    <ellipse cx="50" cy="44" rx="40" ry="12" fill="#E2E8F0"/>
+    <ellipse cx="50" cy="45" rx="35" ry="9" fill="${a.soup}"/>
+    <path d="M24 46 q6 -7 12 0 t12 0 t12 0 t12 0 M28 50 q6 -6 12 0 t12 0 t12 0" stroke="#F3ECD8" stroke-width="3" fill="none"/>
+    ${a.sauce ? `<path d="M36 43 q14 -11 28 0 q-14 8 -28 0 z" fill="${a.sauce}"/>` : ''}
+    <ellipse cx="62" cy="38" rx="8" ry="5.5" fill="#fff"/><circle cx="62" cy="38" r="3.2" fill="#FACC15"/>
+    <path d="M38 39 l9 -5 l3 5 l-9 4 z" fill="#65A30D"/>`),
   drink: (a, v) => (v.temp === 'ice' ? glass(a) : mug(a)),
   burger: (a, v) => burgerArt(applyCustom(a, v && v.custom)),
   cheesecake: () => svg(`
@@ -5692,6 +6205,36 @@ function missingGroup() {
   const item = findItem(sh.itemId);
   return visibleGroups(item, sh.choices).find(g => store.optionGroups[g].required && !sh.choices[g]) || null;
 }
+
+/* ----- 식당 테이블 주문 ----- */
+const isTable = () => !!(store && store.table);
+const orderedLines = () => state.rounds.flat();
+const ordersTotal = () => orderedLines().reduce((s, l) => s + unitPriceOf(l) * l.qty, 0);
+const meatOrdered = () => orderedLines().some(l => findItem(l.itemId).meat);
+const meatInCart = () => state.cart.filter(l => findItem(l.itemId).meat).reduce((s, l) => s + l.qty, 0);
+const meatMin = () => (meatOrdered() ? 1 : store.meatFirst);
+const meatShort = () => meatInCart() > 0 && meatInCart() < meatMin();
+const hasAdult = lines => lines.some(l => findItem(l.itemId).adult);
+// '삼겹살 2인분, 콜라 1병'처럼 메뉴마다 단위를 붙인 요약
+function tableSummary(lines) {
+  const byItem = new Map();
+  lines.forEach(l => byItem.set(l.itemId, (byItem.get(l.itemId) || 0) + l.qty));
+  return [...byItem].map(([id, q]) => { const item = findItem(id); return msg('countUnit', T(item.name), q, T(unitOf(item))); }).join(', ');
+}
+// 같은 메뉴·옵션끼리 합친 줄 (확인 창·주문 내역)
+function mergedLines(lines) {
+  const out = [];
+  lines.forEach(l => { const m = out.find(x => x.key === l.key); if (m) m.qty += l.qty; else out.push({ ...l }); });
+  return out;
+}
+const callText = c => (c.unit ? msg('countUnit', T(c.label), state.calls[c.id], T(c.unit)) : T(c.label));
+// 미션에서 이번 주문에 담을 것 (처음 주문 때는 '담았다가 뺄 메뉴'도 하나 담음)
+function tableWant(ex, withRemove = true) {
+  const round = (ex.rounds || [])[state.rounds.length] || [];
+  if (!withRemove || state.rounds.length) return round;
+  return [...round, ...(ex.removed || []).filter(id => !state.removed.includes(id)).map(id => ({ id, qty: 1 }))];
+}
+const callPending = ex => Object.entries(ex.call || {}).some(([id, n]) => (state.calls[id] || 0) !== n);
 
 /* ----- 병원 계산 ----- */
 const billTotal = () => HOSPITAL.bill.items.reduce((s, i) => s + i.amount, 0);
@@ -5933,7 +6476,7 @@ function saveDone() {
 }
 
 function evaluateMission(m) {
-  const diffs = store ? evaluateOrder(m.expect) : P().bus ? evaluateBus(m.expect)
+  const diffs = store ? (store.table ? evaluateTable(m.expect) : evaluateOrder(m.expect)) : P().bus ? evaluateBus(m.expect)
     : P().subway ? evaluateSubway(m.expect) : P().train ? evaluateTrain(m.expect) : evaluateHospital(m.expect);
   const seen = new Set();
   return diffs.filter(d => { const key = JSON.stringify(d); if (seen.has(key)) return false; seen.add(key); return true; });
@@ -5983,6 +6526,28 @@ function evaluateOrder(ex) {
   [...new Set(state.cart.filter(l => !wanted.has(l.itemId)).map(l => findItem(l.itemId).name))]
     .forEach(name => out.push({ k: 'extraItem', n: name }));
   if (ex.upsell === 'declined' && state.upsellResult === 'added') out.push({ k: 'upsell', s: store.upsell.skipLabel });
+  return out;
+}
+
+// 식당: 주문한 것 전체를 비교하고, 추가 주문·직원 호출·장바구니에서 뺀 메뉴를 따로 봄
+const TABLE_K = { missing: 'tMissing', qty: 'tQty', extraItem: 'tExtra' };
+function evaluateTable(ex) {
+  const want = ex.rounds || [];
+  const all = new Map();
+  want.flat().forEach(e => { const m = all.get(e.id); if (m) m.qty += e.qty; else all.set(e.id, { ...e }); });
+  const saved = state.cart;
+  state.cart = orderedLines();
+  const out = evaluateOrder({ items: [...all.values()] }).map(d => (TABLE_K[d.k] ? { ...d, k: TABLE_K[d.k] } : d));
+  state.cart = saved;
+  want.slice(1).flat().forEach(e => {
+    if ((state.rounds[0] || []).some(l => l.itemId === e.id)) out.push({ k: 'tLater', n: findItem(e.id).name });
+  });
+  Object.entries(ex.call || {}).forEach(([id, n]) => {
+    const c = store.calls.find(x => x.id === id);
+    const got = state.calls[id] || 0;
+    if (got !== n) out.push({ k: 'tCall', n: c.label, w: n, g: got, u: c.unit || '' });
+  });
+  (ex.removed || []).filter(id => !state.removed.includes(id)).forEach(id => out.push({ k: 'tRemoved', n: findItem(id).name }));
   return out;
 }
 
@@ -6082,6 +6647,12 @@ function fmtDiff(x) {
     case 'thour': return msg('dPick', T('출발 시각'), hourText(x.w), hourText(x.g));
     case 'tpeople': return msg('dPeople', msg('trainPeopleLine', ...x.w), msg('trainPeopleLine', ...x.g));
     case 'forward': return msg('dForward');
+    case 'tMissing': return msg('dTMissing', T(x.n));
+    case 'tQty': return msg('dTQty', T(x.n), x.w, x.g, T(x.u));
+    case 'tExtra': return msg('dTExtra', T(x.n));
+    case 'tLater': return msg('dLater', T(x.n));
+    case 'tCall': return msg('dCall', T(x.n), x.w, x.g, x.u ? T(x.u) : '');
+    case 'tRemoved': return msg('dRemoved', T(x.n));
     case 'orderType': return msg('dOrderType', T(x.w), T(x.g));
     case 'missing': return msg('dMissing', T(x.n));
     case 'choice': return msg('dChoice', T(x.n), T(x.l));
@@ -6279,6 +6850,7 @@ const SCREENS = {
         <button class="start-screen" data-action="start" aria-label="${E('화면을 눌러 주문을 시작하세요')}">
           <span class="start-art">${logoHTML()}</span>
           <span class="start-name">${E(store.name)}</span>
+          ${store.table ? `<span class="start-table">${esc(msg('tableNo', store.tableNo))}</span>` : ''}
           <span class="start-msg">${T('화면을 눌러<br>주문을 시작하세요')}</span>
           <span class="start-finger" aria-hidden="true">👆</span>
           <span class="start-note">${E('연습용 화면이에요. 실제로 주문·결제되지 않아요.')}</span>
@@ -6510,6 +7082,131 @@ const SCREENS = {
       }
       return T('주문 끝! 주문번호를 확인해 보세요');
     },
+    help: () => '[data-action="restart"]',
+  },
+
+  /* ================= 식당 테이블 주문 ================= */
+  tableMenu: {
+    render: () => {
+      const items = store.menu.filter(m => m.category === state.category);
+      const count = state.cart.length;
+      return `
+      <div class="screen">
+        ${tableToolsHTML()}
+        <div class="tabs" aria-label="${E('메뉴 분류')}">
+          ${store.categories.map(c => `
+            <button class="tab" aria-pressed="${c.id === state.category}" data-action="tab" data-arg="${c.id}">${E(c.label)}</button>`).join('')}
+        </div>
+        <div class="menu-grid" data-scroll="menu-${state.category}">${items.map(menuCardHTML).join('')}</div>
+        <div class="summary${once.bump ? ' bump' : ''}">
+          <div class="summary-text">
+            <div class="summary-items">${count ? esc(tableSummary(state.cart)) : E('아직 담은 메뉴가 없어요')}</div>
+            <div class="summary-total">${esc(msg('cartLine', won(cartTotal())))}</div>
+          </div>
+          <button class="btn btn-primary pay-btn${count ? '' : ' is-off'}${count && !state.sheet ? ' hint' : ''}" data-action="table-cart" aria-disabled="${!count}">${E('장바구니')}</button>
+        </div>
+      </div>`;
+    },
+    guide: () => (state.cart.length ? T("다 담으셨으면 '장바구니'를 눌러 보세요") : T('먹고 싶은 메뉴를 눌러 보세요')),
+    help: ex => {
+      const need = tableWant(ex).find(e => matchedQty(e) < e.qty);
+      if (need) {
+        const item = findItem(need.id);
+        if (state.category !== item.category) return `[data-action="tab"][data-arg="${item.category}"]`;
+        return `[data-action="open-item"][data-arg="${item.id}"]`;
+      }
+      if (state.cart.length) return '[data-action="table-cart"]';
+      if (callPending(ex)) return '[data-action="table-call"]';
+      if (!state.rounds.length) return '.menu-card:not(.sold)';
+      return '[data-action="table-history"]';
+    },
+  },
+
+  tableCart: {
+    render: () => {
+      if (!state.cart.length) {
+        return `
+        <div class="screen center">
+          <div class="center-inner">
+            <span class="empty-emoji" aria-hidden="true">🛒</span>
+            <h2 class="title">${E('담은 메뉴가 없어요')}</h2>
+            <p class="sub">${E("아래 '이전'을 눌러 메뉴를 골라 주세요.")}</p>
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="screen">
+        <h2 class="title pad">${E('장바구니 확인')}</h2>
+        ${meatShort() ? `<p class="pair-warn table-warn">${E(MEAT_NOTE)}</p>` : ''}
+        ${hasAdult(state.cart) ? `<p class="pair-warn table-warn">${E(ADULT_NOTE)}</p>` : ''}
+        <ul class="cart-list" data-scroll="cart">${state.cart.map(lineHTML).join('')}</ul>
+        <div class="cart-foot">
+          <div class="summary-text">
+            <div class="summary-items">${esc(tableSummary(state.cart))}</div>
+            <div class="summary-total">${esc(msg('cartLine', won(cartTotal())))}</div>
+          </div>
+          <button class="btn btn-primary pay-btn${state.sheet ? '' : ' hint'}" data-action="table-order">${E('주문하기')}</button>
+        </div>
+      </div>`;
+    },
+    guide: () => (state.cart.length ? T("확인하셨으면 '주문하기'를 눌러 보세요") : T("'이전'을 눌러 메뉴를 다시 골라 보세요")),
+    help: ex => {
+      const back = '.kiosk-nav [data-action="back"]';
+      if (!state.cart.length) return back;
+      if (!ex.rounds) return '[data-action="table-order"]';
+      const items = tableWant(ex, false);
+      const wrong = state.cart.find(l => !items.some(e => lineMatches(l, e)));
+      if (wrong) return `[data-action="remove"][data-arg="${CSS.escape(wrong.key)}"]`;
+      for (const e of items) {
+        const q = matchedQty(e);
+        const line = state.cart.find(l => lineMatches(l, e));
+        if (q > e.qty) return `[data-action="dec"][data-arg="${CSS.escape(line.key)}"]`;
+        if (q < e.qty) return line ? `[data-action="inc"][data-arg="${CSS.escape(line.key)}"]` : back;
+      }
+      return '[data-action="table-order"]';
+    },
+  },
+
+  tableOrdered: {
+    render: () => `
+      <div class="screen">
+        ${tableToolsHTML()}
+        <div class="screen center" data-scroll="ordered">
+          <div class="center-inner">
+            <span class="big-emoji" aria-hidden="true">🍳</span>
+            <h2 class="title">${E('주문이 주방에 들어갔어요')}</h2>
+            <p class="sub">${esc(tableSummary(state.rounds[state.rounds.length - 1] || []))}</p>
+            <p class="note">${E('음식은 직원이 자리로 가져다줘요.')}</p>
+          </div>
+        </div>
+        <div class="cart-foot ordered-foot">
+          <button class="btn btn-secondary big" data-action="table-more">${E('추가 주문하기')}</button>
+          <button class="btn btn-primary big" data-action="table-done">${E('다 먹었어요')}</button>
+        </div>
+      </div>`,
+    guide: () => T("'추가 주문하기'나 '다 먹었어요'를 눌러 보세요"),
+    help: ex => {
+      if ((ex.rounds || []).length > state.rounds.length) return '[data-action="table-more"]';
+      if (callPending(ex)) return '[data-action="table-call"]';
+      return '[data-action="table-done"]';
+    },
+  },
+
+  tableBill: {
+    render: () => `
+      <div class="screen">
+        <div class="screen center" data-scroll="bill">
+          <div class="center-inner">
+            <p class="done-msg"><span class="done-emoji" aria-hidden="true">🧾</span> ${E('계산은 카운터에서 해요')}</p>
+            <div class="order-no"><span>${E('테이블 번호')}</span><b>${store.tableNo}</b></div>
+            <div class="amount-box"><span>${E('낼 금액')}</span><b>${won(ordersTotal())}</b></div>
+            <p class="praise">${E('잘하셨어요! 👏')}</p>
+            ${stepsHTML(store.billSteps)}
+          </div>
+        </div>
+        ${restartFoot()}
+      </div>`,
+    guide: () => T('카운터에 가서 테이블 번호를 말하고 계산해요'),
     help: () => '[data-action="restart"]',
   },
 
@@ -7928,6 +8625,23 @@ function gateScreen(dir) {
   };
 }
 
+const tableToolsHTML = () => `
+  <div class="table-tools">
+    <button class="table-tool" data-action="table-call"><span aria-hidden="true">🔔</span> ${E('직원 호출')}</button>
+    <button class="table-tool" data-action="table-history"><span aria-hidden="true">🧾</span> ${E('주문 내역')}</button>
+  </div>`;
+// 확인 창·주문 내역의 한 줄 (고치기 버튼 없이 보기만)
+function tlineHTML(l) {
+  const item = findItem(l.itemId);
+  const opt = lineText(l);
+  return `
+    <li class="tline">
+      <span class="row-art">${artSVG(item, variantFor(item, l.choices))}</span>
+      <span class="tline-info"><span class="row-name">${E(item.name)}</span>${opt ? `<span class="row-opt">${esc(opt)}</span>` : ''}</span>
+      <span class="tline-end"><b>${esc(msg('qtyUnit', l.qty, T(unitOf(item))))}</b><span>${won(unitPriceOf(l) * l.qty)}</span></span>
+    </li>`;
+}
+
 function menuCardHTML(item) {
   const n = qtyInCart(item.id);
   const tag = item.tag && store.tags[item.tag];
@@ -8034,7 +8748,7 @@ const SHEETS = {
     help: ex => {
       const sh = state.sheet;
       const item = findItem(sh.itemId);
-      const e = (ex.items || []).find(x => x.id === item.id);
+      const e = (isTable() ? tableWant(ex) : ex.items || []).find(x => x.id === item.id);
       if (!e) return '[data-action="sheet-close"]';
       for (const g of visibleGroups(item, sh.choices)) {
         const want = e.choices && e.choices[g];
@@ -8297,6 +9011,97 @@ const SHEETS = {
     help: () => '[data-action="sheet-close"]',
   },
 
+  tableConfirm: {
+    render: () => `
+      <div class="sheet-body" data-scroll="table-confirm">
+        <h3 class="sheet-title" id="sheetTitle">${E('이대로 주문할까요?')}</h3>
+        <p class="pair-warn">${E('주문하면 화면에서 취소할 수 없어요. 바꾸려면 직원을 불러 주세요')}</p>
+        <ul class="tline-list">${mergedLines(state.cart).map(tlineHTML).join('')}</ul>
+        <div class="amount-box"><span>${E('주문 금액')}</span><b>${won(cartTotal())}</b></div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-secondary" data-action="sheet-close">${E('취소')}</button>
+        <button class="btn btn-primary hint" data-action="table-order-ok">${E('확인')}</button>
+      </div>`,
+    guide: () => T("주문할 메뉴가 맞으면 '확인'을 눌러 보세요"),
+    help: () => '[data-action="table-order-ok"]',
+  },
+
+  tableCall: {
+    render: () => {
+      const pick = state.sheet.pick;
+      const any = Object.values(pick).some(Boolean);
+      return `
+      <div class="sheet-body" data-scroll="table-call">
+        <h3 class="sheet-title" id="sheetTitle">${E('무엇이 필요하세요?')}</h3>
+        <p class="sheet-help">${E('필요한 것과 개수를 고르고 호출하면 직원이 자리로 와요.')}</p>
+        <ul class="call-list">
+          ${store.calls.map(c => {
+            const n = pick[c.id] || 0;
+            const control = c.once
+              ? `<button class="call-toggle" aria-pressed="${!!n}" data-action="call-toggle" data-arg="${c.id}">${E(n ? '✓ 골랐어요' : '고르기')}</button>`
+              : `<div class="qty" role="group" aria-label="${E(c.label)} ${E('수량')}">
+                  <button class="qty-btn" data-action="call-dec" data-arg="${c.id}" aria-label="${E('하나 줄이기')}"${n <= 0 ? ' disabled' : ''}>−</button>
+                  <span class="qty-num">${n}</span>
+                  <button class="qty-btn" data-action="call-inc" data-arg="${c.id}" aria-label="${E('하나 늘리기')}"${n >= store.callMax ? ' disabled' : ''}>+</button>
+                </div>`;
+            return `
+            <li class="call-row${n ? ' on' : ''}">
+              <span class="call-emoji" aria-hidden="true">${c.emoji}</span>
+              <span class="call-name">${E(c.label)}</span>
+              ${control}
+            </li>`;
+          }).join('')}
+        </ul>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-secondary" data-action="sheet-close">${E('취소')}</button>
+        <button class="btn btn-primary${any ? ' hint' : ' is-off'}" data-action="call-send" aria-disabled="${!any}">${E('호출하기')}</button>
+      </div>`;
+    },
+    guide: () => (Object.values(state.sheet.pick).some(Boolean) ? T("다 고르셨으면 '호출하기'를 눌러 보세요") : T('필요한 것을 골라 보세요')),
+    help: ex => {
+      const pick = state.sheet.pick;
+      const want = ex.call || {};
+      for (const [id, n] of Object.entries(want)) {
+        const need = Math.max(0, n - (state.calls[id] || 0));
+        const got = pick[id] || 0;
+        if (got < need) return `[data-action="call-inc"][data-arg="${id}"]`;
+        if (got > need) return `[data-action="call-dec"][data-arg="${id}"]`;
+      }
+      const extra = store.calls.find(c => pick[c.id] && !(c.id in want));
+      if (extra) return `[data-action="${extra.once ? 'call-toggle' : 'call-dec'}"][data-arg="${extra.id}"]`;
+      return Object.values(pick).some(Boolean) ? '[data-action="call-send"]' : '[data-action="sheet-close"]';
+    },
+  },
+
+  tableHistory: {
+    render: () => {
+      const lines = mergedLines(orderedLines());
+      const calls = store.calls.filter(c => state.calls[c.id]);
+      return `
+      <div class="sheet-body" data-scroll="table-history">
+        <h3 class="sheet-title" id="sheetTitle">${E('주문 내역')}</h3>
+        ${lines.length ? `
+          <div class="amount-box"><span>${E('지금까지 합계')}</span><b>${won(ordersTotal())}</b></div>
+          <p class="note">${E('계산은 다 드신 뒤 카운터에서 해요.')}</p>
+          <ul class="tline-list">${lines.map(tlineHTML).join('')}</ul>`
+        : `<p class="no-option">${E('아직 주문한 메뉴가 없어요.')}</p>`}
+        ${calls.length ? `<p class="note">${esc(msg('callLine', calls.map(callText).join(', ')))}</p>` : ''}
+      </div>
+      <div class="sheet-foot${lines.length ? '' : ' one'}">
+        <button class="btn btn-secondary" data-action="sheet-close">${E('닫기')}</button>
+        ${lines.length ? `<button class="btn btn-primary" data-action="table-done">${E('다 먹었어요')}</button>` : ''}
+      </div>`;
+    },
+    guide: () => T('지금까지 주문한 메뉴와 합계를 확인해 보세요'),
+    help: ex => {
+      const left = (ex.rounds || []).length > state.rounds.length;
+      if (!state.rounds.length || left || state.cart.length || callPending(ex)) return '[data-action="sheet-close"]';
+      return '[data-action="table-done"]';
+    },
+  },
+
   result: {
     render: () => {
       const r = state.sheet;
@@ -8407,7 +9212,9 @@ function renderChrome() {
 
   const badge = $('#orderBadge');
   let badgeText = '';
-  if (store) {
+  if (store && store.table) {
+    if (state.screen !== 'start') badgeText = msg('tableNo', store.tableNo);
+  } else if (store) {
     const type = store.orderTypes.find(t => t.id === state.orderType);
     if (type && state.screen !== 'start') badgeText = T(type.badge);
   } else if (P().bus) {
@@ -8496,6 +9303,9 @@ function freshState() {
     orderType: null,
     category: store ? store.categories[0].id : null,
     cart: [],
+    rounds: [],
+    calls: {},
+    removed: [],
     upsellShown: false,
     upsellResult: null,
     pagerInput: { pager: '', field: 'pager' },
@@ -8615,6 +9425,15 @@ function back() {
   render();
 }
 
+// 식당: 주문한 뒤에는 '이전'으로 장바구니에 돌아가지 않게 이동 기록을 정해 줌
+function tableGo(screen, history) {
+  clearTimeout(stepTimer);
+  state.history = history;
+  state.screen = screen;
+  once.enter = 'forward';
+  render();
+}
+
 function restartPractice() {
   if (isLocked() && !isFinal()) return;
   clearTimers();
@@ -8716,6 +9535,7 @@ function addFromSheet() {
       return;
     }
   }
+  if (isTable() && item.meat && meatInCart() + sh.qty < meatMin()) { toast(T(MEAT_NOTE)); return; }
   const from = rectOf('.sheet .art-lg');
   const picture = artSVG(item, variantFor(item, sh.choices, sh.custom));
   const added = addLine(item, sh.choices, sh.qty, sh.set, sh.custom);
@@ -8734,7 +9554,7 @@ function addFromSheet() {
   if (askUpsell) return;
   focusMenuCard(item.id);
   if (added < sh.qty) toast(msg('maxQty', MAX_QTY));
-  else toast(msg('added', T(item.name), added, T(unitOf(item))));
+  else toast(isTable() && item.adult ? T(ADULT_NOTE) : msg('added', T(item.name), added, T(unitOf(item))));
 }
 
 function checkout() {
@@ -8778,6 +9598,7 @@ function removeLine(key) {
   const line = state.cart.find(l => l.key === key);
   if (!line) return;
   state.cart = state.cart.filter(l => l !== line);
+  if (isTable()) state.removed.push(line.itemId);
   render();
   toast(msg('removed', T(findItem(line.itemId).name)));
 }
@@ -8897,6 +9718,42 @@ const actions = {
   inc: key => changeQty(key, 1),
   dec: key => changeQty(key, -1),
   remove: key => removeLine(key),
+  // 식당 테이블 주문
+  'table-cart': () => {
+    if (!state.cart.length) { toast(T('먼저 메뉴를 하나 담아 주세요')); return; }
+    go('tableCart');
+  },
+  'table-order': () => {
+    if (!state.cart.length) return;
+    if (meatShort()) { toast(T(MEAT_NOTE)); return; }
+    openSheet({ type: 'tableConfirm' });
+  },
+  'table-order-ok': () => {
+    state.rounds.push(state.cart.map(l => ({ ...l, choices: { ...l.choices } })));
+    state.cart = [];
+    state.sheet = null;
+    tableGo('tableOrdered', ['start', 'tableMenu']);
+  },
+  'table-more': () => tableGo('tableMenu', ['start']),
+  'table-done': () => {
+    if (!state.rounds.length) { toast(T('먼저 메뉴를 주문해 주세요')); return; }
+    if (state.cart.length) { toast(T('장바구니에 아직 주문하지 않은 메뉴가 있어요. 먼저 주문해 주세요')); return; }
+    state.sheet = null;
+    go('tableBill');
+  },
+  'table-call': () => openSheet({ type: 'tableCall', pick: {} }),
+  'call-inc': id => { const p = state.sheet.pick; p[id] = Math.min(store.callMax, (p[id] || 0) + 1); render(); },
+  'call-dec': id => { const p = state.sheet.pick; p[id] = Math.max(0, (p[id] || 0) - 1); render(); },
+  'call-toggle': id => { const p = state.sheet.pick; p[id] = p[id] ? 0 : 1; render(); },
+  'call-send': () => {
+    const picked = Object.entries(state.sheet.pick).filter(([, n]) => n > 0);
+    if (!picked.length) { toast(T('필요한 것을 먼저 골라 주세요')); return; }
+    picked.forEach(([id, n]) => { state.calls[id] = (state.calls[id] || 0) + n; });
+    state.sheet = null;
+    render();
+    toast(T('직원을 불렀어요. 곧 자리로 와요'));
+  },
+  'table-history': () => openSheet({ type: 'tableHistory' }),
   pay: () => {
     if (!cartCount()) return;
     if (store.discount) openSheet({ type: 'discount', picked: null });
@@ -9286,7 +10143,7 @@ function browserLang() {
   return 'ko';
 }
 
-const SITE_DESC = '카페·햄버거 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
+const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
 // 문의하기: 한국어는 네이버 블로그 문의 글(댓글), 다른 언어는 GitHub 문의 게시판
 const CONTACT = { ko: 'https://blog.naver.com/goooomji/224492974990', other: 'https://github.com/gusnahs/kiosk-practice/issues' };
 function applyStatic() {
