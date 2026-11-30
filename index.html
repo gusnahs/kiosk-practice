@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국 키오스크 연습</title>
-<meta name="description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
+<meta name="description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한국 키오스크 연습 · Korea Kiosk Practice">
-<meta property="og:description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
+<meta property="og:description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
 <meta name="theme-color" content="#3F3A36">
 <meta name="format-detection" content="telephone=no">
 <meta name="google-adsense-account" content="ca-pub-7426969547164889">
@@ -575,6 +575,7 @@
   .slots { display: flex; gap: 3px; }
   .slot-digit { flex: 1; height: 40px; display: grid; place-items: center; border-bottom: 3px solid #CFC7BD; font-size: 25px; font-weight: 900; }
   .slot-digit.cursor { border-bottom-color: var(--action); }
+  .slot-digit.dot { min-width: 0; font-size: 16px; } /* 가린 숫자 ●가 칸을 넓히지 않게 */
   .field-ref { font-size: 20px; color: var(--muted); }
   .field-ref b { color: var(--ink); letter-spacing: 1px; }
   .field-ref b i { font-style: normal; color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
@@ -755,6 +756,41 @@
   .toast.show { opacity: 1; transform: none; }
 
   /* ================= 휴대폰 ================= */
+  /* 무인민원발급기 */
+  /* 영어처럼 항목 이름이 길면 단어 중간에서 끊지 않고 값을 다음 줄로 내림 */
+  .civil-info .info-row { flex-wrap: wrap; }
+  .civil-info .info-row > * { overflow-wrap: break-word; }
+  .civil-info .info-row b { margin-left: auto; }
+  .civil-art { display: grid; place-items: center; font-size: 92px; line-height: 1; }
+  .civil-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .civil-cat { min-height: 96px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; border: 3px solid var(--line); border-radius: 18px; font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .civil-cat span { font-size: 34px; line-height: 1; }
+  .civil-cat:active { border-color: var(--action); background: var(--action-soft); }
+  .civil-opt { width: 100%; text-align: left; }
+  .thumb { width: 110px; height: 110px; display: grid; place-items: center; font-size: 76px; line-height: 1; }
+  .finger-pad { width: 120px; height: 26px; }
+  .phone-app { font-size: 54px; line-height: 1; }
+  .qr.kiosk-qr { width: 96px; height: 96px; margin-bottom: 4px; box-shadow: 0 0 0 3px #0B3B36; }
+  .coin { justify-self: center; width: 80px; height: 80px; border-radius: 50%; border: 3px solid #A8A29E; background: #E7E5E4; box-shadow: inset 0 0 0 5px #F5F5F4, 0 4px 8px rgba(0, 0, 0, .15); color: #44403C; font-size: 22px; font-weight: 900; }
+  .coin.c500 { width: 88px; height: 88px; }
+  .civil-slots { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .cs { padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #F1EFEC; border: 2px solid transparent; border-radius: 12px; opacity: .5; }
+  .cs.on { opacity: 1; background: var(--action-soft); border-color: var(--action); }
+  .cs-hole { width: 70%; height: 10px; border-radius: 5px; background: #1C1917; }
+  .cs-hole.h-coin { width: 14px; height: 24px; }
+  .cs-label { font-size: 20px; font-weight: 800; line-height: 1.2; text-align: center; }
+  .civil-paper { display: flex; flex-direction: column; gap: 6px; }
+  .cp-title { font-size: 20px; font-weight: 900; text-align: center; }
+  .cp-rows { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  .cp-rows dt { color: var(--muted); white-space: nowrap; }
+  .cp-rows dd { margin: 0; font-weight: 800; }
+  .cp-num { white-space: nowrap; }
+  .cp-sub { margin-top: 4px; font-weight: 900; }
+  .cp-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .cp-list li { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .cp-note { margin-top: 4px; color: var(--muted); font-size: 16px; }
+  .civil-take { width: 100%; font-size: 22px; text-align: center; }
+
   /* 식당 테이블 주문 */
   .start-table { padding: 6px 18px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 22px; font-weight: 800; }
   .table-tools { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 0; }
@@ -844,6 +880,10 @@
     .arrow { font-size: 30px; }
     .key { min-height: 50px; }
     .verify .title { display: none; }
+    .verify .field { gap: 2px; }
+    .verify .slot-digit { height: 34px; }
+    .verify .key { min-height: 46px; }
+    .verify .ref-word { display: none; }
     .table-tools { padding-top: 6px; }
     .table-tool { min-height: 48px; }
   }
@@ -872,7 +912,7 @@
       <div class="machine-screen">
         <div class="machine-icons" aria-hidden="true">☕ 🍔 🍲 🏥 🚌 🚇 🚄</div>
         <h1 class="start-h1" id="startTitle" tabindex="-1" data-t="키오스크, 미리 눌러 보면 쉬워요">키오스크, 미리 눌러 보면 쉬워요</h1>
-        <p class="start-sub" data-t="카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.">카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.</p>
+        <p class="start-sub" data-t="카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.">카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.</p>
         <button class="start-go hint" data-app="home"><span data-t="시작하기">시작하기</span> <span class="start-finger" aria-hidden="true">👆</span></button>
         <button class="start-mission" data-app="missions"><span data-t="🎯 미션 모드로 도전하기">🎯 미션 모드로 도전하기</span> <span class="start-count" id="startMissionCount"></span></button>
         <p class="start-free" data-t="무료 · 회원가입 없음 · 실제로 결제되지 않아요">무료 · 회원가입 없음 · 실제로 결제되지 않아요</p>
@@ -1139,6 +1179,9 @@ const M_KO = {
   balanceNow: w => `지금 잔액 ${w}`,
   cashLeft: w => `${w}이 더 필요해요. 지폐 그림을 눌러 넣어 보세요`,
   cashBack: w => `넣은 돈 ${w}을 돌려드렸어요`,
+  coinAria: w => `${w} 동전 넣기`,
+  civilLeft: w => `${w}이 더 필요해요. 동전이나 지폐 그림을 눌러 넣어 보세요`,
+  civilFeeEach: w => `연습에서는 1부에 ${w}이에요. 무료인 곳도 있어요.`,
   billAria: w => `${w} 지폐 넣기`,
   changeOut: w => `거스름돈 ${w}을 받으세요`,
   maxTickets: n => `한 번에 ${n}장까지 살 수 있어요`,
@@ -1229,6 +1272,9 @@ addLang('en', {
     countItem: (name, q) => `${name} × ${q}`,
     totalLine: (c, w) => `${c} item${c === 1 ? '' : 's'} · ${w}`,
     countTotal: c => `${c} item${c === 1 ? '' : 's'}`,
+    coinAria: w => `Insert a ${w} coin`,
+    civilLeft: w => `${w} more to go. Tap a coin or bill picture to insert it`,
+    civilFeeEach: w => `In this practice it costs ${w} per copy. Some places are free.`,
     tableNo: n => `Table ${n}`,
     countUnit: (name, q) => `${name} × ${q}`,
     qtyUnit: q => `× ${q}`,
@@ -2073,7 +2119,7 @@ addLang('en', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "You've already paid. Go through the gate",
     "카드를 단말기에 대기": "Tap the card on the reader",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe, burger and restaurant orders, hospital check-in, payment and certificates, airport bus, subway and train tickets, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe, burger and restaurant orders, hospital check-in, payment and certificates, airport bus, subway and train tickets, and resident registration copies, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
     // 기차표
     "기차표": "Train ticket",
     "기차역에서 승차권 사기": "Buy a ticket at the train station",
@@ -2229,7 +2275,7 @@ addLang('en', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "Tap 'Start'",
     "키오스크, 미리 눌러 보면 쉬워요": "Kiosks are easier once you practice",
-    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "Practice cafe, restaurant, hospital, airport bus, subway and train ticket kiosks on screens like the real ones.",
+    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "Practice cafe, restaurant, hospital, airport bus, subway, train ticket and document kiosks on screens like the real ones.",
     "시작하기": "Start",
     "🎯 미션 모드로 도전하기": "🎯 Try mission mode",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "Free · No sign-up · Nothing is really charged",
@@ -2258,6 +2304,108 @@ addLang('en', {
     "👪 자녀분께": "👪 For family members",
     "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "Send this site's address to your parents' phone. Trying it together the first time helps even more.",
     "← 시작 화면": "← Start screen",
+    // 무인민원발급기
+    "화면을 눌러 시작하세요": "Tap the screen to start",
+    "엄지 대기": "Place thumb",
+    "QR 찍기": "Scan QR",
+    "무인민원발급기": "Document kiosk",
+    "주민등록등본 떼기": "Print a resident registration copy",
+    "주민등록표 등본 1부를 지문으로 확인해 떼기": "Print 1 resident registration copy, checking your fingerprint",
+    "주민등록번호 뒷자리를 표시하지 않고 등본 1부 떼기": "Print 1 full copy with the last 7 ID digits hidden",
+    "과거 주소 변동 사항을 포함한 초본 1부 떼기": "Print 1 abstract that includes past address changes",
+    "등본 2부를 500원 동전 하나로 내고 거스름돈 받기": "Print 2 full copies, pay with one 500-won coin and take your change",
+    "모바일 신분증으로 본인 확인하고 초본 1부 떼기": "Check your identity with a mobile ID and print 1 abstract",
+    "가온역 민원발급기": "Gaon Station Document Kiosk",
+    "가온시 하늘구 가온동 12-3": "12-3 Gaon-dong, Haneul-gu, Gaon City",
+    "본인": "Self",
+    "자녀": "Child",
+    "김바다": "Kim Bada",
+    "바다시 푸른구 물결동 45": "45 Mulgyeol-dong, Pureun-gu, Bada City",
+    "가온시 하늘구 숲길동 7": "7 Supgil-dong, Haneul-gu, Gaon City",
+    "주민등록": "Resident registration",
+    "가족관계": "Family relations",
+    "토지·건축": "Land · Building",
+    "지방세": "Local tax",
+    "자동차": "Vehicle",
+    "그 밖의 서류": "Other documents",
+    "주민등록표 등본": "Resident registration copy",
+    "등본": "Full copy",
+    "같이 사는 가족(세대)이 함께 나와요": "Shows everyone in your household",
+    "주민등록표 초본": "Resident registration abstract",
+    "초본": "Abstract",
+    "한 사람의 주소 변동 같은 내용이 나와요": "Shows one person's details, such as address changes",
+    "지문으로 확인": "Fingerprint",
+    "오른손 엄지를 대요": "Place your right thumb",
+    "모바일 신분증": "Mobile ID",
+    "기계 화면의 QR을 앱으로 찍어요": "Scan the QR on the screen with the app",
+    "주민등록번호 뒷자리": "Last 7 digits of ID numbers",
+    "서류를 낼 곳에서 뒷자리가 필요 없다고 하면 표시하지 않아도 돼요": "If the place you're giving it to doesn't need them, you can hide them",
+    "표시": "Show",
+    "표시 안 함": "Hide",
+    "과거 주소 변동 사항": "Past address changes",
+    "그동안 산 주소를 모두 보여 줘야 할 때는 포함으로 골라요": "Choose Include when you need to show every address you have lived at",
+    "포함": "Include",
+    "미포함": "Leave out",
+    "카드": "Card",
+    "500원 동전 하나로 내지 않으셨어요": "You didn't pay with a single 500-won coin",
+    "앞자리": "First 6 digits",
+    "뒷자리": "Last 7 digits",
+    "동전 넣는 곳": "Coin slot",
+    "지폐 넣는 곳": "Bill slot",
+    "거스름돈 나오는 곳": "Change tray",
+    "서류 나오는 곳": "Document tray",
+    "세대 구성": "Household members",
+    "지난 주소": "Past addresses",
+    "주민등록표 (등본)": "Resident Registration (Full Copy)",
+    "주민등록표 (초본)": "Resident Registration (Abstract)",
+    "성명": "Name",
+    "주민등록번호": "ID number",
+    "주소": "Address",
+    "연습용 서류예요. 실제 서류가 아니에요.": "Practice document. Not a real document.",
+    "화면을 눌러<br>시작하세요": "Tap the screen<br>to start",
+    "연습용 화면이에요. 실제로 서류가 나오거나 결제되지 않아요.": "This is a practice screen. No real document is printed and nothing is charged.",
+    "어떤 서류를 떼시겠어요?": "Which document do you need?",
+    "연습에서는 주민등록 서류를 떼 볼 수 있어요.": "In this practice you can print resident registration documents.",
+    "'주민등록'을 눌러 보세요": "Tap 'Resident registration'",
+    "뗄 서류를 골라 주세요": "Choose the document",
+    "등본이나 초본을 골라 보세요": "Choose Full copy or Abstract",
+    "주민등록번호를 눌러 주세요": "Enter your ID number",
+    "옆 사람이 보지 않게 몸으로 화면을 가려 주세요.": "Cover the screen with your body so others cannot see.",
+    "연습용 주민등록번호 앞자리 6자리를 눌러 보세요": "Enter the first 6 digits of the practice ID number",
+    "뒷자리 7자리를 눌러 보세요. 누른 숫자는 ●로 가려져요": "Now enter the last 7 digits. They are hidden as ●",
+    "본인 확인 방법을 골라 주세요": "Choose how to check your identity",
+    "오른손 엄지를 대 주세요": "Place your right thumb on the reader",
+    "휴대폰으로 화면의 QR을 찍어 주세요": "Scan the QR on the screen with your phone",
+    "지문이 흐려요": "Fingerprint unclear",
+    "아래 엄지 그림을 누르면 지문 인식기에 닿아요": "Tap the thumb picture below to touch the reader",
+    "아래 휴대폰 그림을 누르면 QR을 찍어요": "Tap the phone picture below to scan the QR",
+    "손가락을 떼지 말고 잠시 기다려 주세요": "Keep your finger there and wait a moment",
+    "손가락을 닦고 가운데에 반듯하게 다시 대 주세요": "Wipe your finger and place it flat in the center again",
+    "주민등록증 모바일 신분증만 돼요. 다른 본인 인증 앱이나 은행 앱은 안 돼요": "Only the mobile resident ID works. Other identity apps or bank apps don't",
+    "지문 인식기": "Fingerprint reader",
+    "기계 화면의 QR": "QR on the machine screen",
+    "연습용이에요. 진짜 지문이나 신분증 정보는 읽지 않아요.": "Practice only. No real fingerprint or ID information is read.",
+    "지문이나 모바일 신분증을 골라 보세요": "Choose Fingerprint or Mobile ID",
+    "엄지 그림을 눌러 지문 인식기에 대 보세요": "Tap the thumb picture to place it on the reader",
+    "휴대폰 그림을 눌러 QR을 찍어 보세요": "Tap the phone picture to scan the QR",
+    "지문이 흐려요. 엄지 그림을 다시 눌러 보세요": "Fingerprint unclear. Tap the thumb picture again",
+    "발급 내용을 골라 주세요": "Choose what to include",
+    "실제 기계는 고르는 항목의 이름과 개수가 조금씩 달라요.": "On real machines, the names and number of options vary a little.",
+    "필요한 대로 고르고 '다음'을 눌러 보세요": "Choose what you need and tap 'Next'",
+    "몇 부 뗄까요?": "How many copies?",
+    "부수를 정하고 '다음'을 눌러 보세요": "Set the number of copies and tap 'Next'",
+    "내용이 맞으면 '확인'을 눌러 보세요": "If everything is right, tap 'OK'",
+    "수수료를 어떻게 내시겠어요?": "How will you pay the fee?",
+    "동전과 천 원짜리 지폐를 받는 기계가 많아요. 카드를 받는 기계도 있어요.": "Most machines take coins and 1,000-won bills. Some also take cards.",
+    "서류를 뽑고 있어요": "Printing your document",
+    "돈을 넣어 주세요": "Insert money",
+    "천 원짜리는 새 지폐만 받는 기계도 있어요.": "Some machines only take crisp, new 1,000-won bills.",
+    "서류와 거스름돈을 꼭 챙기세요": "Don't forget your document and change",
+    "서류를 꼭 챙기세요": "Don't forget your document",
+    "서류가 나왔어요. 서류와 거스름돈을 챙겨요": "Your document is out. Take it and your change",
+    "민원 발급": "Documents",
+    "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "Family relation certificates can only be printed at machines inside government offices. This one is in a station, so it cannot print them",
+    "연습에서는 주민등록 서류만 뗄 수 있어요": "In this practice you can only print resident registration documents",
   },
 });
 addLang('ja', {
@@ -2282,6 +2430,9 @@ addLang('ja', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `計${c}点・${w}`,
     countTotal: c => `計${c}点`,
+    coinAria: w => `${w}硬貨を入れる`,
+    civilLeft: w => `あと${w}必要です。硬貨か紙幣の絵を押して入れてください`,
+    civilFeeEach: w => `練習では1部${w}です。無料のところもあります。`,
     tableNo: n => `${n}番テーブル`,
     countUnit: (name, q, unit) => `${name} ${q}${unit}`,
     qtyUnit: (q, unit) => `${q}${unit}`,
@@ -3126,7 +3277,7 @@ addLang('ja', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "支払いはもう終わっています。改札を通ってみましょう",
     "카드를 단말기에 대기": "カードを読み取り機にタッチする",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガー・食堂の注文、病院の受付・会計・証明書発行、空港バスの乗車券、地下鉄の交通カード、列車の乗車券のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガー・食堂の注文、病院の受付・会計・証明書発行、空港バスの乗車券、地下鉄の交通カード、列車の乗車券、住民登録謄本の発行のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
     // 기차표
     "기차표": "列車の切符",
     "기차역에서 승차권 사기": "駅で乗車券を買う",
@@ -3282,7 +3433,7 @@ addLang('ja', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "「はじめる」を押してください",
     "키오스크, 미리 눌러 보면 쉬워요": "キオスクは、前もって押してみれば簡単です",
-    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "カフェ・食堂・病院・空港バス・地下鉄・列車の切符のキオスクを、本物に近い画面で練習できます。",
+    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "カフェ・食堂・病院・空港バス・地下鉄・列車の切符・証明書発行のキオスクを、本物に近い画面で練習できます。",
     "시작하기": "はじめる",
     "🎯 미션 모드로 도전하기": "🎯 ミッションモードに挑戦",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "無料 · 会員登録なし · 実際には支払われません",
@@ -3311,6 +3462,108 @@ addLang('ja', {
     "👪 자녀분께": "👪 ご家族の方へ",
     "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "ご両親のスマホにこのサイトのアドレスを送ってあげてください。最初の一回は隣で一緒に押してみるとさらに安心です。",
     "← 시작 화면": "← スタート画面",
+    // 무인민원발급기
+    "화면을 눌러 시작하세요": "画面を押して始めてください",
+    "엄지 대기": "親指を当てる",
+    "QR 찍기": "QRを読み取る",
+    "무인민원발급기": "証明書発行機",
+    "주민등록등본 떼기": "住民登録謄本を発行",
+    "주민등록표 등본 1부를 지문으로 확인해 떼기": "指紋で本人確認して住民登録票謄本を1部発行する",
+    "주민등록번호 뒷자리를 표시하지 않고 등본 1부 떼기": "住民登録番号の後ろ7桁を表示せずに謄本を1部発行する",
+    "과거 주소 변동 사항을 포함한 초본 1부 떼기": "過去の住所変更を含めた抄本を1部発行する",
+    "등본 2부를 500원 동전 하나로 내고 거스름돈 받기": "謄本を2部、500ウォン硬貨1枚で払っておつりを受け取る",
+    "모바일 신분증으로 본인 확인하고 초본 1부 떼기": "モバイル身分証で本人確認して抄本を1部発行する",
+    "가온역 민원발급기": "ガオン駅 証明書発行機",
+    "가온시 하늘구 가온동 12-3": "ガオン市ハヌル区ガオン洞12-3",
+    "본인": "本人",
+    "자녀": "子",
+    "김바다": "キム・バダ",
+    "바다시 푸른구 물결동 45": "バダ市プルン区ムルギョル洞45",
+    "가온시 하늘구 숲길동 7": "ガオン市ハヌル区スプキル洞7",
+    "주민등록": "住民登録",
+    "가족관계": "家族関係",
+    "토지·건축": "土地・建築",
+    "지방세": "地方税",
+    "자동차": "自動車",
+    "그 밖의 서류": "その他の書類",
+    "주민등록표 등본": "住民登録票謄本",
+    "등본": "謄本",
+    "같이 사는 가족(세대)이 함께 나와요": "一緒に住む家族(世帯)も載ります",
+    "주민등록표 초본": "住民登録票抄本",
+    "초본": "抄本",
+    "한 사람의 주소 변동 같은 내용이 나와요": "一人の住所の移り変わりなどが載ります",
+    "지문으로 확인": "指紋で確認",
+    "오른손 엄지를 대요": "右手の親指を当てます",
+    "모바일 신분증": "モバイル身分証",
+    "기계 화면의 QR을 앱으로 찍어요": "機械の画面のQRをアプリで読み取ります",
+    "주민등록번호 뒷자리": "住民登録番号の後ろ7桁",
+    "서류를 낼 곳에서 뒷자리가 필요 없다고 하면 표시하지 않아도 돼요": "提出先で後ろの桁が要らないと言われたら、表示しなくてもかまいません",
+    "표시": "表示",
+    "표시 안 함": "表示しない",
+    "과거 주소 변동 사항": "過去の住所変更",
+    "그동안 산 주소를 모두 보여 줘야 할 때는 포함으로 골라요": "これまで住んだ住所をすべて見せる必要があるときは「含む」を選びます",
+    "포함": "含む",
+    "미포함": "含まない",
+    "카드": "カード",
+    "500원 동전 하나로 내지 않으셨어요": "500ウォン硬貨1枚で払いませんでした",
+    "앞자리": "前6桁",
+    "뒷자리": "後ろ7桁",
+    "동전 넣는 곳": "硬貨投入口",
+    "지폐 넣는 곳": "紙幣投入口",
+    "거스름돈 나오는 곳": "おつり取り出し口",
+    "서류 나오는 곳": "書類取り出し口",
+    "세대 구성": "世帯構成",
+    "지난 주소": "過去の住所",
+    "주민등록표 (등본)": "住民登録票(謄本)",
+    "주민등록표 (초본)": "住民登録票(抄本)",
+    "성명": "氏名",
+    "주민등록번호": "住民登録番号",
+    "주소": "住所",
+    "연습용 서류예요. 실제 서류가 아니에요.": "練習用の書類です。本物の書類ではありません。",
+    "화면을 눌러<br>시작하세요": "画面を押して<br>始めてください",
+    "연습용 화면이에요. 실제로 서류가 나오거나 결제되지 않아요.": "練習用の画面です。実際に書類が出たり、支払われたりしません。",
+    "어떤 서류를 떼시겠어요?": "どの書類を発行しますか?",
+    "연습에서는 주민등록 서류를 떼 볼 수 있어요.": "練習では住民登録の書類を発行できます。",
+    "'주민등록'을 눌러 보세요": "「住民登録」を押してください",
+    "뗄 서류를 골라 주세요": "発行する書類を選んでください",
+    "등본이나 초본을 골라 보세요": "謄本か抄本を選んでください",
+    "주민등록번호를 눌러 주세요": "住民登録番号を押してください",
+    "옆 사람이 보지 않게 몸으로 화면을 가려 주세요.": "周りの人に見えないよう、体で画面を隠してください。",
+    "연습용 주민등록번호 앞자리 6자리를 눌러 보세요": "練習用の住民登録番号の前6桁を押してください",
+    "뒷자리 7자리를 눌러 보세요. 누른 숫자는 ●로 가려져요": "後ろ7桁を押してください。押した数字は●で隠れます",
+    "본인 확인 방법을 골라 주세요": "本人確認の方法を選んでください",
+    "오른손 엄지를 대 주세요": "右手の親指を当ててください",
+    "휴대폰으로 화면의 QR을 찍어 주세요": "スマホで画面のQRを読み取ってください",
+    "지문이 흐려요": "指紋がはっきりしません",
+    "아래 엄지 그림을 누르면 지문 인식기에 닿아요": "下の親指の絵を押すと指紋リーダーに触れます",
+    "아래 휴대폰 그림을 누르면 QR을 찍어요": "下のスマホの絵を押すとQRを読み取ります",
+    "손가락을 떼지 말고 잠시 기다려 주세요": "指を離さずに少しお待ちください",
+    "손가락을 닦고 가운데에 반듯하게 다시 대 주세요": "指をふいて、真ん中にまっすぐ当て直してください",
+    "주민등록증 모바일 신분증만 돼요. 다른 본인 인증 앱이나 은행 앱은 안 돼요": "モバイル住民登録証だけ使えます。ほかの本人認証アプリや銀行アプリは使えません",
+    "지문 인식기": "指紋リーダー",
+    "기계 화면의 QR": "機械の画面のQR",
+    "연습용이에요. 진짜 지문이나 신분증 정보는 읽지 않아요.": "練習用です。本当の指紋や身分証の情報は読み取りません。",
+    "지문이나 모바일 신분증을 골라 보세요": "指紋かモバイル身分証を選んでください",
+    "엄지 그림을 눌러 지문 인식기에 대 보세요": "親指の絵を押して指紋リーダーに当ててください",
+    "휴대폰 그림을 눌러 QR을 찍어 보세요": "スマホの絵を押してQRを読み取ってください",
+    "지문이 흐려요. 엄지 그림을 다시 눌러 보세요": "指紋がはっきりしません。親指の絵をもう一度押してください",
+    "발급 내용을 골라 주세요": "発行内容を選んでください",
+    "실제 기계는 고르는 항목의 이름과 개수가 조금씩 달라요.": "実際の機械では、選ぶ項目の名前や数が少しずつ違います。",
+    "필요한 대로 고르고 '다음'을 눌러 보세요": "必要に応じて選び、「次へ」を押してください",
+    "몇 부 뗄까요?": "何部発行しますか?",
+    "부수를 정하고 '다음'을 눌러 보세요": "部数を決めて「次へ」を押してください",
+    "내용이 맞으면 '확인'을 눌러 보세요": "内容が合っていれば「確認」を押してください",
+    "수수료를 어떻게 내시겠어요?": "手数料はどう払いますか?",
+    "동전과 천 원짜리 지폐를 받는 기계가 많아요. 카드를 받는 기계도 있어요.": "硬貨と千ウォン札が使える機械が多いです。カードが使える機械もあります。",
+    "서류를 뽑고 있어요": "書類を印刷しています",
+    "돈을 넣어 주세요": "お金を入れてください",
+    "천 원짜리는 새 지폐만 받는 기계도 있어요.": "千ウォン札は新しいきれいなお札しか使えない機械もあります。",
+    "서류와 거스름돈을 꼭 챙기세요": "書類とおつりを必ずお取りください",
+    "서류를 꼭 챙기세요": "書類を必ずお取りください",
+    "서류가 나왔어요. 서류와 거스름돈을 챙겨요": "書類が出ました。書類とおつりを取ります",
+    "민원 발급": "証明書発行",
+    "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家族関係証明書は役所の中にある機械でしか発行できません。この機械は駅にあるので発行できません",
+    "연습에서는 주민등록 서류만 뗄 수 있어요": "練習では住民登録の書類だけ発行できます",
   },
 });
 addLang('zh-Hans', {
@@ -3335,6 +3588,9 @@ addLang('zh-Hans', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `共${c}件 · ${w}`,
     countTotal: c => `共${c}件`,
+    coinAria: w => `放入${w}硬币`,
+    civilLeft: w => `还差${w}。请点硬币或纸币图放入`,
+    civilFeeEach: w => `练习中每份${w}。也有免费的地方。`,
     tableNo: n => `${n}号桌`,
     countUnit: (name, q, unit) => `${name} ${q}${unit}`,
     qtyUnit: (q, unit) => `${q}${unit}`,
@@ -4179,7 +4435,7 @@ addLang('zh-Hans', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已经付过款了。请通过闸机",
     "카드를 단말기에 대기": "在读卡器上刷卡",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店、汉堡店和餐厅点餐、医院挂号·缴费·打印证明、机场巴士车票、地铁交通卡和火车票等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店、汉堡店和餐厅点餐、医院挂号·缴费·打印证明、机场巴士车票、地铁交通卡、火车票和居民登录誊本打印等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
     // 기차표
     "기차표": "火车票",
     "기차역에서 승차권 사기": "在火车站买车票",
@@ -4335,7 +4591,7 @@ addLang('zh-Hans', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "请点“开始”",
     "키오스크, 미리 눌러 보면 쉬워요": "自助机,提前按一按就不难",
-    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真实画面相似的界面,练习咖啡店、餐厅、医院、机场巴士、地铁和火车票的自助机。",
+    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真实画面相似的界面,练习咖啡店、餐厅、医院、机场巴士、地铁、火车票和证明发放的自助机。",
     "시작하기": "开始",
     "🎯 미션 모드로 도전하기": "🎯 挑战任务模式",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免费 · 无需注册 · 不会真的付款",
@@ -4364,6 +4620,108 @@ addLang('zh-Hans', {
     "👪 자녀분께": "👪 给子女的话",
     "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "把这个网站的网址发到父母的手机上。第一次在旁边一起按一按会更好。",
     "← 시작 화면": "← 开始画面",
+    // 무인민원발급기
+    "화면을 눌러 시작하세요": "请点击屏幕开始",
+    "엄지 대기": "放上拇指",
+    "QR 찍기": "扫描二维码",
+    "무인민원발급기": "自助证明发放机",
+    "주민등록등본 떼기": "打印居民登录誊本",
+    "주민등록표 등본 1부를 지문으로 확인해 떼기": "用指纹验证身份,打印1份居民登录誊本",
+    "주민등록번호 뒷자리를 표시하지 않고 등본 1부 떼기": "不显示居民登录号码后7位,打印1份誊本",
+    "과거 주소 변동 사항을 포함한 초본 1부 떼기": "打印1份包含过去住址变更的抄本",
+    "등본 2부를 500원 동전 하나로 내고 거스름돈 받기": "打印2份誊本,用一枚500韩元硬币付款并拿好找零",
+    "모바일 신분증으로 본인 확인하고 초본 1부 떼기": "用电子身份证验证身份,打印1份抄本",
+    "가온역 민원발급기": "嘉温站自助证明机",
+    "가온시 하늘구 가온동 12-3": "嘉温市天空区嘉温洞12-3",
+    "본인": "本人",
+    "자녀": "子女",
+    "김바다": "金巴达",
+    "바다시 푸른구 물결동 45": "海洋市碧蓝区波浪洞45",
+    "가온시 하늘구 숲길동 7": "嘉温市天空区林路洞7",
+    "주민등록": "居民登录",
+    "가족관계": "家庭关系",
+    "토지·건축": "土地·建筑",
+    "지방세": "地方税",
+    "자동차": "汽车",
+    "그 밖의 서류": "其他文件",
+    "주민등록표 등본": "居民登录誊本",
+    "등본": "誊本",
+    "같이 사는 가족(세대)이 함께 나와요": "会列出同住的家人(户内成员)",
+    "주민등록표 초본": "居民登录抄本",
+    "초본": "抄本",
+    "한 사람의 주소 변동 같은 내용이 나와요": "会列出一个人的住址变更等内容",
+    "지문으로 확인": "指纹验证",
+    "오른손 엄지를 대요": "放上右手拇指",
+    "모바일 신분증": "电子身份证",
+    "기계 화면의 QR을 앱으로 찍어요": "用应用扫描机器屏幕上的二维码",
+    "주민등록번호 뒷자리": "居民登录号码后7位",
+    "서류를 낼 곳에서 뒷자리가 필요 없다고 하면 표시하지 않아도 돼요": "如果要交文件的地方说不需要后7位,可以不显示",
+    "표시": "显示",
+    "표시 안 함": "不显示",
+    "과거 주소 변동 사항": "过去的住址变更",
+    "그동안 산 주소를 모두 보여 줘야 할 때는 포함으로 골라요": "需要列出以前住过的所有住址时,选“包含”",
+    "포함": "包含",
+    "미포함": "不包含",
+    "카드": "刷卡",
+    "500원 동전 하나로 내지 않으셨어요": "没有用一枚500韩元硬币付款",
+    "앞자리": "前6位",
+    "뒷자리": "后7位",
+    "동전 넣는 곳": "硬币投入口",
+    "지폐 넣는 곳": "纸币投入口",
+    "거스름돈 나오는 곳": "找零出口",
+    "서류 나오는 곳": "文件出口",
+    "세대 구성": "户内成员",
+    "지난 주소": "以前的住址",
+    "주민등록표 (등본)": "居民登录表(誊本)",
+    "주민등록표 (초본)": "居民登录表(抄本)",
+    "성명": "姓名",
+    "주민등록번호": "居民登录号码",
+    "주소": "住址",
+    "연습용 서류예요. 실제 서류가 아니에요.": "这是练习用的文件,不是真的文件。",
+    "화면을 눌러<br>시작하세요": "请点击屏幕<br>开始",
+    "연습용 화면이에요. 실제로 서류가 나오거나 결제되지 않아요.": "这是练习用的画面,不会真的打印文件或付款。",
+    "어떤 서류를 떼시겠어요?": "您要打印哪种文件?",
+    "연습에서는 주민등록 서류를 떼 볼 수 있어요.": "练习中可以打印居民登录文件。",
+    "'주민등록'을 눌러 보세요": "请点“居民登录”",
+    "뗄 서류를 골라 주세요": "请选择要打印的文件",
+    "등본이나 초본을 골라 보세요": "请选择誊本或抄本",
+    "주민등록번호를 눌러 주세요": "请输入居民登录号码",
+    "옆 사람이 보지 않게 몸으로 화면을 가려 주세요.": "请用身体挡住屏幕,别让旁边的人看到。",
+    "연습용 주민등록번호 앞자리 6자리를 눌러 보세요": "请输入练习用居民登录号码的前6位",
+    "뒷자리 7자리를 눌러 보세요. 누른 숫자는 ●로 가려져요": "请输入后7位。输入的数字会显示为●",
+    "본인 확인 방법을 골라 주세요": "请选择身份验证方式",
+    "오른손 엄지를 대 주세요": "请放上右手拇指",
+    "휴대폰으로 화면의 QR을 찍어 주세요": "请用手机扫描屏幕上的二维码",
+    "지문이 흐려요": "指纹不清楚",
+    "아래 엄지 그림을 누르면 지문 인식기에 닿아요": "点下面的拇指图,就会碰到指纹识别器",
+    "아래 휴대폰 그림을 누르면 QR을 찍어요": "点下面的手机图,就会扫描二维码",
+    "손가락을 떼지 말고 잠시 기다려 주세요": "请不要移开手指,稍等一下",
+    "손가락을 닦고 가운데에 반듯하게 다시 대 주세요": "请擦一擦手指,再平放在中间",
+    "주민등록증 모바일 신분증만 돼요. 다른 본인 인증 앱이나 은행 앱은 안 돼요": "只能用电子居民身份证,其他身份认证应用或银行应用都不行",
+    "지문 인식기": "指纹识别器",
+    "기계 화면의 QR": "机器屏幕上的二维码",
+    "연습용이에요. 진짜 지문이나 신분증 정보는 읽지 않아요.": "仅供练习,不会读取真实的指纹或身份证信息。",
+    "지문이나 모바일 신분증을 골라 보세요": "请选择指纹或电子身份证",
+    "엄지 그림을 눌러 지문 인식기에 대 보세요": "点拇指图,把拇指放到指纹识别器上",
+    "휴대폰 그림을 눌러 QR을 찍어 보세요": "点手机图扫描二维码",
+    "지문이 흐려요. 엄지 그림을 다시 눌러 보세요": "指纹不清楚。请再点一次拇指图",
+    "발급 내용을 골라 주세요": "请选择文件内容",
+    "실제 기계는 고르는 항목의 이름과 개수가 조금씩 달라요.": "实际机器上可选项目的名称和数量略有不同。",
+    "필요한 대로 고르고 '다음'을 눌러 보세요": "按需要选择后点“下一步”",
+    "몇 부 뗄까요?": "要打印几份?",
+    "부수를 정하고 '다음'을 눌러 보세요": "选好份数后点“下一步”",
+    "내용이 맞으면 '확인'을 눌러 보세요": "内容无误就点“确认”",
+    "수수료를 어떻게 내시겠어요?": "您要怎么支付手续费?",
+    "동전과 천 원짜리 지폐를 받는 기계가 많아요. 카드를 받는 기계도 있어요.": "很多机器收硬币和一千韩元纸币,也有机器可以刷卡。",
+    "서류를 뽑고 있어요": "正在打印文件",
+    "돈을 넣어 주세요": "请放入钱",
+    "천 원짜리는 새 지폐만 받는 기계도 있어요.": "有些机器只收崭新的一千韩元纸币。",
+    "서류와 거스름돈을 꼭 챙기세요": "请务必拿好文件和找零",
+    "서류를 꼭 챙기세요": "请务必拿好文件",
+    "서류가 나왔어요. 서류와 거스름돈을 챙겨요": "文件出来了。拿好文件和找零",
+    "민원 발급": "证明发放",
+    "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家庭关系证明只能在政府机关里的机器打印。这台机器在车站,所以不能打印",
+    "연습에서는 주민등록 서류만 뗄 수 있어요": "练习中只能打印居民登录文件",
   },
 });
 addLang('zh-Hant', {
@@ -4388,6 +4746,9 @@ addLang('zh-Hant', {
     countItem: (name, q) => `${name}×${q}`,
     totalLine: (c, w) => `共${c}件 · ${w}`,
     countTotal: c => `共${c}件`,
+    coinAria: w => `放入${w}硬幣`,
+    civilLeft: w => `還差${w}。請點硬幣或紙鈔圖放入`,
+    civilFeeEach: w => `練習中每份${w}。也有免費的地方。`,
     tableNo: n => `${n}號桌`,
     countUnit: (name, q, unit) => `${name} ${q}${unit}`,
     qtyUnit: (q, unit) => `${q}${unit}`,
@@ -5232,7 +5593,7 @@ addLang('zh-Hant', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已經付過款了。請通過閘門",
     "카드를 단말기에 대기": "在感應器上刷卡",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店、漢堡店和餐廳點餐、醫院掛號·繳費·列印證明、機場巴士車票、地鐵交通卡和火車票等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店、漢堡店和餐廳點餐、醫院掛號·繳費·列印證明、機場巴士車票、地鐵交通卡、火車票和居民登錄謄本列印等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
     // 기차표
     "기차표": "火車票",
     "기차역에서 승차권 사기": "在火車站買車票",
@@ -5388,7 +5749,7 @@ addLang('zh-Hant', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "請點「開始」",
     "키오스크, 미리 눌러 보면 쉬워요": "自助機,事先按按看就不難",
-    "카페·식당·병원·공항버스·지하철·기차표 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真實畫面相似的介面,練習咖啡店、餐廳、醫院、機場巴士、地鐵和火車票的自助機。",
+    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真實畫面相似的介面,練習咖啡店、餐廳、醫院、機場巴士、地鐵、火車票和證明發放的自助機。",
     "시작하기": "開始",
     "🎯 미션 모드로 도전하기": "🎯 挑戰任務模式",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免費 · 不用註冊 · 不會真的付款",
@@ -5417,6 +5778,108 @@ addLang('zh-Hant', {
     "👪 자녀분께": "👪 給子女的話",
     "부모님 휴대폰에 이 사이트 주소를 보내 드리세요. 처음 한 번은 옆에서 같이 눌러 보시면 더 좋아요.": "把這個網站的網址傳到父母的手機上。第一次在旁邊一起按按看會更好。",
     "← 시작 화면": "← 開始畫面",
+    // 무인민원발급기
+    "화면을 눌러 시작하세요": "請點螢幕開始",
+    "엄지 대기": "放上拇指",
+    "QR 찍기": "掃描QR碼",
+    "무인민원발급기": "自助證明發放機",
+    "주민등록등본 떼기": "列印居民登錄謄本",
+    "주민등록표 등본 1부를 지문으로 확인해 떼기": "用指紋確認身分,列印1份居民登錄謄本",
+    "주민등록번호 뒷자리를 표시하지 않고 등본 1부 떼기": "不顯示居民登錄號碼後7碼,列印1份謄本",
+    "과거 주소 변동 사항을 포함한 초본 1부 떼기": "列印1份包含過去住址變更的抄本",
+    "등본 2부를 500원 동전 하나로 내고 거스름돈 받기": "列印2份謄本,用一枚500韓元硬幣付款並拿好找零",
+    "모바일 신분증으로 본인 확인하고 초본 1부 떼기": "用行動身分證確認身分,列印1份抄本",
+    "가온역 민원발급기": "嘉溫站自助證明機",
+    "가온시 하늘구 가온동 12-3": "嘉溫市天空區嘉溫洞12-3",
+    "본인": "本人",
+    "자녀": "子女",
+    "김바다": "金巴達",
+    "바다시 푸른구 물결동 45": "海洋市碧藍區波浪洞45",
+    "가온시 하늘구 숲길동 7": "嘉溫市天空區林路洞7",
+    "주민등록": "居民登錄",
+    "가족관계": "家庭關係",
+    "토지·건축": "土地·建築",
+    "지방세": "地方稅",
+    "자동차": "汽車",
+    "그 밖의 서류": "其他文件",
+    "주민등록표 등본": "居民登錄謄本",
+    "등본": "謄本",
+    "같이 사는 가족(세대)이 함께 나와요": "會列出同住的家人(戶內成員)",
+    "주민등록표 초본": "居民登錄抄本",
+    "초본": "抄本",
+    "한 사람의 주소 변동 같은 내용이 나와요": "會列出一個人的住址變更等內容",
+    "지문으로 확인": "指紋驗證",
+    "오른손 엄지를 대요": "放上右手拇指",
+    "모바일 신분증": "行動身分證",
+    "기계 화면의 QR을 앱으로 찍어요": "用App掃描機器螢幕上的QR碼",
+    "주민등록번호 뒷자리": "居民登錄號碼後7碼",
+    "서류를 낼 곳에서 뒷자리가 필요 없다고 하면 표시하지 않아도 돼요": "如果要交文件的地方說不需要後7碼,可以不顯示",
+    "표시": "顯示",
+    "표시 안 함": "不顯示",
+    "과거 주소 변동 사항": "過去的住址變更",
+    "그동안 산 주소를 모두 보여 줘야 할 때는 포함으로 골라요": "需要列出以前住過的所有住址時,選「包含」",
+    "포함": "包含",
+    "미포함": "不包含",
+    "카드": "刷卡",
+    "500원 동전 하나로 내지 않으셨어요": "沒有用一枚500韓元硬幣付款",
+    "앞자리": "前6碼",
+    "뒷자리": "後7碼",
+    "동전 넣는 곳": "硬幣投入口",
+    "지폐 넣는 곳": "紙鈔投入口",
+    "거스름돈 나오는 곳": "找零出口",
+    "서류 나오는 곳": "文件出口",
+    "세대 구성": "戶內成員",
+    "지난 주소": "以前的住址",
+    "주민등록표 (등본)": "居民登錄表(謄本)",
+    "주민등록표 (초본)": "居民登錄表(抄本)",
+    "성명": "姓名",
+    "주민등록번호": "居民登錄號碼",
+    "주소": "住址",
+    "연습용 서류예요. 실제 서류가 아니에요.": "這是練習用的文件,不是真的文件。",
+    "화면을 눌러<br>시작하세요": "請點螢幕<br>開始",
+    "연습용 화면이에요. 실제로 서류가 나오거나 결제되지 않아요.": "這是練習用的畫面,不會真的列印文件或付款。",
+    "어떤 서류를 떼시겠어요?": "您要列印哪種文件?",
+    "연습에서는 주민등록 서류를 떼 볼 수 있어요.": "練習中可以列印居民登錄文件。",
+    "'주민등록'을 눌러 보세요": "請點「居民登錄」",
+    "뗄 서류를 골라 주세요": "請選擇要列印的文件",
+    "등본이나 초본을 골라 보세요": "請選擇謄本或抄本",
+    "주민등록번호를 눌러 주세요": "請輸入居民登錄號碼",
+    "옆 사람이 보지 않게 몸으로 화면을 가려 주세요.": "請用身體擋住螢幕,別讓旁邊的人看到。",
+    "연습용 주민등록번호 앞자리 6자리를 눌러 보세요": "請輸入練習用居民登錄號碼的前6碼",
+    "뒷자리 7자리를 눌러 보세요. 누른 숫자는 ●로 가려져요": "請輸入後7碼。輸入的數字會顯示為●",
+    "본인 확인 방법을 골라 주세요": "請選擇身分確認方式",
+    "오른손 엄지를 대 주세요": "請放上右手拇指",
+    "휴대폰으로 화면의 QR을 찍어 주세요": "請用手機掃描螢幕上的QR碼",
+    "지문이 흐려요": "指紋不清楚",
+    "아래 엄지 그림을 누르면 지문 인식기에 닿아요": "點下面的拇指圖,就會碰到指紋辨識器",
+    "아래 휴대폰 그림을 누르면 QR을 찍어요": "點下面的手機圖,就會掃描QR碼",
+    "손가락을 떼지 말고 잠시 기다려 주세요": "請不要移開手指,稍等一下",
+    "손가락을 닦고 가운데에 반듯하게 다시 대 주세요": "請擦一擦手指,再平放在中間",
+    "주민등록증 모바일 신분증만 돼요. 다른 본인 인증 앱이나 은행 앱은 안 돼요": "只能用行動居民身分證,其他身分認證App或銀行App都不行",
+    "지문 인식기": "指紋辨識器",
+    "기계 화면의 QR": "機器螢幕上的QR碼",
+    "연습용이에요. 진짜 지문이나 신분증 정보는 읽지 않아요.": "僅供練習,不會讀取真實的指紋或身分證資料。",
+    "지문이나 모바일 신분증을 골라 보세요": "請選擇指紋或行動身分證",
+    "엄지 그림을 눌러 지문 인식기에 대 보세요": "點拇指圖,把拇指放到指紋辨識器上",
+    "휴대폰 그림을 눌러 QR을 찍어 보세요": "點手機圖掃描QR碼",
+    "지문이 흐려요. 엄지 그림을 다시 눌러 보세요": "指紋不清楚。請再點一次拇指圖",
+    "발급 내용을 골라 주세요": "請選擇文件內容",
+    "실제 기계는 고르는 항목의 이름과 개수가 조금씩 달라요.": "實際機器上可選項目的名稱和數量略有不同。",
+    "필요한 대로 고르고 '다음'을 눌러 보세요": "依需要選擇後點「下一步」",
+    "몇 부 뗄까요?": "要列印幾份?",
+    "부수를 정하고 '다음'을 눌러 보세요": "選好份數後點「下一步」",
+    "내용이 맞으면 '확인'을 눌러 보세요": "內容無誤就點「確認」",
+    "수수료를 어떻게 내시겠어요?": "您要怎麼支付手續費?",
+    "동전과 천 원짜리 지폐를 받는 기계가 많아요. 카드를 받는 기계도 있어요.": "很多機器收硬幣和一千韓元紙鈔,也有機器可以刷卡。",
+    "서류를 뽑고 있어요": "正在列印文件",
+    "돈을 넣어 주세요": "請放入錢",
+    "천 원짜리는 새 지폐만 받는 기계도 있어요.": "有些機器只收全新的一千韓元紙鈔。",
+    "서류와 거스름돈을 꼭 챙기세요": "請務必拿好文件和找零",
+    "서류를 꼭 챙기세요": "請務必拿好文件",
+    "서류가 나왔어요. 서류와 거스름돈을 챙겨요": "文件出來了。拿好文件和找零",
+    "민원 발급": "證明發放",
+    "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家庭關係證明只能在公家機關裡的機器列印。這台機器在車站,所以不能列印",
+    "연습에서는 주민등록 서류만 뗄 수 있어요": "練習中只能列印居民登錄文件",
   },
 });
 /* @@LANG-PACKS@@ */
@@ -5522,6 +5985,13 @@ const PRACTICES = {
     // 도착역 → 날짜 → 시각 → 인원 → 열차·좌석 등급 → 좌석 정하는 방법(자동 배정이면 좌석표는 건너뜀) → 확인 → 결제 → 승차권
     flow: ['trainStart', 'trainDest', 'trainDate', 'trainTime', 'trainPeople', 'trainList', 'trainSeatWay',
       { screen: 'trainSeat', when: st => st.trainWay === 'pick' }, 'trainConfirm', 'pay', 'insert', 'trainTicket'],
+  },
+  civil: {
+    title: '무인민원발급기', emoji: '🏛️', desc: '주민등록등본 떼기', civil: true,
+    wbr: '무인민원', // 첫 화면 카드에서 단어 중간이 아니라 이 뒤에서 줄이 바뀌게 함
+    // 시작 → 민원 분류 → 서류 → 주민등록번호 → 본인 확인(지문·모바일 신분증) → 발급 내용 → 부수 → 확인 → 수수료(현금·카드) → 서류 출력
+    flow: ['civilStart', 'civilCategory', 'civilDoc', 'civilNumber', 'civilAuth', 'civilOptions', 'civilCopies', 'civilConfirm', 'civilPayWay',
+      { screen: 'civilCash', when: st => st.civilPay === 'cash' }, { screen: 'insert', when: st => st.civilPay === 'card' }, 'civilDone'],
   },
 };
 
@@ -6123,6 +6593,16 @@ const MISSIONS = [
     expect: { dest: 'daejeon', day: 1, hour: 9, time: 'first', adults: 1, children: 0, seniors: 0 } },
   { id: 'train-gangneung-forward', practice: 'train', text: '강릉 가는 열차를 어른 1명, 순방향 창가 자리로 사기',
     expect: { dest: 'gangneung', adults: 1, children: 0, seniors: 0, forward: true, window: true } },
+  { id: 'civil-basic', practice: 'civil', text: '주민등록표 등본 1부를 지문으로 확인해 떼기',
+    expect: { doc: 'deungbon', copies: 1, auth: 'finger' } },
+  { id: 'civil-hide', practice: 'civil', text: '주민등록번호 뒷자리를 표시하지 않고 등본 1부 떼기',
+    expect: { doc: 'deungbon', copies: 1, option: 'hide' } },
+  { id: 'civil-history', practice: 'civil', text: '과거 주소 변동 사항을 포함한 초본 1부 떼기',
+    expect: { doc: 'chobon', copies: 1, option: 'include' } },
+  { id: 'civil-coin', practice: 'civil', text: '등본 2부를 500원 동전 하나로 내고 거스름돈 받기',
+    expect: { doc: 'deungbon', copies: 2, pay: 'cash', coins: [500] } },
+  { id: 'civil-mobile', practice: 'civil', text: '모바일 신분증으로 본인 확인하고 초본 1부 떼기',
+    expect: { doc: 'chobon', copies: 1, auth: 'mobile' } },
   { id: 'sub-refund', practice: 'subway', text: '다 쓴 1회용 교통카드로 보증금 500원 돌려받기',
     expect: { mode: 'refund' } },
 ];
@@ -6130,6 +6610,45 @@ const MISSIONS = [
 /* =====================================================================
    5) 메뉴 그림 — 외부 이미지 없이 SVG로 그림
    ===================================================================== */
+/* ----- 무인민원발급기 (가상 장소 '가온역'. 수수료는 지역마다 무료 또는 200원이라 연습에서는 200원) ----- */
+const CIVIL = {
+  name: '가온역 민원발급기',
+  emoji: '🏛️',
+  theme: { brand: '#1E3A8A', action: '#1D4ED8', press: '#1E40AF', soft: '#EFF6FF', pulse: '29, 78, 216' },
+  // 연습용 사람과 번호 (뒷자리는 검증 숫자가 맞지 않아 실제 주민등록번호가 될 수 없음)
+  person: { name: '김하늘', front: '650315', back: '1234567' },
+  address: '가온시 하늘구 가온동 12-3',
+  household: [{ rel: '본인', name: '김하늘', front: '650315', back: '1234567' }, { rel: '자녀', name: '김바다', front: '950820', back: '2345678' }],
+  moves: [{ date: '2015.04.01', addr: '바다시 푸른구 물결동 45' }, { date: '2019.09.20', addr: '가온시 하늘구 숲길동 7' }],
+  categories: [
+    { id: 'resident', label: '주민등록', emoji: '🏠' },
+    { id: 'family', label: '가족관계', emoji: '👪' },
+    { id: 'land', label: '토지·건축', emoji: '🏗️' },
+    { id: 'tax', label: '지방세', emoji: '🧾' },
+    { id: 'car', label: '자동차', emoji: '🚗' },
+    { id: 'etc', label: '그 밖의 서류', emoji: '📁' },
+  ],
+  docs: [
+    { id: 'deungbon', label: '주민등록표 등본', badge: '등본', sub: '같이 사는 가족(세대)이 함께 나와요' },
+    { id: 'chobon', label: '주민등록표 초본', badge: '초본', sub: '한 사람의 주소 변동 같은 내용이 나와요' },
+  ],
+  authWays: [
+    { id: 'finger', label: '지문으로 확인', sub: '오른손 엄지를 대요', emoji: '👆' },
+    { id: 'mobile', label: '모바일 신분증', sub: '기계 화면의 QR을 앱으로 찍어요', emoji: '📱' },
+  ],
+  // 서류마다 고르는 발급 내용 (실제 기계는 항목 이름과 개수가 조금씩 다름)
+  options: {
+    deungbon: { title: '주민등록번호 뒷자리', def: 'show', hint: '서류를 낼 곳에서 뒷자리가 필요 없다고 하면 표시하지 않아도 돼요',
+      choices: [{ id: 'show', label: '표시' }, { id: 'hide', label: '표시 안 함' }] },
+    chobon: { title: '과거 주소 변동 사항', def: 'exclude', hint: '그동안 산 주소를 모두 보여 줘야 할 때는 포함으로 골라요',
+      choices: [{ id: 'include', label: '포함' }, { id: 'exclude', label: '미포함' }] },
+  },
+  payWays: [{ id: 'cash', label: '현금', emoji: '🪙' }, { id: 'card', label: '카드', emoji: '💳' }],
+  money: [100, 500, 1000],
+  fee: 200,
+  maxCopies: 5,
+};
+
 const svg = body => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${body}</svg>`;
 
 const cream = y => `
@@ -6356,7 +6875,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = () => PRACTICES[app.practice];
 const place = () => store || (app.practice && P().bus ? BUS : app.practice && P().subway ? SUBWAY
-  : app.practice && P().train ? TRAIN : HOSPITAL);
+  : app.practice && P().train ? TRAIN : app.practice && P().civil ? CIVIL : HOSPITAL);
 const currentMission = () => (app.mission ? MISSIONS.find(m => m.id === app.mission) : null);
 const missionExpect = () => (currentMission() || { expect: {} }).expect;
 const labelOf = (list, id) => { const x = list.find(o => o.id === id); return x ? x.label : '고르지 않음'; };
@@ -6522,6 +7041,7 @@ function totalDue() {
   if (P().bus) return busTotal();
   if (P().subway) return subDue();
   if (P().train) return trainTotal();
+  if (P().civil) return civilDue();
   return P().hospital === 'certificate' ? certFee() : billTotal();
 }
 
@@ -6677,7 +7197,10 @@ function durationText(min) {
   const m = min % 60;
   return msg('duration', h, m);
 }
+const civilDue = () => CIVIL.fee * state.civilCopies;
 const isLocked = () => (state.screen === 'insert' && state.payStep !== 'ready')
+  || (state.screen === 'civilCash' && state.cashStep !== 'ready')
+  || (state.screen === 'civilAuth' && state.civilAuth.step === 'scanning')
   || (state.screen === 'subCash' && state.cashStep !== 'ready')
   || (state.screen === 'subCard' && state.cardStep === 'reading')
   || (state.screen === 'subRefund' && state.refundStep !== 'ready');
@@ -6750,7 +7273,7 @@ function saveDone() {
 
 function evaluateMission(m) {
   const diffs = store ? (store.table ? evaluateTable(m.expect) : evaluateOrder(m.expect)) : P().bus ? evaluateBus(m.expect)
-    : P().subway ? evaluateSubway(m.expect) : P().train ? evaluateTrain(m.expect) : evaluateHospital(m.expect);
+    : P().subway ? evaluateSubway(m.expect) : P().train ? evaluateTrain(m.expect) : P().civil ? evaluateCivil(m.expect) : evaluateHospital(m.expect);
   const seen = new Set();
   return diffs.filter(d => { const key = JSON.stringify(d); if (seen.has(key)) return false; seen.add(key); return true; });
 }
@@ -6821,6 +7344,19 @@ function evaluateTable(ex) {
     if (got !== n) out.push({ k: 'tCall', n: c.label, w: n, g: got, u: c.unit || '' });
   });
   (ex.removed || []).filter(id => !state.removed.includes(id)).forEach(id => out.push({ k: 'tRemoved', n: findItem(id).name }));
+  return out;
+}
+
+function evaluateCivil(ex) {
+  const out = [];
+  const pick = (what, list, w, g) => { if (w && w !== g) out.push({ k: 'pick', what, w: labelOf(list, w), g: labelOf(list, g) }); };
+  pick('서류', CIVIL.docs, ex.doc, state.civilDoc);
+  const opt = CIVIL.options[state.civilDoc];
+  if (ex.option && opt) pick(opt.title, opt.choices, ex.option, state.civilOpt);
+  pick('본인 확인', CIVIL.authWays, ex.auth, state.civilAuth.way);
+  if (ex.copies && ex.copies !== state.civilCopies) out.push({ k: 'copies', w: ex.copies, g: state.civilCopies });
+  pick('결제 방법', CIVIL.payWays, ex.pay, state.civilPay);
+  if (ex.coins && ex.coins.join() !== state.civilCoins.join()) out.push({ k: 'civilCoin' });
   return out;
 }
 
@@ -6921,6 +7457,7 @@ function fmtDiff(x) {
     case 'tpeople': return msg('dPeople', msg('trainPeopleLine', ...x.w), msg('trainPeopleLine', ...x.g));
     case 'forward': return msg('dForward');
     case 'tMissing': return msg('dTMissing', T(x.n));
+    case 'civilCoin': return T('500원 동전 하나로 내지 않으셨어요');
     case 'tQty': return msg('dTQty', T(x.n), x.w, x.g, T(x.u));
     case 'tExtra': return msg('dTExtra', T(x.n));
     case 'tLater': return msg('dLater', T(x.n));
@@ -6964,6 +7501,13 @@ const KEYPADS = {
     data: () => state.pagerInput,
     fields: () => [{ id: 'pager', label: '진동벨 번호', target: store.pager.number }],
   },
+  civilNumber: {
+    data: () => state.civilNum,
+    fields: () => [
+      { id: 'front', label: '앞자리', target: CIVIL.person.front },
+      { id: 'back', label: '뒷자리', target: CIVIL.person.back, mask: true },
+    ],
+  },
   busLookup: {
     data: () => state.lookup,
     fields: () => [{ id: 'phone', label: '휴대폰 뒷자리', target: BUS.booking.phone }],
@@ -6979,13 +7523,13 @@ function keypadHTML(name) {
   const fieldHTML = f => {
     const typed = data[f.id];
     const active = data.field === f.id;
-    const slots = [...f.target].map((_, i) => `<span class="slot-digit${active && i === typed.length ? ' cursor' : ''}">${typed[i] || ''}</span>`).join('');
+    const slots = [...f.target].map((_, i) => `<span class="slot-digit${active && i === typed.length ? ' cursor' : ''}${typed[i] && f.mask ? ' dot' : ''}">${typed[i] ? (f.mask ? '●' : typed[i]) : ''}</span>`).join('');
     const ref = [...f.target].map((d, i) => (i === typed.length && active ? `<i>${d}</i>` : d)).join('');
     return `
       <button class="field${active ? ' active' : ''}" data-action="field" data-arg="${f.id}" aria-label="${esc(msg('fieldAria', T(f.label), typed.length))}">
         <span class="field-label">${esc(T(f.label))}</span>
         <span class="slots" aria-hidden="true">${slots}</span>
-        <span class="field-ref">${esc(T('연습용'))} <b>${ref}</b></span>
+        <span class="field-ref"><span class="ref-word">${esc(T('연습용'))} </span><b>${ref}</b></span>
       </button>`;
   };
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
@@ -7113,6 +7657,38 @@ function certPaperHTML(certId, v) {
     <div class="r-row"><span>${E('담당 의사')}</span><b>${E(v.doctor)}</b></div>
     <div class="r-sep"></div><p>${E('위와 같이 진료하였음을 확인합니다.')}</p>
     <p class="r-stamp">${esc(msg('director', T(HOSPITAL.name)))}<span>${E('인')}</span></p>`;
+}
+
+// 무인민원발급기: 돈 넣는 곳·나오는 곳 그림 (phase: in = 넣을 때, out = 받을 때)
+const civilSlotsHTML = phase => `
+  <div class="civil-slots" aria-hidden="true">
+    ${[['coin', '🪙', '동전 넣는 곳', 'in'], ['bill', '💵', '지폐 넣는 곳', 'in'], ['change', '↩️', '거스름돈 나오는 곳', 'out'], ['paper', '📄', '서류 나오는 곳', 'out']]
+      .map(([id, e, label, on]) => `<span class="cs${on === phase ? ' on' : ''}"><span class="cs-hole h-${id}"></span><span class="cs-label">${e} ${E(label)}</span></span>`).join('')}
+  </div>`;
+// 연습용 주민등록표 (실제 서류가 아님)
+function civilPaperHTML() {
+  const doc = state.civilDoc;
+  const hide = doc === 'deungbon' && state.civilOpt === 'hide';
+  const num = (f, b) => `${f}-${hide ? '*******' : b}`;
+  const p = CIVIL.person;
+  const extra = doc === 'deungbon'
+    ? `<p class="cp-sub">${E('세대 구성')}</p>
+       <ul class="cp-list">${CIVIL.household.map(h => `<li><span>${E(h.rel)}</span><span>${E(h.name)}</span><span>${num(h.front, h.back)}</span></li>`).join('')}</ul>`
+    : `<p class="cp-sub">${E('지난 주소')}</p>
+       <ul class="cp-list">${state.civilOpt === 'include'
+         ? CIVIL.moves.map(m => `<li><span>${m.date}</span><span>${E(m.addr)}</span></li>`).join('')
+         : `<li><span>${E('표시 안 함')}</span></li>`}</ul>`;
+  return `
+    <div class="civil-paper">
+      <p class="cp-title">${E(doc === 'deungbon' ? '주민등록표 (등본)' : '주민등록표 (초본)')}</p>
+      <dl class="cp-rows">
+        <dt>${E('성명')}</dt><dd>${E(p.name)}</dd>
+        <dt>${E('주민등록번호')}</dt><dd class="cp-num">${num(p.front, p.back)}</dd>
+        <dt>${E('주소')}</dt><dd>${E(CIVIL.address)}</dd>
+      </dl>
+      ${extra}
+      <p class="cp-note">${E('연습용 서류예요. 실제 서류가 아니에요.')}</p>
+    </div>`;
 }
 
 const SCREENS = {
@@ -7355,6 +7931,303 @@ const SCREENS = {
       }
       return T('주문 끝! 주문번호를 확인해 보세요');
     },
+    help: () => '[data-action="restart"]',
+  },
+
+  /* ================= 무인민원발급기 ================= */
+  civilStart: {
+    render: () => `
+      <div class="start-wrap">
+        <button class="start-screen" data-action="civil-start" aria-label="${E('화면을 눌러 시작하세요')}">
+          <span class="start-art civil-art" aria-hidden="true">🏛️</span>
+          <span class="start-name">${E('무인민원발급기')}</span>
+          <span class="start-msg">${T('화면을 눌러<br>시작하세요')}</span>
+          <span class="start-finger" aria-hidden="true">👆</span>
+          <span class="start-note">${E('연습용 화면이에요. 실제로 서류가 나오거나 결제되지 않아요.')}</span>
+        </button>
+        ${kioskLangBtn()}
+      </div>`,
+    guide: () => T('화면을 한 번 눌러 보세요'),
+    help: () => '[data-action="civil-start"]',
+  },
+
+  civilCategory: {
+    render: () => `
+      <div class="screen">
+        <h2 class="title pad">${E('어떤 서류를 떼시겠어요?')}</h2>
+        <div class="scroll-body" data-scroll="civilCategory">
+          <div class="civil-grid">
+            ${CIVIL.categories.map(c => `
+              <button class="civil-cat" data-action="civil-cat" data-arg="${c.id}"><span aria-hidden="true">${c.emoji}</span>${E(c.label)}</button>`).join('')}
+          </div>
+          <p class="note">${E('연습에서는 주민등록 서류를 떼 볼 수 있어요.')}</p>
+        </div>
+      </div>`,
+    guide: () => T("'주민등록'을 눌러 보세요"),
+    help: () => '[data-action="civil-cat"][data-arg="resident"]',
+  },
+
+  civilDoc: {
+    render: () => `
+      <div class="screen center" data-scroll="civilDoc">
+        <div class="center-inner">
+          <h2 class="title">${E('뗄 서류를 골라 주세요')}</h2>
+          <div class="choice-list">
+            ${CIVIL.docs.map(d => `
+              <button class="choice-card" data-action="civil-doc" data-arg="${d.id}">
+                <span class="choice-emoji" aria-hidden="true">📄</span>
+                <span class="choice-text"><b>${E(d.label)}</b><span>${E(d.sub)}</span></span>
+              </button>`).join('')}
+          </div>
+        </div>
+      </div>`,
+    guide: () => T('등본이나 초본을 골라 보세요'),
+    help: ex => `[data-action="civil-doc"][data-arg="${ex.doc || 'deungbon'}"]`,
+  },
+
+  civilNumber: {
+    render: () => `
+      <div class="screen center" data-scroll="civilNumber">
+        <div class="center-inner verify">
+          <h2 class="title">${E('주민등록번호를 눌러 주세요')}</h2>
+          <p class="sub verify-sub">${T('아래 <b>연습용 번호</b>를 눌러 주세요.')} ${E('옆 사람이 보지 않게 몸으로 화면을 가려 주세요.')}</p>
+          ${keypadHTML('civilNumber')}
+        </div>
+      </div>`,
+    guide: () => {
+      const n = state.civilNum;
+      if (n.front.length < CIVIL.person.front.length) return T('연습용 주민등록번호 앞자리 6자리를 눌러 보세요');
+      if (n.back.length < CIVIL.person.back.length) return T('뒷자리 7자리를 눌러 보세요. 누른 숫자는 ●로 가려져요');
+      return T("다 누르셨으면 '확인'을 눌러 보세요");
+    },
+    help: () => keypadHelp('civilNumber'),
+  },
+
+  civilAuth: {
+    render: () => {
+      const a = state.civilAuth;
+      if (a.step === 'choose') {
+        return `
+        <div class="screen center" data-scroll="civilAuth">
+          <div class="center-inner">
+            <h2 class="title">${E('본인 확인 방법을 골라 주세요')}</h2>
+            <div class="choice-list">
+              ${CIVIL.authWays.map(w => `
+                <button class="choice-card" data-action="civil-auth" data-arg="${w.id}">
+                  <span class="choice-emoji" aria-hidden="true">${w.emoji}</span>
+                  <span class="choice-text"><b>${E(w.label)}</b><span>${E(w.sub)}</span></span>
+                </button>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }
+      const finger = a.way === 'finger';
+      const tappable = a.step === 'place' || a.step === 'retry';
+      const itemClass = tappable ? 'hint' : (once.placeAnim ? 'placing' : 'placed');
+      const title = { place: finger ? '오른손 엄지를 대 주세요' : '휴대폰으로 화면의 QR을 찍어 주세요', scanning: '확인 중이에요', retry: '지문이 흐려요', done: '본인 확인이 끝났어요' }[a.step];
+      const sub = {
+        place: E(finger ? '아래 엄지 그림을 누르면 지문 인식기에 닿아요' : '아래 휴대폰 그림을 누르면 QR을 찍어요'),
+        scanning: `<span class="spinner" role="img" aria-label="${E('확인 중')}"></span> ${E(finger ? '손가락을 떼지 말고 잠시 기다려 주세요' : '잠시 기다려 주세요')}`,
+        retry: E('손가락을 닦고 가운데에 반듯하게 다시 대 주세요'),
+        done: `<span class="ok-mark">${E('✓ 확인 완료')}</span>`,
+      }[a.step];
+      const qrPattern = '111010111101001101111011111000101000110110101001011010111001101101010011111011010';
+      const qr = cls => `<span class="qr ${cls}">${[...qrPattern].map(b => `<i${b === '0' ? ' class="w"' : ''}></i>`).join('')}</span>`;
+      const item = finger ? '<span class="thumb" aria-hidden="true">👍</span>' : `<span class="phone"><span class="phone-app">🪪</span>${E('모바일 신분증')}</span>`;
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="civilAuth-${a.step}">
+          <div class="center-inner">
+            <h2 class="title">${E(title)}</h2>
+            <p class="sub">${sub}</p>
+            ${!finger && a.step !== 'done' ? `<p class="pair-warn">${E('주민등록증 모바일 신분증만 돼요. 다른 본인 인증 앱이나 은행 앱은 안 돼요')}</p>` : ''}
+            <div class="scan-stage step-${a.step === 'retry' ? 'place' : a.step}">
+              <div class="scanner">${finger ? '<div class="scan-glass finger-pad"></div>' : qr('kiosk-qr')}<span>${E(finger ? '지문 인식기' : '기계 화면의 QR')}</span></div>
+              <button class="scan-item ${itemClass}" data-action="civil-touch" aria-label="${E(finger ? '엄지 대기' : 'QR 찍기')}"${tappable ? '' : ' disabled'}>${item}</button>
+            </div>
+            <p class="note">${E('연습용이에요. 진짜 지문이나 신분증 정보는 읽지 않아요.')}</p>
+          </div>
+        </div>
+        ${a.step === 'done' ? footNext() : ''}
+      </div>`;
+    },
+    guide: () => {
+      const a = state.civilAuth;
+      if (a.step === 'choose') return T('지문이나 모바일 신분증을 골라 보세요');
+      if (a.step === 'place') return T(a.way === 'finger' ? '엄지 그림을 눌러 지문 인식기에 대 보세요' : '휴대폰 그림을 눌러 QR을 찍어 보세요');
+      if (a.step === 'retry') return T('지문이 흐려요. 엄지 그림을 다시 눌러 보세요');
+      if (a.step === 'scanning') return T('확인 중이에요. 잠시 기다려 주세요');
+      return T("본인 확인 끝! '다음'을 눌러 보세요");
+    },
+    help: ex => {
+      const a = state.civilAuth;
+      if (a.step === 'choose') return `[data-action="civil-auth"][data-arg="${ex.auth || 'finger'}"]`;
+      if (ex.auth && a.way !== ex.auth && a.step !== 'done') return '.kiosk-nav [data-action="back"]';
+      if (a.step === 'place' || a.step === 'retry') return '[data-action="civil-touch"]';
+      if (a.step === 'done') return '[data-action="next"]';
+      return null;
+    },
+    back: () => {
+      const a = state.civilAuth;
+      if (a.step === 'place' || a.step === 'retry') { state.civilAuth = { way: null, step: 'choose', tries: 0 }; render(); return true; }
+      return a.step === 'scanning';
+    },
+  },
+
+  civilOptions: {
+    render: () => {
+      const o = CIVIL.options[state.civilDoc];
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="civilOptions">
+          <div class="center-inner">
+            <h2 class="title">${E('발급 내용을 골라 주세요')}</h2>
+            <fieldset class="opt-group civil-opt">
+              <legend><span class="opt-title">${E(o.title)}</span></legend>
+              <div class="opt-choices" style="--cols:2">
+                ${o.choices.map(c => {
+                  const sel = state.civilOpt === c.id;
+                  return `<button class="opt${sel ? ' selected' : ''}" aria-pressed="${sel}" data-action="civil-opt" data-arg="${c.id}"><span class="opt-label">${E(c.label)}</span>${sel ? '<span class="opt-check" aria-hidden="true">✓</span>' : ''}</button>`;
+                }).join('')}
+              </div>
+            </fieldset>
+            <p class="sub">${E(o.hint)}</p>
+            <p class="note">${E('실제 기계는 고르는 항목의 이름과 개수가 조금씩 달라요.')}</p>
+          </div>
+        </div>
+        ${footNext()}
+      </div>`;
+    },
+    guide: () => T("필요한 대로 고르고 '다음'을 눌러 보세요"),
+    help: ex => (ex.option && state.civilOpt !== ex.option ? `[data-action="civil-opt"][data-arg="${ex.option}"]` : '[data-action="next"]'),
+  },
+
+  civilCopies: {
+    render: () => `
+      <div class="screen">
+        <div class="screen center" data-scroll="civilCopies">
+          <div class="center-inner">
+            <h2 class="title">${E('몇 부 뗄까요?')}</h2>
+            ${qtyHTML(state.civilCopies, 'civil-dec', 'civil-inc', '', T('부수'), CIVIL.maxCopies, true)}
+            <div class="amount-box"><span>${E('수수료')}</span><b>${won(civilDue())}</b></div>
+            <p class="note">${esc(msg('civilFeeEach', won(CIVIL.fee)))}</p>
+          </div>
+        </div>
+        ${footNext()}
+      </div>`,
+    guide: () => T("부수를 정하고 '다음'을 눌러 보세요"),
+    help: ex => {
+      const want = ex.copies || 1;
+      if (state.civilCopies < want) return '[data-action="civil-inc"]';
+      if (state.civilCopies > want) return '[data-action="civil-dec"]';
+      return '[data-action="next"]';
+    },
+  },
+
+  civilConfirm: {
+    render: () => {
+      const o = CIVIL.options[state.civilDoc];
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="civilConfirm">
+          <div class="center-inner">
+            <h2 class="title">${E('발급 내용을 확인해 주세요')}</h2>
+            <div class="info-table civil-info">
+              <div class="info-row"><span>${E('서류')}</span><b>${E(labelOf(CIVIL.docs, state.civilDoc))}</b></div>
+              <div class="info-row"><span>${E(o.title)}</span><b>${E(labelOf(o.choices, state.civilOpt))}</b></div>
+              <div class="info-row"><span>${E('부수')}</span><b>${esc(msg('copiesN', state.civilCopies))}</b></div>
+              <div class="info-row total"><span>${E('수수료')}</span><b>${won(civilDue())}</b></div>
+            </div>
+          </div>
+        </div>
+        ${footNext('확인')}
+      </div>`;
+    },
+    guide: () => T("내용이 맞으면 '확인'을 눌러 보세요"),
+    help: () => '[data-action="next"]',
+  },
+
+  civilPayWay: {
+    render: () => `
+      <div class="screen center" data-scroll="civilPayWay">
+        <div class="center-inner">
+          <h2 class="title">${E('수수료를 어떻게 내시겠어요?')}</h2>
+          <div class="amount-box"><span>${E('수수료')}</span><b>${won(civilDue())}</b></div>
+          <div class="pay-list">
+            ${CIVIL.payWays.map(w => `
+              <button class="pay-option${w.id === (missionExpect().pay || 'cash') ? ' hint' : ''}" data-action="civil-pay" data-arg="${w.id}">
+                <span class="pay-emoji" aria-hidden="true">${w.emoji}</span>${E(w.label)}
+              </button>`).join('')}
+          </div>
+          <p class="note">${E('동전과 천 원짜리 지폐를 받는 기계가 많아요. 카드를 받는 기계도 있어요.')}</p>
+        </div>
+      </div>`,
+    guide: () => T('현금이나 카드 중에 골라 보세요'),
+    help: ex => `[data-action="civil-pay"][data-arg="${ex.pay || 'cash'}"]`,
+  },
+
+  civilCash: {
+    render: () => {
+      const due = civilDue();
+      const busy = state.cashStep !== 'ready';
+      return `
+      <div class="screen">
+        <h2 class="title pad">${E(busy ? '서류를 뽑고 있어요' : '돈을 넣어 주세요')}</h2>
+        <div class="scroll-body" data-scroll="civilCash">
+          ${busy ? `<p class="sub"><span class="spinner" role="img" aria-label="${E('잠시 기다려 주세요')}"></span> ${E('잠시 기다려 주세요')}</p>` : `
+          <div class="bill-row">
+            ${CIVIL.money.map(m => (m < 1000
+              ? `<button class="coin c${m}" data-action="civil-money" data-arg="${m}" aria-label="${esc(msg('coinAria', won(m)))}"><b>${m}</b></button>`
+              : `<button class="bill b1000" data-action="civil-money" data-arg="${m}" aria-label="${esc(msg('billAria', won(m)))}"><span><b>1,000</b>${E('원')}</span></button>`)).join('')}
+          </div>
+`}
+          <div class="info-table">
+            <div class="info-row"><span>${E('수수료')}</span><b>${won(due)}</b></div>
+            <div class="info-row"><span>${E('넣은 돈')}</span><b>${won(state.cashIn)}</b></div>
+            <div class="info-row total"><span>${E(busy ? '거스름돈' : '남은 돈')}</span><b>${won(busy ? state.cashIn - due : Math.max(0, due - state.cashIn))}</b></div>
+          </div>
+          ${busy ? '' : `<p class="pair-warn">${E('천 원짜리는 새 지폐만 받는 기계도 있어요.')}</p>`}
+          ${civilSlotsHTML(busy ? 'out' : 'in')}
+        </div>
+      </div>`;
+    },
+    guide: () => (state.cashStep !== 'ready' ? T('잠시 기다려 주세요') : msg('civilLeft', won(civilDue() - state.cashIn))),
+    help: ex => {
+      if (state.cashStep !== 'ready') return null;
+      const plan = ex.coins && ex.coins[state.civilCoins.length];
+      if (plan) return `[data-action="civil-money"][data-arg="${plan}"]`;
+      return `[data-action="civil-money"][data-arg="${civilDue() - state.cashIn >= 500 ? 500 : 100}"]`;
+    },
+    // 이전으로 가면 넣은 돈은 돌려줌
+    back: () => {
+      if (state.cashStep === 'ready' && state.cashIn > 0) {
+        toast(msg('cashBack', won(state.cashIn)));
+        state.cashIn = 0;
+        state.civilCoins = [];
+      }
+      return false;
+    },
+  },
+
+  civilDone: {
+    render: () => {
+      const change = state.civilPay === 'cash' ? state.cashIn - civilDue() : 0;
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="civilDone">
+          <div class="center-inner">
+            <p class="done-msg"><span class="done-emoji" aria-hidden="true">📄</span> ${E('서류가 나왔어요')}</p>
+            ${change > 0 ? `<p class="change-line">🪙 ${esc(msg('changeOut', won(change)))}</p>` : ''}
+            <p class="pair-warn civil-take">${E(change > 0 ? '서류와 거스름돈을 꼭 챙기세요' : '서류를 꼭 챙기세요')}</p>
+            ${printerHTML(civilPaperHTML(), true, state.civilCopies)}
+            ${civilSlotsHTML('out')}
+            <p class="praise">${E('잘하셨어요! 👏')}</p>
+          </div>
+        </div>
+        ${restartFoot()}
+      </div>`;
+    },
+    guide: () => T('서류가 나왔어요. 서류와 거스름돈을 챙겨요'),
     help: () => '[data-action="restart"]',
   },
 
@@ -9497,6 +10370,8 @@ function renderChrome() {
   } else if (P().subway) {
     // 위 칸이 좁아서 짧은 이름(badge)을 씀
     if (state.screen !== 'subStart') badgeText = T(SUBWAY.menu.find(m => m.id === (state.subMode || 'single')).badge);
+  } else if (P().civil) {
+    if (state.screen !== 'civilStart') badgeText = T(state.civilDoc ? CIVIL.docs.find(d => d.id === state.civilDoc).badge : '민원 발급');
   } else if (state.screen !== 'hospitalStart') {
     badgeText = T(labelOf(HOSPITAL.menu, P().hospital));
   }
@@ -9577,6 +10452,13 @@ function freshState() {
     category: store ? store.categories[0].id : null,
     cart: [],
     rounds: [],
+    civilDoc: null,
+    civilNum: { front: '', back: '', field: 'front' },
+    civilAuth: { way: null, step: 'choose', tries: 0 },
+    civilOpt: null,
+    civilCopies: 1,
+    civilPay: null,
+    civilCoins: [],
     calls: {},
     removed: [],
     upsellShown: false,
@@ -10266,6 +11148,51 @@ const actions = {
     render();
     payTimer = setTimeout(() => goNext(), 1500);
   },
+  // 무인민원발급기
+  'civil-start': () => goNext(),
+  'civil-cat': id => {
+    if (id === 'resident') { goNext(); return; }
+    toast(T(id === 'family' ? '가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요' : '연습에서는 주민등록 서류만 뗄 수 있어요'));
+  },
+  'civil-doc': id => {
+    if (state.civilDoc !== id) state.civilOpt = CIVIL.options[id].def;
+    state.civilDoc = id;
+    goNext();
+  },
+  'civil-auth': id => { state.civilAuth = { way: id, step: 'place', tries: 0 }; render(); },
+  'civil-touch': () => {
+    const a = state.civilAuth;
+    if (a.step !== 'place' && a.step !== 'retry') return;
+    a.step = 'scanning';
+    once.placeAnim = true;
+    render();
+    // 지문은 처음 한 번은 흐리게 읽혀서 다시 대 보는 연습을 함
+    stepTimer = setTimeout(() => {
+      if (a.way === 'finger' && a.tries === 0) { a.tries = 1; a.step = 'retry'; } else a.step = 'done';
+      render();
+    }, 1400);
+  },
+  'civil-opt': id => { state.civilOpt = id; render(); },
+  'civil-inc': () => { state.civilCopies = Math.min(CIVIL.maxCopies, state.civilCopies + 1); render(); },
+  'civil-dec': () => { state.civilCopies = Math.max(1, state.civilCopies - 1); render(); },
+  'civil-pay': id => {
+    if (state.civilPay !== id) { state.cashIn = 0; state.civilCoins = []; state.cashStep = 'ready'; state.payStep = 'ready'; }
+    state.civilPay = id;
+    goNext();
+  },
+  'civil-money': arg => {
+    if (state.cashStep !== 'ready') return;
+    const v = Number(arg);
+    state.cashIn += v;
+    state.civilCoins.push(v);
+    if (state.cashIn >= civilDue()) {
+      state.cashStep = 'busy';
+      render();
+      payTimer = setTimeout(() => goNext(), 1600);
+      return;
+    }
+    render();
+  },
   restart: () => restartPractice(),
   'mission-retry': () => restartPractice(),
   'mission-list': () => leavePractice('missions'),
@@ -10276,10 +11203,13 @@ const actions = {
 /* =====================================================================
    14) 첫 화면 · 미션 목록 · 연습 시작
    ===================================================================== */
+// 긴 연습 이름(무인민원발급기)은 wbr 뒤에서 줄이 바뀌게 함
+const titleHTML = p => (p.wbr ? E(p.title).replace(p.wbr, p.wbr + '<wbr>') : E(p.title));
+
 function renderHome() {
   $('#homeGrid').innerHTML = Object.entries(PRACTICES).map(([id, p]) => `
     <button class="home-card" data-app="practice" data-arg="${id}">
-      <span class="home-emoji" aria-hidden="true">${p.emoji}</span><b>${E(p.title)}</b><span>${E(p.desc)}</span>
+      <span class="home-emoji" aria-hidden="true">${p.emoji}</span><b>${titleHTML(p)}</b><span>${E(p.desc)}</span>
     </button>`).join('');
   $('#homeMissionCount').textContent = `${MISSIONS.filter(m => doneMissions.has(m.id)).length}/${MISSIONS.length}`;
 }
@@ -10337,7 +11267,7 @@ function toggleSound() {
 // 시작 화면의 '이런 걸 연습해요' 단추와 미션 개수
 function renderStart() {
   $('#startChips').innerHTML = Object.entries(PRACTICES).map(([id, p]) => `
-    <button class="sv-chip" data-app="practice" data-arg="${id}"><span aria-hidden="true">${p.emoji}</span>${E(p.title)}</button>`).join('');
+    <button class="sv-chip" data-app="practice" data-arg="${id}"><span aria-hidden="true">${p.emoji}</span>${titleHTML(p)}</button>`).join('');
   $('#startMissionCount').textContent = `${MISSIONS.filter(m => doneMissions.has(m.id)).length}/${MISSIONS.length}`;
 }
 
@@ -10430,7 +11360,7 @@ function browserLang() {
   return 'ko';
 }
 
-const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
+const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
 // 문의하기: 한국어는 네이버 블로그 문의 글(댓글), 다른 언어는 GitHub 문의 게시판
 const CONTACT = { ko: 'https://blog.naver.com/goooomji/224492974990', other: 'https://github.com/gusnahs/kiosk-practice/issues' };
 // 검색용 대표 주소(canonical). index.html·?lang=ko·?practice= 같은 주소도 고른 언어의 첫 화면 주소 하나로 모음
