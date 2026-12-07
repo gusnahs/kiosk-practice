@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>한국 키오스크 연습 — 키오스크 사용법 글</title>
+  <link>https://kioskpractice.kr/howto.html</link>
+  <atom:link href="https://kioskpractice.kr/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>카페·식당·병원·공항·교통·민원 키오스크를 쓰는 순서와 화면에 나오는 말을 쉬운 말로 정리한 글</description>
+  <language>ko</language>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>공항 셀프 체크인 키오스크와 짐 부치는 기계 쓰는 법</title>
+    <link>https://kioskpractice.kr/howto-airport.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-airport.html</guid>
+    <description>공항 셀프 체크인 키오스크에서 여권으로 예약을 찾고 좌석을 골라 탑승권을 받는 법, 짐 부치는 기계(셀프 백드랍)에서 짐표를 붙여 짐을 보내는 법, 보조배터리처럼 부치면 안 되는 물건과 짐이 무거울 때 할 일을 알려 드려요.</description>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>키오스크 결제 방법 한눈에 보기</title>
+    <link>https://kioskpractice.kr/howto-payment.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-payment.html</guid>
+    <description>키오스크에서 카드를 넣거나 대는 법, 휴대폰 결제, QR 결제, 현금이 되는 곳과 안 되는 곳, 할부와 일시불, 영수증까지 결제할 때 알아 두면 좋은 것을 정리했어요.</description>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>부모님께 키오스크 알려 드리는 법</title>
+    <link>https://kioskpractice.kr/howto-parents.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-parents.html</guid>
+    <description>키오스크를 어려워하시는 부모님께 어떻게 알려 드리면 좋을지, 집에서 미리 연습하는 법, 같이 가서 도와드리는 법, 막혔을 때 도움 받는 법을 정리했어요.</description>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>영화관 티켓 키오스크 쓰는 법</title>
+    <link>https://kioskpractice.kr/howto-cinema.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-cinema.html</guid>
+    <description>영화관 키오스크에서 영화·시간·인원·좌석을 골라 표를 사는 법과 미리 예매한 표를 뽑는 법, 좌석표 보는 법을 순서대로 알려 드려요.</description>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>편의점·마트 셀프 계산대 쓰는 법</title>
+    <link>https://kioskpractice.kr/howto-selfcheckout.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-selfcheckout.html</guid>
+    <description>편의점과 마트의 셀프 계산대(무인 계산대)에서 바코드 찍기, 개수 바꾸기, 봉투 사기, 결제, 영수증까지 순서대로 알려 드려요. 술처럼 직원 확인이 필요한 경우도 정리했어요.</description>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>무인민원발급기로 주민등록등본 떼는 법</title>
+    <link>https://kioskpractice.kr/howto-civil.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-civil.html</guid>
+    <description>주민센터·구청 등에 있는 무인민원발급기로 주민등록등본과 초본을 떼는 순서, 지문 본인 확인, 수수료 내는 법, 자주 막히는 곳을 정리했어요.</description>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>기차표 발매기로 승차권 사는 법</title>
+    <link>https://kioskpractice.kr/howto-train.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-train.html</guid>
+    <description>기차역 승차권 발매기에서 도착역, 날짜, 시각, 인원, 열차와 좌석을 고르고 결제하는 순서와 일반실·특실, 창측·내측, 순방향·역방향의 뜻을 알려 드려요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</title>
+    <link>https://kioskpractice.kr/howto-subway.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-subway.html</guid>
+    <description>서울 지하철 역 발매기에서 1회용 교통카드 사기, 보증금 500원 돌려받기, 교통카드 충전하기, 만 65세 이상 무임 승차권 받는 법을 알려 드려요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>공항버스 승차권 키오스크 쓰는 법</title>
+    <link>https://kioskpractice.kr/howto-airportbus.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-airportbus.html</guid>
+    <description>공항 도착층 공항버스 키오스크에서 행선지, 출발 시각, 인원, 좌석을 고르고 결제하는 법과 예매한 표 뽑는 법, 승차장 찾는 법을 알려 드려요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>병원 무인 접수기·수납기 쓰는 법</title>
+    <link>https://kioskpractice.kr/howto-hospital.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-hospital.html</guid>
+    <description>병원 키오스크로 진료 접수, 진료비 수납, 처방전·증명서 다시 뽑는 순서를 알려 드려요. 2024년 5월부터 꼭 필요한 신분증 본인 확인도 함께 정리했어요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>식당 테이블 태블릿으로 주문하는 법</title>
+    <link>https://kioskpractice.kr/howto-restaurant.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-restaurant.html</guid>
+    <description>식당 식탁 위 태블릿에서 메뉴와 맵기 고르기, 장바구니 확인, 주문, 직원 호출로 물·앞접시 부탁하기, 추가 주문, 카운터 계산까지 순서대로 알려 드려요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>햄버거 가게 키오스크 주문하는 법</title>
+    <link>https://kioskpractice.kr/howto-burger.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-burger.html</guid>
+    <description>햄버거 가게 키오스크에서 단품과 세트, 사이드·음료 고르기, 재료 빼기, 추가 권유 넘기기, 결제, 진동벨과 주문 안내판 보는 법까지 순서대로 알려 드려요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>카페 키오스크 주문하는 법</title>
+    <link>https://kioskpractice.kr/howto-cafe.html</link>
+    <guid isPermaLink="true">https://kioskpractice.kr/howto-cafe.html</guid>
+    <description>카페 키오스크에서 매장·포장 고르기, 따뜻한 것·차가운 것과 크기 고르기, 장바구니, 카드 결제, 주문번호 확인까지 순서대로 알려 드려요. 무료 연습 화면에서 미리 눌러 볼 수 있어요.</description>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+</channel>
+</rss>
