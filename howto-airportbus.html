@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -161,15 +166,58 @@
       <section>
         <h2>순서대로 따라 하기</h2>
         
+        <p class="shot-note">그림은 이 사이트의 연습 화면이에요. 빨간 테두리가 그 단계에서 누를 곳이에요. 실제 키오스크는 가게마다 모양이 조금씩 달라요.</p>
         <ol class="steps">
-          <li><b>'승차권 구매'를 눌러요</b>첫 화면에서 '승차권 구매'를 눌러요. 미리 예매했다면 '예매 발권'을 누르고 예매 번호나 휴대폰 번호로 예매 내역을 찾아요.</li>
-          <li><b>행선지를 골라요</b>'서울', '경기', '지방' 같은 칸에서 가는 곳을 골라요. 행선지마다 버스 번호가 적혀 있어요.</li>
-          <li><b>출발 시각을 골라요</b>출발 시각을 골라요. '매진'은 자리가 다 팔렸다는 뜻이라 다음 버스를 골라요. '잔여석'에 남은 자리 수가 나와요.</li>
-          <li><b>인원을 골라요</b>'성인', '어린이' 수를 +, − 버튼으로 맞춰요. 어린이 요금은 보통 만 13세 미만이지만 버스 회사마다 다를 수 있어요.</li>
-          <li><b>좌석을 골라요</b>좌석표에서 사람 수만큼 빈자리를 눌러요. 맨 왼쪽과 맨 오른쪽이 창가예요. 같이 앉으려면 통로 없이 바로 붙은 두 자리를 골라요. 좌석 번호가 없는 짧은 노선도 있어요.</li>
-          <li><b>확인하고 결제해요</b>행선지, 시간, 승차장, 좌석을 확인하고 '결제하기'를 눌러 카드로 내요.</li>
-          <li><b>승차장으로 가요</b>승차권에 적힌 '4B' 같은 승차장 번호로 가요. 출발 10분 전쯤 가 있고, 큰 짐은 버스 아래 짐칸에 넣어요.</li>
+          <li><b>'승차권 구매'를 눌러요</b>첫 화면에서 '승차권 구매'를 눌러요. 미리 예매했다면 '예매 발권'을 누르고 예매 번호나 휴대폰 번호로 예매 내역을 찾아요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-1.webp" width="300" height="450" alt="누리공항버스 키오스크 첫 화면. '승차권 구매(오늘 출발하는 버스표를 사요)'에 빨간 테두리가 있고 아래 '예매 발권(미리 예매한 표를 뽑아요)'이 있어요." loading="lazy" decoding="async"><figcaption>미리 예매했다면 아래 '예매 발권'이에요.</figcaption></figure></div></li>
+          <li><b>행선지를 골라요</b>'서울', '경기', '지방' 같은 칸에서 가는 곳을 골라요. 행선지마다 버스 번호가 적혀 있어요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-2.webp" width="300" height="450" alt="'어디로 가시나요?' 화면. 위에 '서울', '경기', '지방' 칸이 있고, 행선지마다 버스 번호, 걸리는 시간, 요금이 적혀 있어요. '강남역'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>행선지 옆 네 자리 숫자가 버스 번호예요.</figcaption></figure></div></li>
+          <li><b>출발 시각을 골라요</b>출발 시각을 골라요. '매진'은 자리가 다 팔렸다는 뜻이라 다음 버스를 골라요. '잔여석'에 남은 자리 수가 나와요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-3.webp" width="300" height="450" alt="'출발 시각을 골라 주세요' 화면. 가장 이른 시각에는 '매진'이 붙어 흐리게 보이고, 다음 시각에는 '남은 좌석 3석'이 적혀 있어요." loading="lazy" decoding="async"><figcaption>'매진'이면 다음 시각을 골라요.</figcaption></figure></div></li>
+          <li><b>인원을 골라요</b>'성인', '어린이' 수를 +, − 버튼으로 맞춰요. 어린이 요금은 보통 만 13세 미만이지만 버스 회사마다 다를 수 있어요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-4.webp" width="300" height="428" alt="'인원을 골라 주세요' 화면. '성인'은 2명으로 맞춰져 있고, '어린이(만 13세 미만)'의 + 버튼에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>+, − 버튼으로 사람 수를 맞춰요.</figcaption></figure></div></li>
+          <li><b>좌석을 골라요</b>좌석표에서 사람 수만큼 빈자리를 눌러요. 맨 왼쪽과 맨 오른쪽이 창가예요. 같이 앉으려면 통로 없이 바로 붙은 두 자리를 골라요. 좌석 번호가 없는 짧은 노선도 있어요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-5.webp" width="300" height="450" alt="좌석표의 일부. 왼쪽에 한 자리, 통로, 오른쪽에 붙은 두 자리가 줄지어 있어요. 회색은 이미 팔린 자리, 파란 20번은 방금 고른 자리이고, 빈자리인 흰 22번에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>회색은 이미 팔린 자리예요.</figcaption></figure></div></li>
+          <li><b>확인하고 결제해요</b>행선지, 시간, 승차장, 좌석을 확인하고 '결제하기'를 눌러 카드로 내요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-6.webp" width="300" height="450" alt="'승차권 내용을 확인해 주세요' 화면. 행선지(강남역), 버스 번호, 출발 시각, 승차장이 적혀 있고 '결제하기'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>승차장 번호도 여기서 미리 볼 수 있어요.</figcaption></figure></div></li>
+          <li><b>승차장으로 가요</b>승차권에 적힌 '4B' 같은 승차장 번호로 가요. 출발 10분 전쯤 가 있고, 큰 짐은 버스 아래 짐칸에 넣어요.<div class="shots"><figure class="shot"><img src="img/howto/airportbus-7.webp" width="300" height="428" alt="'승차권이 나왔어요' 화면. 승차권 그림에 '공항 → 강남역'과 출발 시각이 크게 적혀 있어요." loading="lazy" decoding="async"><figcaption>승차권에 승차장과 좌석 번호도 적혀 있어요.</figcaption></figure></div></li>
         </ol>
+      </section>
+
+      <section>
+        <h2>표를 사기 전에 확인할 것</h2>
+        <ul>
+          <li>내릴 곳 이름: 행선지 목록에는 '강남역', '명동'처럼 동네나 큰 역 이름이 나와요. 호텔이나 집 근처 정류장 이름을 미리 알아 두세요.</li>
+          <li>터미널: 인천공항은 제1여객터미널(T1)과 제2여객터미널(T2)이 따로 있고, 같은 버스라도 터미널마다 타는 곳 번호가 달라요. 승차권에 적힌 승차장이 지금 있는 터미널인지 확인하세요.</li>
+          <li>결제 수단: 키오스크는 카드로 내는 곳이 많아요. 현금만 있으면 매표소로 가요.</li>
+          <li>큰 짐: 버스 아래 짐칸에 넣어요. 짐이 많으면 출발 시각보다 조금 일찍 승차장에 가 있으세요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>좌석표 읽는 법</h2>
+        <p>좌석표는 버스를 위에서 내려다본 그림이에요. 화면 위쪽이 버스 앞쪽이에요.</p>
+        <ul>
+          <li>회색 자리는 이미 팔린 자리라 누를 수 없어요.</li>
+          <li>맨 왼쪽 줄과 맨 오른쪽 줄이 창가예요.</li>
+          <li>공항버스는 한 줄에 세 자리(한 자리 + 통로 + 두 자리)인 경우가 많아요. 두 사람이 나란히 앉으려면 통로 없이 붙은 두 자리 쪽을 골라요.</li>
+          <li>고른 자리는 색이 바뀌고, 위에 '(2/3)'처럼 몇 자리를 골랐는지 나와요. 사람 수만큼 다 골라야 '다음' 버튼이 진해져요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>미리 예매한 표 뽑기 (예매 발권)</h2>
+        <ol class="steps">
+          <li><b>'예매 발권'을 눌러요</b>첫 화면에서 '예매 발권'을 골라요.</li>
+          <li><b>예매할 때 쓴 번호를 넣어요</b>휴대폰 번호 뒷자리나 예매 번호를 숫자판으로 눌러요. 연습 화면에서는 화면에 적힌 연습용 번호(5813)를 눌러요.</li>
+          <li><b>뽑을 표를 골라요</b>예매한 표 목록에서 날짜와 시각을 확인하고 오늘 표를 눌러요. 다른 날 표는 그날 뽑아요.</li>
+          <li><b>표를 받아요</b>이미 돈을 냈으니 결제 없이 표가 나와요.</li>
+        </ol>
+        <div class="shots"><figure class="shot"><img src="img/howto/airportbus-8.webp" width="300" height="428" alt="'휴대폰 뒷자리'를 넣는 화면. 칸 아래에 '연습용 5813'이 적혀 있고, 숫자판의 '5'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>예매할 때 쓴 휴대폰 번호 뒷자리를 눌러요.</figcaption></figure><figure class="shot"><img src="img/howto/airportbus-9.webp" width="300" height="450" alt="'뽑을 표를 골라 주세요' 화면. '오늘' 표시가 붙은 명동행 표에 빨간 테두리가 있고, 아래에 다른 날 부산행 표가 있어요." loading="lazy" decoding="async"><figcaption>날짜를 꼭 확인하고 오늘 표를 골라요.</figcaption></figure></div>
+        <p>앱으로 예매하면 종이 표 없이 휴대폰 화면(모바일 승차권)으로 타는 노선도 있어요. 예매한 곳의 안내를 확인하세요.</p>
+      </section>
+
+      <section>
+        <h2>버스를 놓쳤거나 시간을 바꾸고 싶을 때</h2>
+        <ul>
+          <li>출발 전이라면 매표소에서 다른 시각으로 바꾸거나 환불할 수 있는 경우가 많아요. 수수료가 붙기도 해요.</li>
+          <li>출발 시각이 지난 뒤에는 환불이 안 되거나 수수료가 커질 수 있어요. 버스 회사마다 규칙이 다르니 바로 매표소에 가서 물어보세요.</li>
+          <li>키오스크에는 바꾸기·환불 버튼이 없는 경우가 많아요.</li>
+        </ul>
       </section>
 
       <section>
@@ -187,6 +235,9 @@
             <tr><td class="ko">창가</td><td>창문 쪽 자리</td></tr>
             <tr><td class="ko">승차장</td><td>버스 타는 곳</td></tr>
             <tr><td class="ko">매표소</td><td>표 파는 창구</td></tr>
+            <tr><td class="ko">예매 번호</td><td>예매할 때 받은 번호</td></tr>
+            <tr><td class="ko">모바일 승차권</td><td>휴대폰 화면으로 보여 주는 표</td></tr>
+            <tr><td class="ko">T1 / T2</td><td>인천공항 제1·제2여객터미널</td></tr>
           </tbody>
         </table>
       </section>
@@ -200,6 +251,8 @@
           <dd>예매 번호나 휴대폰 번호, 날짜가 맞는지 확인하세요. 그래도 안 되면 매표소에 물어보세요.</dd>
           <dt>붙어 있는 두 자리가 없어요.</dt>
           <dd>다음 시간 버스를 보거나, 떨어진 자리라도 고를지 정하세요.</dd>
+          <dt>여기가 1터미널인지 2터미널인지 모르겠어요.</dt>
+          <dd>공항 안 안내판에 'T1', 'T2'처럼 적혀 있어요. 헷갈리면 안내 데스크에 물어보세요.</dd>
         </dl>
       </section>
 
@@ -226,20 +279,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
-          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
-          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
-          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
-          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
           <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
-          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
-          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
-          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
+          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
           <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

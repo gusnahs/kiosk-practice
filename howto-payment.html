@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -160,6 +165,7 @@
       <section>
         <h2>결제 방법별로 알아보기</h2>
         
+        
         <ol class="steps">
           <li><b>카드를 넣어서 내기</b>카드의 금색 칩이 있는 쪽을 그림처럼 넣고 기다려요. 결제가 끝나면 '카드를 빼 주세요'가 나와요.</li>
           <li><b>카드를 대서 내기</b>카드를 대기만 하면 되는 기계도 있어요. 카드 대는 곳에 카드 그림이나 물결 모양 표시가 있어요.</li>
@@ -171,6 +177,7 @@
 
       <section>
         <h2>결제할 때 나오는 질문</h2>
+        
         
         <ol class="steps">
           <li><b>할부를 물어보면</b>'일시불'은 한 번에 다 내는 거예요. 대부분은 일시불을 고르면 돼요.</li>
@@ -226,20 +233,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
           <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
-          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
-          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
-          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
-          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
-          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
-          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
           <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
           <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -161,16 +166,64 @@
       <section>
         <h2>순서대로 따라 하기</h2>
         
+        <p class="shot-note">그림은 이 사이트의 연습 화면이에요. 빨간 테두리가 그 단계에서 누를 곳이에요. 실제 키오스크는 가게마다 모양이 조금씩 달라요.</p>
         <ol class="steps">
-          <li><b>화면을 눌러 시작하고, 매장·포장을 골라요</b>'매장'은 가게에서 먹기, '포장'은 가지고 가기예요.</li>
-          <li><b>햄버거를 골라요</b>'버거' 칸에서 원하는 햄버거를 눌러요.</li>
-          <li><b>단품인지 세트인지 골라요</b>햄버거만 먹을 거면 '단품', 감자튀김과 음료도 함께면 '세트'를 눌러요. 양이 많은 '라지 세트'나 '큰 세트'를 고를 수 있는 가게도 있어요.</li>
-          <li><b>사이드와 음료를 골라요</b>세트를 고르면 사이드와 음료를 골라요. 보통 감자튀김과 콜라가 먼저 골라져 있어요. 다른 것으로 바꾸면 값이 더 붙기도 하는데, 더 내는 금액이 버튼에 적혀 있어요.</li>
-          <li><b>재료를 빼거나 더할 수 있어요</b>'재료 변경'이나 '재료 바꾸기' 버튼에서 '양파 빼기'처럼 뺄 재료를 고를 수 있어요. '추가'는 더 넣는 것이고 값이 붙을 수 있어요.</li>
-          <li><b>추가 권유 창은 넘겨요</b>담고 나면 디저트나 큰 세트를 권하는 창이 뜰 수 있어요. 필요 없으면 '선택 안 함'을 눌러요.</li>
-          <li><b>장바구니를 확인하고 결제해요</b>'결제하기'를 누르고, 적립이 필요 없으면 건너뛰어요. 카드를 넣고 '카드를 빼 주세요'가 나오면 빼요.</li>
-          <li><b>진동벨이나 주문번호로 받아요</b>가게 안에서 먹을 때 진동벨을 주는 곳은 진동벨 번호를 키오스크에 넣으라고 하기도 해요. 진동벨이 울리면 받으러 가요. 포장은 화면의 주문 안내판에서 내 번호가 '준비 중'에서 '완료'로 바뀌면 받아요.</li>
+          <li><b>화면을 눌러 시작하고, 매장·포장을 골라요</b>'매장'은 가게에서 먹기, '포장'은 가지고 가기예요.<div class="shots"><figure class="shot"><img src="img/howto/burger-1.webp" width="300" height="428" alt="든든버거 키오스크의 '어디에서 드시나요?' 화면. '매장에서 먹기'에 빨간 테두리가 있고 옆에 '포장하기'가 있어요." loading="lazy" decoding="async"><figcaption>가게에서 먹을 거면 '매장에서 먹기'예요.</figcaption></figure></div></li>
+          <li><b>햄버거를 골라요</b>'버거' 칸에서 원하는 햄버거를 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/burger-2.webp" width="300" height="428" alt="메뉴 화면. 맨 위에 '이번 주만! 치킨버거 세트 1,000원 할인' 띠가 있고, 그 아래 '버거', '사이드', '음료', '디저트' 칸이 있어요. '불고기버거'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>맨 위 할인 띠를 누르면 그 메뉴로 바로 가요.</figcaption></figure></div></li>
+          <li><b>단품인지 세트인지 골라요</b>햄버거만 먹을 거면 '단품', 감자튀김과 음료도 함께면 '세트'를 눌러요. 양이 많은 '라지 세트'나 '큰 세트'를 고를 수 있는 가게도 있어요.<div class="shots"><figure class="shot"><img src="img/howto/burger-3.webp" width="300" height="428" alt="불고기버거 창. '단품(버거만) 5,500원'과 '세트(버거 + 사이드 + 음료) 7,500원'이 나란히 있고, '세트'에 빨간 테두리가 있어요. 위에 '영양·알레르기' 버튼도 있어요." loading="lazy" decoding="async"><figcaption>세트는 버거·사이드·음료를 함께 받아요.</figcaption></figure></div></li>
+          <li><b>사이드와 음료를 골라요</b>세트를 고르면 사이드와 음료를 골라요. 보통 감자튀김과 콜라가 먼저 골라져 있어요. 다른 것으로 바꾸면 값이 더 붙기도 하는데, 더 내는 금액이 버튼에 적혀 있어요.<div class="shots"><figure class="shot"><img src="img/howto/burger-4.webp" width="300" height="428" alt="'세트 고르기 2/4', '사이드를 골라 주세요' 화면. 맨 위 '감자튀김(추가 금액 없음)'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>'추가 금액 없음'이면 값이 그대로예요.</figcaption></figure></div></li>
+          <li><b>재료를 빼거나 더할 수 있어요</b>'재료 변경'이나 '재료 바꾸기' 버튼에서 '양파 빼기'처럼 뺄 재료를 고를 수 있어요. '추가'는 더 넣는 것이고 값이 붙을 수 있어요.<div class="shots"><figure class="shot"><img src="img/howto/burger-5.webp" width="300" height="428" alt="치즈버거 '재료 바꾸기' 화면의 '빼기' 칸. '양파 빼기'에 빨간 테두리가 있고 옆에 '피클 빼기'가 있어요. 위쪽에는 '베이컨 추가 +1,000원'이 보여요." loading="lazy" decoding="async"><figcaption>빼기는 보통 값이 그대로이고, 추가는 값이 붙어요.</figcaption></figure></div></li>
+          <li><b>추가 권유 창은 넘겨요</b>담고 나면 디저트나 큰 세트를 권하는 창이 뜰 수 있어요. 필요 없으면 '선택 안 함'을 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/burger-6.webp" width="300" height="428" alt="'디저트도 함께 드시겠어요?' 창. 아이스크림 콘과 애플파이 옆에 '+ 담기' 버튼이 있고, 아래 '선택 안 함'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>필요 없으면 '선택 안 함'이에요.</figcaption></figure></div></li>
+          <li><b>장바구니를 확인하고 결제해요</b>'결제하기'를 누르고, 적립이 필요 없으면 건너뛰어요. 카드를 넣고 '카드를 빼 주세요'가 나오면 빼요.<div class="shots"><figure class="shot"><img src="img/howto/burger-7.webp" width="300" height="406" alt="'포인트를 적립하시겠어요?' 창. '포인트 적립하기(전화번호로 적립해요)' 버튼 아래 '건너뛰기'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>적립하지 않으면 '건너뛰기'를 눌러요.</figcaption></figure></div></li>
+          <li><b>진동벨이나 주문번호로 받아요</b>가게 안에서 먹을 때 진동벨을 주는 곳은 진동벨 번호를 키오스크에 넣으라고 하기도 해요. 진동벨이 울리면 받으러 가요. 포장은 화면의 주문 안내판에서 내 번호가 '준비 중'에서 '완료'로 바뀌면 받아요.<div class="shots"><figure class="shot"><img src="img/howto/burger-8.webp" width="300" height="428" alt="진동벨 번호를 넣는 화면. 진동벨 그림에 27이 적혀 있고, 숫자판에서 '2'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>진동벨에 적힌 번호를 숫자판으로 눌러요.</figcaption></figure><figure class="shot"><img src="img/howto/burger-10.webp" width="300" height="406" alt="주문이 끝난 뒤의 화면. 진동벨 그림 옆에 '드르륵! 진동벨이 울려요'라고 적혀 있고, 아래에 '자리에 앉아 진동벨을 테이블에 올려 두어요' 같은 안내가 있어요." loading="lazy" decoding="async"><figcaption>진동벨이 울리면 카운터로 가져가요.</figcaption></figure></div></li>
         </ol>
+      </section>
+
+      <section>
+        <h2>세트 고르는 창 자세히 보기</h2>
+        <p>세트를 누르면 창이 여러 번 바뀌어서 많이 헷갈려요. 위에 '세트 고르기 1/4'처럼 지금 몇 번째인지 나오니, 그 숫자를 보면서 하나씩 고르면 돼요.</p>
+        <ol class="steps">
+          <li><b>세트 크기</b>'보통 세트'와 '큰 세트(라지)' 중에 골라요. 큰 세트는 감자튀김과 음료가 커지고 값이 더 붙어요.</li>
+          <li><b>사이드</b>감자튀김이 먼저 나와요. 치즈스틱 같은 다른 사이드로 바꾸면 값이 붙기도 해요.</li>
+          <li><b>음료</b>콜라가 먼저 나와요. 사이다나 주스로 바꿀 수 있어요. 주스나 커피는 값이 더 붙는 곳이 많아요.</li>
+          <li><b>얼음 양</b>얼음을 적게, 보통, 많이 중에 골라요. 묻지 않는 가게도 있어요.</li>
+        </ol>
+        <div class="shots"><figure class="shot"><img src="img/howto/burger-13.webp" width="300" height="428" alt="'세트 고르기 1/4', '세트 크기를 골라 주세요' 화면. '보통 세트(사이드·음료 보통 크기)'에 빨간 테두리가 있고 오른쪽에 '그대로'라고 적혀 있어요." loading="lazy" decoding="async"><figcaption>위의 '1/4'이 몇 번째 고르기인지 알려 줘요.</figcaption></figure></div>
+        <p>다 고르면 '불고기버거 보통 세트 · 감자튀김 · 콜라'처럼 고른 것이 한 줄로 정리돼요. 맞는지 보고 '담기'를 눌러요.</p>
+      </section>
+
+      <section>
+        <h2>재료 빼기·더하기</h2>
+        <p>햄버거는 원하는 재료를 빼거나 더할 수 있어요. 메뉴 창의 '재료 바꾸기'나 '재료 변경' 버튼을 누르면 돼요.</p>
+        <ul>
+          <li>많이 빼는 재료: 양파, 피클, 토마토, 소스</li>
+          <li>많이 더하는 재료: 치즈, 패티(고기), 베이컨</li>
+          <li>빼는 건 보통 값이 그대로이고, 더하는 건 버튼에 적힌 만큼 값이 붙어요.</li>
+          <li>다 골랐으면 '다 했어요'나 '완료'를 눌러요. 장바구니에 '패티 추가 · 양파 빼기'처럼 적혀 있는지 확인해요.</li>
+        </ul>
+        <div class="shots"><figure class="shot"><img src="img/howto/burger-9.webp" width="300" height="428" alt="'재료 바꾸기' 화면의 '더 넣기' 칸. '패티 추가 +2,000원'에 빨간 테두리가 있고 옆에 '치즈 추가 +500원'이 있어요." loading="lazy" decoding="async"><figcaption>더 넣는 재료는 값이 붙어요. 값은 연습용 예시예요.</figcaption></figure></div>
+      </section>
+
+      <section>
+        <h2>알레르기·영양 정보 보는 법</h2>
+        <p>체인 햄버거 가게 키오스크에는 메뉴마다 열량과 알레르기 성분을 보여 주는 버튼이 있는 곳이 많아요. 메뉴를 누른 창에서 '영양 정보', '알레르기', 'ⓘ' 같은 버튼을 찾아보세요.</p>
+        <ul>
+          <li>열량(kcal): 먹으면 얻는 에너지예요. 세트는 사이드와 음료 열량이 더해져요.</li>
+          <li>알레르기 성분: 밀, 대두, 우유, 달걀, 쇠고기, 토마토처럼 들어 있는 재료가 적혀 있어요.</li>
+          <li>재료를 빼도 같은 주방에서 만들기 때문에 조금 섞일 수 있어요. 알레르기가 심하면 꼭 직원에게 물어보세요.</li>
+        </ul>
+        <div class="shots"><figure class="shot"><img src="img/howto/burger-12.webp" width="300" height="428" alt="불고기버거의 '영양·알레르기'를 누른 화면. '열량 520kcal', '알레르기: 밀, 대두, 우유, 쇠고기, 토마토'와 '연습용 예시 값이에요'라는 글이 있어요." loading="lazy" decoding="async"><figcaption>연습 화면의 값은 예시예요.</figcaption></figure></div>
+      </section>
+
+      <section>
+        <h2>주문 안내판 보는 법</h2>
+        <p>포장 주문이나 진동벨이 없는 가게에서는 카운터 위 화면(주문 안내판)에 번호가 나와요.</p>
+        <ol class="steps">
+          <li><b>'준비 중' 칸</b>방금 주문한 번호가 먼저 여기에 나와요. 음식을 만드는 중이에요.</li>
+          <li><b>'받아 가세요' 칸</b>다 만들면 내 번호가 이쪽으로 옮겨 가요. '완료'나 '픽업'이라고 적힌 가게도 있어요.</li>
+          <li><b>카운터에서 받아요</b>영수증이나 화면의 주문번호를 보여 주고 받아요. 매장에서 먹었다면 다 먹은 쟁반은 반납하는 곳에 두어요.</li>
+        </ol>
+        <div class="shots"><figure class="shot"><img src="img/howto/burger-11.webp" width="300" height="428" alt="주문 안내판 그림. 왼쪽 '준비 중' 칸과 오른쪽 '받아 가세요' 칸이 있고, 내 번호가 '받아 가세요' 칸에 노란색으로 표시돼 있어요." loading="lazy" decoding="async"><figcaption>내 번호가 '받아 가세요'로 옮겨 가면 카운터로 가요.</figcaption></figure></div>
       </section>
 
       <section>
@@ -188,6 +241,10 @@
             <tr><td class="ko">선택 안 함</td><td>고르지 않고 넘어가기</td></tr>
             <tr><td class="ko">진동벨</td><td>음식이 나오면 울리는 기계</td></tr>
             <tr><td class="ko">준비 중 / 완료</td><td>만드는 중 / 다 됨</td></tr>
+            <tr><td class="ko">세트 크기</td><td>보통 세트 / 큰 세트</td></tr>
+            <tr><td class="ko">영양 정보</td><td>열량 같은 음식 정보</td></tr>
+            <tr><td class="ko">알레르기</td><td>몸에 맞지 않을 수 있는 재료</td></tr>
+            <tr><td class="ko">받아 가세요 / 픽업</td><td>음식이 다 됐으니 가져가기</td></tr>
           </tbody>
         </table>
       </section>
@@ -201,6 +258,8 @@
           <dd>진동벨 위나 뒤에 적힌 번호를 숫자판으로 누르면 돼요. 번호가 잘 안 보이면 직원에게 보여 주세요.</dd>
           <dt>창이 자꾸 떠서 결제를 못 하겠어요.</dt>
           <dd>권유 창은 '선택 안 함', '아니요', '건너뛰기' 중 하나를 누르면 닫혀요.</dd>
+          <dt>할인 메뉴는 어떻게 시켜요?</dt>
+          <dd>메뉴 화면 위쪽의 할인 띠를 누르면 그 메뉴로 바로 가는 키오스크가 많아요. 할인은 세트에만 붙는 경우가 많으니 단품·세트를 확인하세요.</dd>
         </dl>
       </section>
 
@@ -226,20 +285,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
           <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
           <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
-          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
-          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
-          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
-          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
-          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
-          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
           <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

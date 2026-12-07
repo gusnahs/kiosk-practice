@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -163,35 +168,89 @@
       <section>
         <h2>진료 접수 순서</h2>
         
+        <p class="shot-note">그림은 이 사이트의 연습 화면이에요. 빨간 테두리가 그 단계에서 누를 곳이에요. 실제 키오스크는 가게마다 모양이 조금씩 달라요.</p>
         <ol class="steps">
-          <li><b>'접수'를 눌러요</b>첫 화면에서 '접수'나 '진료 접수'를 골라요.</li>
-          <li><b>처음 왔는지, 다시 왔는지 골라요</b>'초진(처음 방문)' 또는 '재진(다시 방문)'을 골라요. 처음이면 개인정보 동의 화면이 나올 수 있어요.</li>
-          <li><b>본인 확인을 해요</b>생년월일과 휴대폰 번호 뒷자리를 누르거나, 주민등록번호를 누르거나, 신분증을 올려놓는 방식이 있어요. 병원마다 달라요.</li>
-          <li><b>증상이나 진료과를 골라요</b>'내과', '정형외과' 같은 진료과를 고르거나, 증상을 고르면 진료과를 추천해 주기도 해요.</li>
-          <li><b>번호표를 받고 기다려요</b>내용을 확인하고 번호표를 받아요. 대기 화면에 내 번호나 이름이 나오면 진료실로 가요.</li>
+          <li><b>'접수'를 눌러요</b>첫 화면에서 '접수'나 '진료 접수'를 골라요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-1.webp" width="300" height="468" alt="하늘숲병원 키오스크 첫 화면 '원하시는 업무를 골라 주세요'. '접수', '수납', '증명서 발급' 세 버튼이 있고 '접수'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>접수·수납·증명서 발급 중에서 골라요.</figcaption></figure></div></li>
+          <li><b>처음 왔는지, 다시 왔는지 골라요</b>'초진(처음 방문)' 또는 '재진(다시 방문)'을 골라요. 처음이면 개인정보 동의 화면이 나올 수 있어요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-2.webp" width="300" height="446" alt="'우리 병원에 와 보신 적이 있나요?' 화면. '처음 왔어요'에 빨간 테두리가 있고 아래 '전에 와 봤어요'가 있어요." loading="lazy" decoding="async"><figcaption>처음이면 '처음 왔어요(초진)'예요.</figcaption></figure></div></li>
+          <li><b>본인 확인을 해요</b>생년월일과 휴대폰 번호 뒷자리를 누르거나, 주민등록번호를 누르거나, 신분증을 올려놓는 방식이 있어요. 병원마다 달라요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-3.webp" width="300" height="446" alt="생년월일과 휴대폰 뒷자리를 넣는 화면. 위에 두 칸이 있고 칸마다 '연습용 650315', '연습용 1234'가 적혀 있어요. 아래 숫자판의 '6'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>연습에서는 화면에 적힌 연습용 번호를 눌러요.</figcaption></figure><figure class="shot"><img src="img/howto/hospital-4.webp" width="300" height="446" alt="'본인 확인을 위해 신분증을 보여 주세요' 화면. '신분증(주민등록증·운전면허증)'에 빨간 테두리가 있고 아래 '모바일 건강보험증(휴대폰 앱의 QR 코드)'이 있어요." loading="lazy" decoding="async"><figcaption>신분증이나 모바일 건강보험증으로 확인해요.</figcaption></figure></div></li>
+          <li><b>증상이나 진료과를 골라요</b>'내과', '정형외과' 같은 진료과를 고르거나, 증상을 고르면 진료과를 추천해 주기도 해요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-5.webp" width="300" height="446" alt="'진료 받을 과를 골라 주세요' 화면. '내과'에 '추천' 표시와 빨간 테두리가 있고, 진료과마다 '대기 3명'처럼 기다리는 사람 수가 적혀 있어요." loading="lazy" decoding="async"><figcaption>증상을 고르면 진료과를 추천해 주기도 해요.</figcaption></figure></div></li>
+          <li><b>번호표를 받고 기다려요</b>내용을 확인하고 번호표를 받아요. 대기 화면에 내 번호나 이름이 나오면 진료실로 가요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-6.webp" width="300" height="446" alt="대기 현황판 그림. '지금 진료 중'과 '내 번호' 줄이 있고, 노란 칸에 내 번호와 이름(가운데 글자는 *로 가림), 들어갈 진료실이 적혀 있어요." loading="lazy" decoding="async"><figcaption>내 차례가 되면 들어갈 진료실이 나와요.</figcaption></figure></div></li>
         </ol>
       </section>
 
       <section>
         <h2>진료비 수납 순서</h2>
         
+        
         <ol class="steps">
           <li><b>'수납'을 눌러요</b>진료가 끝나면 '수납'이나 '진료비 수납'을 골라요.</li>
-          <li><b>본인 확인 후 금액을 확인해요</b>본인 확인을 하면 오늘 낼 진료비가 나와요.</li>
-          <li><b>필요한 서류를 골라요</b>처방전, 진료비 영수증, 진료비 세부내역서 같은 서류를 받을지 골라요. 보험 청구에 쓸 서류가 필요하면 여기서 함께 뽑아 두면 편해요.</li>
-          <li><b>카드로 결제해요</b>카드를 넣고, 할부를 물으면 '일시불'을 골라요. '카드를 빼 주세요'가 나오면 빼요.</li>
-          <li><b>처방전을 들고 약국에 가요</b>처방전이 나오면 약국에 내고 약을 받아요.</li>
+          <li><b>본인 확인 후 금액을 확인해요</b>본인 확인을 하면 오늘 낼 진료비가 나와요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-7.webp" width="300" height="446" alt="'오늘 진료비를 확인해 주세요' 화면. 이름, 진료과(내과), 진찰료 같은 항목과 금액이 적혀 있고 '다음'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>항목별 금액을 보고 '다음'을 눌러요.</figcaption></figure></div></li>
+          <li><b>필요한 서류를 골라요</b>처방전, 진료비 영수증, 진료비 세부내역서 같은 서류를 받을지 골라요. 보험 청구에 쓸 서류가 필요하면 여기서 함께 뽑아 두면 편해요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-8.webp" width="300" height="468" alt="'받을 서류를 골라 주세요' 화면. '처방전(약국에서 약을 받을 때 내요)' 아래 '받을게요'에 빨간 테두리가 있고, 그 아래 '영수증' 칸이 있어요." loading="lazy" decoding="async"><figcaption>처방전은 꼭 '받을게요'를 골라요.</figcaption></figure></div></li>
+          <li><b>카드로 결제해요</b>카드를 넣고, 할부를 물으면 '일시불'을 골라요. '카드를 빼 주세요'가 나오면 빼요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-9.webp" width="300" height="446" alt="'할부 개월을 골라 주세요' 화면. '일시불(한 번에 내요)'에 빨간 테두리가 있고, 아래 '2개월', '3개월'이 있어요." loading="lazy" decoding="async"><figcaption>한 번에 낼 거면 '일시불'이에요.</figcaption></figure></div></li>
+          <li><b>처방전을 들고 약국에 가요</b>처방전이 나오면 약국에 내고 약을 받아요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-10.webp" width="300" height="468" alt="'수납이 끝났어요' 화면. 영수증(낸 돈)과 처방전(약국에 내 주세요) 그림이 나란히 있고 '처방전 크게 보기' 버튼이 있어요." loading="lazy" decoding="async"><figcaption>처방전과 영수증을 함께 챙겨요.</figcaption></figure></div></li>
         </ol>
       </section>
 
       <section>
         <h2>처방전·증명서 다시 뽑기</h2>
         
+        
         <ol class="steps">
           <li><b>'증명서 발급'을 눌러요</b>지난 진료의 처방전이나 진료확인서 같은 서류를 다시 뽑을 수 있어요.</li>
-          <li><b>서류와 진료 날짜를 골라요</b>필요한 서류와 진료받은 날짜를 고르고, 몇 장(부) 뽑을지 정해요.</li>
-          <li><b>수수료가 있으면 결제해요</b>서류에 따라 수수료를 내야 할 수 있어요. 진단서처럼 의사가 새로 써야 하는 서류는 창구에서만 받을 수 있는 경우가 많아요.</li>
+          <li><b>서류와 진료 날짜를 골라요</b>필요한 서류와 진료받은 날짜를 고르고, 몇 장(부) 뽑을지 정해요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-11.webp" width="300" height="468" alt="'발급할 서류를 골라 주세요' 화면. '처방전(무료)'에 빨간 테두리가 있고, 아래 '진료비 영수증', '진료비 세부내역서'가 있어요." loading="lazy" decoding="async"><figcaption>서류마다 수수료가 적혀 있어요.</figcaption></figure><figure class="shot"><img src="img/howto/hospital-12.webp" width="300" height="468" alt="'어느 날 진료한 서류인가요?' 화면. 날짜마다 진료과와 의사 이름이 적혀 있고, 맨 위 날짜에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>진료받은 날짜를 골라요.</figcaption></figure></div></li>
+          <li><b>수수료가 있으면 결제해요</b>서류에 따라 수수료를 내야 할 수 있어요. 진단서처럼 의사가 새로 써야 하는 서류는 창구에서만 받을 수 있는 경우가 많아요.<div class="shots"><figure class="shot"><img src="img/howto/hospital-13.webp" width="300" height="446" alt="'서류가 나왔어요' 화면. '처방전' 종이 그림에 교부일, 환자, 병원, 의사가 적혀 있어요." loading="lazy" decoding="async"><figcaption>연습 화면의 이름과 병원은 모두 지어낸 것이에요.</figcaption></figure></div></li>
         </ol>
+      </section>
+
+      <section>
+        <h2>처음 가는 병원이라면</h2>
+        <p>병원 키오스크는 이미 등록된 환자를 빠르게 받아 주는 기계예요. 처음 가는 병원은 아직 내 정보가 없어서 막히기 쉬워요.</p>
+        <ul>
+          <li>처음이면 '초진'이나 '처음 왔어요'를 고르면 개인정보 수집·이용 동의 화면이 나와요. '필수' 동의는 체크해야 접수가 돼요. 문자 안내 받기 같은 '선택'은 안 해도 돼요.</li>
+          <li>키오스크에서 처음 등록이 안 되는 병원도 있어요. 그럴 땐 원무과나 접수 창구에 '처음 왔어요'라고 말하면 돼요.</li>
+          <li>두 번째부터는 생년월일과 휴대폰 뒷자리만으로 접수되는 곳이 많아요.</li>
+        </ul>
+        <div class="shots"><figure class="shot"><img src="img/howto/hospital-14.webp" width="300" height="468" alt="'개인정보 수집·이용 동의' 화면. '전체 동의', '필수 개인정보 수집·이용에 동의합니다', '선택 진료 안내 문자 받기' 세 칸이 있고, 필수 칸에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>'필수'는 꼭, '선택'은 안 해도 돼요.</figcaption></figure></div>
+      </section>
+
+      <section>
+        <h2>진료비 화면 읽는 법</h2>
+        <p>수납 화면에는 처음 보는 말이 많아요. 아래 뜻만 알아 두면 금액이 맞는지 볼 수 있어요.</p>
+        <table>
+          <thead><tr><th scope="col">화면의 말</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">진찰료</td><td>의사에게 진료받은 값</td></tr>
+            <tr><td class="ko">검사료</td><td>피 검사, 엑스레이 같은 검사 값</td></tr>
+            <tr><td class="ko">본인부담금</td><td>내가 내는 돈</td></tr>
+            <tr><td class="ko">공단부담금</td><td>건강보험공단이 대신 내 주는 돈</td></tr>
+            <tr><td class="ko">비급여</td><td>건강보험이 안 돼서 내가 모두 내는 항목</td></tr>
+            <tr><td class="ko">수납 금액</td><td>오늘 키오스크에서 낼 돈</td></tr>
+          </tbody>
+        </table>
+        <p>금액이 생각보다 많으면 결제하기 전에 수납 창구에 물어봐도 돼요. 결제한 뒤에도 영수증을 가지고 가면 확인해 줘요.</p>
+      </section>
+
+      <section>
+        <h2>보험 청구용 서류 챙기기</h2>
+        <p>실손보험(실비보험)에 들어 있다면 보험금을 받을 때 서류가 필요해요. 수납할 때 키오스크에서 함께 뽑아 두면 병원에 다시 오지 않아도 돼요.</p>
+        <ul>
+          <li>진료비 영수증: 낸 돈이 적힌 서류예요. 거의 모든 청구에 필요해요.</li>
+          <li>진료비 세부내역서(세부산정내역서): 어떤 진료에 얼마가 들었는지 항목별로 적은 서류예요. 금액이 크거나 비급여 항목이 있으면 함께 내라는 보험사가 많아요.</li>
+          <li>약값은 약국에서 받은 영수증으로 청구해요.</li>
+          <li>필요한 서류는 보험사와 금액마다 달라요. 보험사 앱이나 고객센터에서 먼저 확인하세요.</li>
+        </ul>
+        <p>2024년 10월 25일부터 병원급 의료기관과 보건소, 2025년 10월 25일부터는 의원과 약국에서도 '실손24' 앱이나 누리집으로 종이 서류 없이 청구할 수 있게 됐어요. 다만 아직 연결되지 않은 병원·약국이 많으니, 실손24에서 그 병원이 되는지 확인하고 안 되면 종이 서류를 뽑아 두세요.</p>
+      </section>
+
+      <section>
+        <h2>대기 현황판 보는 법</h2>
+        <p>접수를 마치면 번호표가 나오고, 진료과 앞 화면(대기 현황판)에 순서가 나와요.</p>
+        <ul>
+          <li>번호표의 'A-015' 같은 번호가 내 차례 번호예요. 번호 대신 이름으로 부르는 병원도 있어요.</li>
+          <li>현황판에는 다른 사람이 알아보지 못하게 이름 가운데 글자를 '김*늘'처럼 가려서 보여 줘요.</li>
+          <li>내 차례가 되면 '2진료실'처럼 들어갈 방이 나와요. 방송으로 부르기도 해요.</li>
+          <li>오래 기다려도 안 불리면 번호표를 들고 접수 창구에 물어보세요.</li>
+        </ul>
       </section>
 
       <section>
@@ -223,6 +282,8 @@
           <dd>모바일 건강보험증 앱이나 모바일 신분증이 있으면 그걸로도 돼요. 없으면 창구에 말씀하세요. 진료비를 먼저 다 내고, 14일 안에 신분증과 영수증을 가져가 정산받는 방법이 있어요.</dd>
           <dt>처방전이 안 나왔어요.</dt>
           <dd>수납할 때 서류 고르는 화면에서 처방전을 받도록 했는지 확인하세요. 놓쳤다면 '증명서 발급'에서 다시 뽑거나 창구에 말씀하세요.</dd>
+          <dt>가족 서류를 대신 뽑고 싶어요.</dt>
+          <dd>다른 사람의 서류는 키오스크에서 뽑을 수 없는 경우가 많아요. 가기 전에 병원에 전화해서 필요한 서류(위임장, 신분증 사본 등)를 물어보세요.</dd>
         </dl>
       </section>
 
@@ -253,20 +314,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
-          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
-          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
-          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
-          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
-          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
           <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
-          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
-          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
           <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
+          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

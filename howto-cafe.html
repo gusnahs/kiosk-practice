@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -161,16 +166,61 @@
       <section>
         <h2>순서대로 따라 하기</h2>
         
+        <p class="shot-note">그림은 이 사이트의 연습 화면이에요. 빨간 테두리가 그 단계에서 누를 곳이에요. 실제 키오스크는 가게마다 모양이 조금씩 달라요.</p>
         <ol class="steps">
-          <li><b>화면을 눌러 시작해요</b>첫 화면을 누르거나 '주문하기' 버튼을 눌러요.</li>
-          <li><b>매장에서 먹을지, 포장할지 골라요</b>'매장'은 가게 안에서 먹는 것, '포장'은 가지고 가는 거예요. 가게에 따라 이 질문이 맨 마지막에 나오기도 해요.</li>
-          <li><b>메뉴를 골라요</b>위쪽의 '커피', '음료', '디저트' 같은 칸(탭)을 눌러 가며 찾아요. '품절'이라고 적힌 메뉴는 지금 주문할 수 없어요.</li>
-          <li><b>옵션을 골라요</b>메뉴를 누르면 창이 떠요. 따뜻한 것(HOT)과 차가운 것(ICE), 크기, 샷 추가, 시럽 같은 것을 골라요. '필수'라고 적힌 것은 꼭 골라야 다음으로 넘어가요. 다 골랐으면 '담기'를 눌러요.</li>
-          <li><b>장바구니를 확인해요</b>고른 메뉴는 화면 아래 장바구니에 모여요. 개수가 맞는지 보고, 잘못 담은 것은 '삭제'나 '빼기'로 지워요. 확인했으면 '결제하기'를 눌러요.</li>
-          <li><b>적립·쿠폰·디저트 권유는 넘어가도 돼요</b>'포인트를 적립할까요?', '디저트도 함께 드시겠어요?' 같은 창이 뜰 수 있어요. 필요 없으면 '건너뛰기', '안 함', '필요 없어요'를 눌러요.</li>
-          <li><b>카드로 결제해요</b>'카드 결제'를 고르고, 카드 넣는 곳 옆 그림처럼 카드를 넣어요. '카드를 빼 주세요'가 나올 때까지 빼지 말고 기다려요. 할부를 물으면 '일시불'을 고르면 돼요.</li>
-          <li><b>주문번호를 기억해요</b>영수증을 뽑을지 고르면 주문이 끝나요. 영수증이나 화면에 나온 주문번호를 기억했다가, 번호가 불리거나 화면에 뜨면 받아 가요.</li>
+          <li><b>화면을 눌러 시작해요</b>첫 화면을 누르거나 '주문하기' 버튼을 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-1.webp" width="300" height="450" alt="하루카페 키오스크 첫 화면. 커피잔 그림 아래 '화면을 눌러 주문을 시작하세요'라고 적혀 있고, 화면 전체에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>첫 화면은 아무 곳이나 눌러도 시작돼요.</figcaption></figure></div></li>
+          <li><b>매장에서 먹을지, 포장할지 골라요</b>'매장'은 가게 안에서 먹는 것, '포장'은 가지고 가는 거예요. 가게에 따라 이 질문이 맨 마지막에 나오기도 해요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-2.webp" width="300" height="450" alt="'어디에서 드시나요?' 화면. '매장에서 먹기'와 '포장하기' 두 버튼이 있고, '포장하기'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>가지고 갈 거면 '포장하기'를 눌러요.</figcaption></figure></div></li>
+          <li><b>메뉴를 골라요</b>위쪽의 '커피', '음료', '디저트' 같은 칸(탭)을 눌러 가며 찾아요. '품절'이라고 적힌 메뉴는 지금 주문할 수 없어요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-3.webp" width="300" height="450" alt="메뉴 화면. 위에 '커피', '음료', '디저트' 칸이 있고, 아래에 메뉴 그림과 값이 있어요. '아메리카노 3,000원'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>위쪽 칸(탭)을 바꿔 가며 메뉴를 찾아요.</figcaption></figure></div></li>
+          <li><b>옵션을 골라요</b>메뉴를 누르면 창이 떠요. 따뜻한 것(HOT)과 차가운 것(ICE), 크기, 샷 추가, 시럽 같은 것을 골라요. '필수'라고 적힌 것은 꼭 골라야 다음으로 넘어가요. 다 골랐으면 '담기'를 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-4.webp" width="300" height="450" alt="아메리카노를 누르면 뜨는 창. '따뜻한 것 / 차가운 것' 옆에 '필수' 표시가 있고, '차가운 것'에 빨간 테두리가 있어요. 아직 다 고르지 않아서 아래 '담기' 버튼이 회색이에요." loading="lazy" decoding="async"><figcaption>'필수'를 다 골라야 '담기' 버튼이 진해져요.</figcaption></figure></div></li>
+          <li><b>장바구니를 확인해요</b>고른 메뉴는 화면 아래 장바구니에 모여요. 개수가 맞는지 보고, 잘못 담은 것은 '삭제'나 '빼기'로 지워요. 확인했으면 '결제하기'를 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-5.webp" width="300" height="450" alt="'주문 내역을 확인해 주세요' 화면. 아메리카노(차가운 것·보통 크기) 1개, 개수를 바꾸는 −·+ 버튼, '빼기' 버튼이 있고 '결제하기'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>개수를 바꾸거나 '빼기'로 지운 뒤 '결제하기'를 눌러요.</figcaption></figure></div></li>
+          <li><b>적립·쿠폰·디저트 권유는 넘어가도 돼요</b>'포인트를 적립할까요?', '디저트도 함께 드시겠어요?' 같은 창이 뜰 수 있어요. 필요 없으면 '건너뛰기', '안 함', '필요 없어요'를 눌러요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-6.webp" width="300" height="428" alt="'디저트도 함께 드시겠어요?' 창. 치즈케이크와 초코 쿠키 옆에 '+ 담기' 버튼이 있고, 아래 '필요 없어요'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>필요 없으면 '필요 없어요'를 눌러요.</figcaption></figure></div></li>
+          <li><b>카드로 결제해요</b>'카드 결제'를 고르고, 카드 넣는 곳 옆 그림처럼 카드를 넣어요. '카드를 빼 주세요'가 나올 때까지 빼지 말고 기다려요. 할부를 물으면 '일시불'을 고르면 돼요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-7.webp" width="300" height="450" alt="'카드를 넣어 주세요' 화면. 위에 '카드 넣는 곳' 그림과 위쪽 화살표가 있고, 그 아래 연습용 카드 그림이 있어요." loading="lazy" decoding="async"><figcaption>카드는 그림처럼 넣고, '카드를 빼 주세요'가 나올 때까지 기다려요.</figcaption></figure></div></li>
+          <li><b>주문번호를 기억해요</b>영수증을 뽑을지 고르면 주문이 끝나요. 영수증이나 화면에 나온 주문번호를 기억했다가, 번호가 불리거나 화면에 뜨면 받아 가요.<div class="shots"><figure class="shot"><img src="img/howto/cafe-8.webp" width="300" height="450" alt="'주문이 끝났어요' 화면. 큰 글씨로 주문번호 세 자리가 적혀 있어요." loading="lazy" decoding="async"><figcaption>이 번호가 불리거나 화면에 뜨면 받으러 가요.</figcaption></figure></div></li>
         </ol>
+      </section>
+
+      <section>
+        <h2>자주 고르는 옵션 미리 알아 두기</h2>
+        <p>카페 키오스크에서 가장 오래 걸리는 곳이 옵션 창이에요. 이름만 미리 알아 두면 훨씬 빨라져요. 옵션 이름과 값은 가게마다 조금씩 달라요.</p>
+        <table>
+          <thead><tr><th scope="col">옵션</th><th scope="col">이럴 때 골라요</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">HOT / ICE</td><td>따뜻하게 마실지, 얼음을 넣어 차갑게 마실지예요. 같은 메뉴라도 차가운 것이 조금 더 비싼 가게도 있어요.</td></tr>
+            <tr><td class="ko">크기</td><td>'보통·큰 것', 'S·M·L', 'R·L'처럼 가게마다 이름이 달라요. 큰 것을 고르면 얼마가 더 붙는지 버튼에 적혀 있어요.</td></tr>
+            <tr><td class="ko">연하게</td><td>커피가 쓰면 골라요. 물을 더 넣어 덜 진하게 만들어 줘요.</td></tr>
+            <tr><td class="ko">샷 추가</td><td>커피를 더 진하게 마시고 싶을 때예요. 값이 붙어요.</td></tr>
+            <tr><td class="ko">디카페인</td><td>카페인을 줄인 커피예요. 밤잠이 걱정될 때 골라요. 값이 붙는 곳이 많아요.</td></tr>
+            <tr><td class="ko">우유 변경</td><td>우유 대신 두유나 귀리(오트) 우유로 바꿔요. 이 옵션이 없는 가게도 있어요.</td></tr>
+            <tr><td class="ko">얼음 양</td><td>차가운 음료의 얼음을 적게 또는 많이 넣어요. 고르지 않으면 보통으로 나와요.</td></tr>
+            <tr><td class="ko">시럽·휘핑크림</td><td>단맛이나 크림을 더 넣어요. '선택'이라 안 골라도 돼요.</td></tr>
+          </tbody>
+        </table>
+        <div class="shots"><figure class="shot"><img src="img/howto/cafe-11.webp" width="300" height="450" alt="크기를 고르는 칸. '크기' 옆에 '필수' 표시가 있고, '보통' 버튼과 '큰 것 +500원' 버튼이 있어요. '보통'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>더 내는 값은 버튼에 적혀 있어요.</figcaption></figure></div>
+      </section>
+
+      <section>
+        <h2>기프티콘(모바일 쿠폰)으로 주문하기</h2>
+        <p>자녀나 지인이 메신저로 보내 준 커피 쿠폰(기프티콘)도 키오스크에서 쓸 수 있는 곳이 많아요. 휴대폰 화면의 바코드를 키오스크에 비추면 돼요.</p>
+        <ol class="steps">
+          <li><b>쿠폰에 적힌 메뉴를 확인해요</b>쿠폰에 '아메리카노(보통)'처럼 메뉴와 크기가 적혀 있으면, 같은 메뉴와 크기를 장바구니에 담아요. '5,000원권'처럼 금액이 적힌 쿠폰은 아무 메뉴나 담아도 돼요.</li>
+          <li><b>'쿠폰 사용'을 눌러요</b>결제하기 전에 할인·적립 창이나 결제 방법 화면에서 '쿠폰 사용', '바코드', '모바일 상품권' 같은 버튼을 찾아요.</li>
+          <li><b>바코드를 비춰요</b>휴대폰 화면을 밝게 하고 쿠폰의 바코드를 키오스크의 바코드 읽는 곳에 비춰요. 보통 화면 아래쪽에 있는 작은 창이고, 빨간 불이 나와요.</li>
+          <li><b>모자란 돈은 더 내요</b>쿠폰보다 비싼 메뉴를 고르면 모자란 금액을 카드로 더 내라고 나와요. 남은 금액을 쿠폰에 남겨 주는지는 가게와 쿠폰마다 달라요.</li>
+        </ol>
+        <div class="shots"><figure class="shot"><img src="img/howto/cafe-9.webp" width="300" height="450" alt="할인·적립 창. '포인트 적립(전화번호로 적립해요)'과 '쿠폰 사용(쿠폰·기프티콘 바코드)' 버튼이 있고, '쿠폰 사용'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>연습 화면에서도 '쿠폰 사용'을 눌러 볼 수 있어요.</figcaption></figure><figure class="shot"><img src="img/howto/cafe-10.webp" width="300" height="450" alt="'쿠폰 사용'을 누른 뒤의 안내 창. '실제 가게에서는 휴대폰 쿠폰의 바코드를 키오스크 아래 스캐너에 비추면 할인돼요'라고 적혀 있어요." loading="lazy" decoding="async"><figcaption>연습에서는 할인 없이 넘어가요.</figcaption></figure></div>
+        <p>쿠폰이 키오스크에서 안 읽히면 계산대에 휴대폰 바코드를 보여 주세요. 쿠폰마다 쓸 수 있는 기간이 있으니 날짜도 확인하세요.</p>
+      </section>
+
+      <section>
+        <h2>음료는 이렇게 받아요</h2>
+        <p>주문이 끝나면 음료가 나올 때까지 기다려요. 받는 방법은 가게마다 달라요.</p>
+        <ul>
+          <li>주문번호 화면: 카운터 위 화면에 내 번호가 뜨면 받으러 가요.</li>
+          <li>진동벨: 진동벨을 주는 가게는 벨이 울리고 불이 깜빡이면 카운터로 가져가요.</li>
+          <li>휴대폰 알림: 주문할 때 전화번호를 넣으면 음료가 나왔다는 문자나 알림을 보내 주는 가게도 있어요.</li>
+          <li>번호 부르기: 작은 가게는 직원이 '293번 손님!'처럼 번호를 불러 줘요.</li>
+          <li>매장에서 드시면 보통 머그잔이나 유리잔에 나와요. 다 마신 잔은 '반납하는 곳'에 두면 돼요.</li>
+        </ul>
       </section>
 
       <section>
@@ -190,6 +240,10 @@
             <tr><td class="ko">적립</td><td>포인트 쌓기 (전화번호를 물어요)</td></tr>
             <tr><td class="ko">일시불</td><td>한 번에 다 내기</td></tr>
             <tr><td class="ko">주문번호</td><td>음료를 받을 때 쓰는 번호</td></tr>
+            <tr><td class="ko">연하게</td><td>물을 더 넣어 덜 진하게</td></tr>
+            <tr><td class="ko">디카페인</td><td>카페인을 줄인 커피</td></tr>
+            <tr><td class="ko">쿠폰 사용</td><td>기프티콘·할인 쿠폰 쓰기</td></tr>
+            <tr><td class="ko">바코드</td><td>쿠폰의 검은 줄무늬 (기계가 읽어요)</td></tr>
           </tbody>
         </table>
       </section>
@@ -205,6 +259,8 @@
           <dd>결제 전이라면 '이전'으로 돌아가 고치거나 장바구니에서 빼면 돼요. 결제가 끝난 뒤라면 영수증을 가지고 계산대에 말씀하세요.</dd>
           <dt>글씨가 너무 작아요.</dt>
           <dd>'큰 글씨'나 '낮은 화면' 버튼이 있는 키오스크도 있어요. 없으면 직원에게 주문을 부탁해도 괜찮아요.</dd>
+          <dt>기프티콘 바코드가 안 읽혀요.</dt>
+          <dd>휴대폰 화면 밝기를 올리고, 바코드를 화면에 크게 띄워 바코드 읽는 곳에 천천히 가까이 대 보세요. 그래도 안 되면 계산대에 보여 주세요.</dd>
         </dl>
       </section>
 
@@ -228,20 +284,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
           <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
-          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
-          <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
-          <a class="card-link" href="howto-subway.html"><span class="card-emoji" aria-hidden="true">🚇</span><span><b>지하철 1회용 교통카드 사는 법·교통카드 충전하는 법</b><span class="d">1회용 교통카드, 보증금 환급, 충전, 65세 이상 무임</span></span></a>
-          <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
-          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
-          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
-          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
           <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
+          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

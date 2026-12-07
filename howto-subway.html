@@ -131,6 +131,11 @@
   .missions { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
   .missions li { padding: 10px 14px; background: #fff; border-radius: 12px; }
   .missions li::before { content: '🎯 '; }
+  .shot-note { margin-top: 12px; padding: 10px 14px; background: #FFF7E0; border: 2px solid var(--guide-line); border-radius: 12px; }
+  .shots { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .shot { margin: 0; flex: 0 1 300px; text-align: center; }
+  .shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+  .shot figcaption { margin-top: 8px; color: var(--muted); font-size: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -160,33 +165,81 @@
       <section>
         <h2>1회용 교통카드 사는 순서</h2>
         
+        <p class="shot-note">그림은 이 사이트의 연습 화면이에요. 빨간 테두리가 그 단계에서 누를 곳이에요. 실제 키오스크는 가게마다 모양이 조금씩 달라요.</p>
         <ol class="steps">
-          <li><b>'1회용 교통카드'를 눌러요</b>발매기 첫 화면에서 '1회용 교통카드'를 골라요.</li>
-          <li><b>내릴 역을 골라요</b>'1호선', '2호선' 같은 호선 칸이나 역 이름으로 내릴 역을 찾아요. 멀리 갈수록 요금이 올라요.</li>
-          <li><b>장수를 골라요</b>몇 장 살지 골라요. 한 장마다 요금과 보증금 500원이 붙어요.</li>
-          <li><b>돈을 내요</b>현금이면 화면의 금액만큼 지폐를 넣고, 카드면 카드를 넣어요. 표와 거스름돈을 꼭 챙겨요.</li>
-          <li><b>개찰구에 대고 들어가요</b>개찰구의 카드 대는 곳에 표를 대면 문이 열려요. 내릴 때도 똑같이 대고 나가요.</li>
-          <li><b>보증금을 돌려받아요</b>다 쓴 1회용 교통카드를 개찰구 근처 '보증금 환급기'에 넣으면 500원 동전이 나와요.</li>
+          <li><b>'1회용 교통카드'를 눌러요</b>발매기 첫 화면에서 '1회용 교통카드'를 골라요.<div class="shots"><figure class="shot"><img src="img/howto/subway-1.webp" width="300" height="450" alt="한빛지하철 발매기 첫 화면 '원하시는 메뉴를 골라 주세요'. '1회용 교통카드(한 번 타는 표를 사요)'에 빨간 테두리가 있고 아래 '교통카드 충전', '보증금 환급'이 있어요." loading="lazy" decoding="async"><figcaption>세 가지 메뉴 중에서 골라요.</figcaption></figure></div></li>
+          <li><b>내릴 역을 골라요</b>'1호선', '2호선' 같은 호선 칸이나 역 이름으로 내릴 역을 찾아요. 멀리 갈수록 요금이 올라요.<div class="shots"><figure class="shot"><img src="img/howto/subway-2.webp" width="300" height="450" alt="'도착역을 골라 주세요' 화면. 위에 '지금 있는 역: 서울역'과 1~4호선 칸이 있고, 2호선 칸에서 '강남(요금 1,750원)'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>호선 칸을 바꿔 가며 역을 찾아요. 요금은 연습용 예시예요.</figcaption></figure></div></li>
+          <li><b>장수를 골라요</b>몇 장 살지 골라요. 한 장마다 요금과 보증금 500원이 붙어요.<div class="shots"><figure class="shot"><img src="img/howto/subway-3.webp" width="300" height="428" alt="'몇 장 살까요?' 화면. 장수 1장, 요금 1,750원 × 1, 보증금 500원 × 1이 적혀 있고 '다음'에 빨간 테두리가 있어요." loading="lazy" decoding="async"><figcaption>한 장마다 보증금 500원이 붙어요.</figcaption></figure></div></li>
+          <li><b>돈을 내요</b>현금이면 화면의 금액만큼 지폐를 넣고, 카드면 카드를 넣어요. 표와 거스름돈을 꼭 챙겨요.<div class="shots"><figure class="shot"><img src="img/howto/subway-4.webp" width="300" height="450" alt="'결제 방법을 골라 주세요' 화면. 결제할 금액 2,250원 아래 '현금'에 빨간 테두리가 있고 그 아래 '카드 결제'가 있어요. 맨 아래에 '새 발매기는 카드도 받아요. 오래된 발매기는 현금만 받기도 해요'라고 적혀 있어요." loading="lazy" decoding="async"><figcaption>현금이나 카드 중에서 골라요.</figcaption></figure></div></li>
+          <li><b>개찰구에 대고 들어가요</b>개찰구의 카드 대는 곳에 표를 대면 문이 열려요. 내릴 때도 똑같이 대고 나가요.<div class="shots"><figure class="shot"><img src="img/howto/subway-5.webp" width="300" height="450" alt="'개찰구에 카드를 대 주세요' 화면. 개찰구 그림의 '카드 대는 곳' 아래 1회용 교통카드 그림이 있어요." loading="lazy" decoding="async"><figcaption>카드 대는 곳에 표를 잠깐 멈춰서 대요.</figcaption></figure></div></li>
+          <li><b>보증금을 돌려받아요</b>다 쓴 1회용 교통카드를 개찰구 근처 '보증금 환급기'에 넣으면 500원 동전이 나와요.<div class="shots"><figure class="shot"><img src="img/howto/subway-6.webp" width="300" height="450" alt="'보증금 500원이 나왔어요' 화면. 500원 동전 그림과 '동전 나오는 곳에서 500원을 꺼내요' 안내가 있어요." loading="lazy" decoding="async"><figcaption>다 쓴 표를 넣으면 500원 동전이 나와요.</figcaption></figure></div></li>
         </ol>
       </section>
 
       <section>
         <h2>교통카드 충전하는 순서</h2>
         
+        
         <ol class="steps">
           <li><b>'교통카드 충전'을 눌러요</b>발매기에서 충전 메뉴를 골라요.</li>
-          <li><b>카드를 올려놓아요</b>카드 올리는 곳에 교통카드를 올리면 남은 돈(잔액)이 나와요.</li>
-          <li><b>금액을 고르고 현금을 넣어요</b>충전할 금액을 고르고 현금을 넣어요. 충전이 끝났다고 나올 때까지 카드를 떼지 마세요.</li>
+          <li><b>카드를 올려놓아요</b>카드 올리는 곳에 교통카드를 올리면 남은 돈(잔액)이 나와요.<div class="shots"><figure class="shot"><img src="img/howto/subway-7.webp" width="300" height="446" alt="'카드를 읽었어요' 화면. '지금 잔액 800원'과 '잔액이 기본요금보다 적어서 개찰구가 열리지 않아요. 충전해 주세요'라는 노란 안내가 있어요." loading="lazy" decoding="async"><figcaption>잔액이 기본요금보다 적으면 충전해야 들어갈 수 있어요.</figcaption></figure></div></li>
+          <li><b>금액을 고르고 현금을 넣어요</b>충전할 금액을 고르고 현금을 넣어요. 충전이 끝났다고 나올 때까지 카드를 떼지 마세요.<div class="shots"><figure class="shot"><img src="img/howto/subway-8.webp" width="300" height="446" alt="'현금을 넣어 주세요' 화면. 위에 '충전이 끝날 때까지 카드를 떼지 마세요' 안내, 1,000원·5,000원·10,000원 지폐 그림, 결제할 금액·넣은 돈·남은 돈이 있어요." loading="lazy" decoding="async"><figcaption>충전이 끝날 때까지 카드를 떼지 않아요.</figcaption></figure></div></li>
         </ol>
       </section>
 
       <section>
         <h2>만 65세 이상이라면</h2>
         <p>만 65세 이상은 지하철을 무료로 탈 수 있어요. 방법은 두 가지예요.</p>
+        
         <ol class="steps">
           <li><b>어르신 교통카드 쓰기</b>무료로 타는 '어르신 교통카드'를 만들면 매번 표를 받을 필요가 없어요. 서울시는 서울에 주민등록이 된 분께 발급해요. 사는 곳의 주민센터에 물어보세요.</li>
           <li><b>발매기에서 우대용 승차권 받기</b>발매기의 우대용 1회용 교통카드 메뉴에서 신분증을 확인하면 요금 0원짜리 표를 받을 수 있어요. 보증금 500원은 내고, 내린 뒤 보증금 환급기에서 돌려받아요. 받은 날, 받은 역에서만 탈 수 있어요.</li>
         </ol>
+      </section>
+
+      <section>
+        <h2>요금 한눈에 보기 (서울 지하철, 어른)</h2>
+        <p>2025년 6월 28일부터 서울 지하철 기본요금이 올랐어요. 아래는 기본 거리(10km까지) 요금이에요.</p>
+        <table>
+          <thead><tr><th scope="col">표 종류</th><th scope="col">요금</th></tr></thead>
+          <tbody>
+            <tr><td class="ko">교통카드</td><td>1,550원</td></tr>
+            <tr><td class="ko">1회용 교통카드</td><td>1,650원 + 보증금 500원 (보증금은 돌려받아요)</td></tr>
+            <tr><td class="ko">만 65세 이상 (우대용)</td><td>0원. 1회용으로 받으면 보증금 500원만 내고, 내린 뒤 돌려받아요.</td></tr>
+          </tbody>
+        </table>
+        <p>10km가 넘으면 거리에 따라 요금이 조금씩 더 붙어요. 어린이·청소년은 할인 요금이고, 교통카드에 나이를 등록해야 할인돼요.</p>
+      </section>
+
+      <section>
+        <h2>1회용 교통카드로 안 되는 것</h2>
+        <p>1회용 교통카드는 지하철을 한 번 타는 표예요. 편하지만 교통카드와 다른 점이 있어요.</p>
+        <ul>
+          <li>버스는 탈 수 없어요.</li>
+          <li>지하철에서 내려 버스로 갈아탈 때 받는 환승 할인이 안 돼요.</li>
+          <li>교통카드보다 한 번 탈 때 100원 더 비싸요.</li>
+          <li>잃어버리거나 망가뜨리면 보증금 500원을 돌려받을 수 없어요.</li>
+        </ul>
+        <p>지하철과 버스를 자주 탄다면 편의점이나 역에서 교통카드를 사서 충전해 쓰는 것이 더 싸고 편해요.</p>
+      </section>
+
+      <section>
+        <h2>개찰구 지나는 법</h2>
+        <ol class="steps">
+          <li><b>들어갈 수 있는 개찰구를 찾아요</b>초록 화살표가 켜진 개찰구로 가요. 빨간 X 표시가 있는 쪽은 반대 방향이에요.</li>
+          <li><b>카드를 잠깐 멈춰서 대요</b>카드 그림이 있는 곳에 카드를 대고 '삑' 소리가 날 때까지 기다려요. 화면에 남은 돈이 나오고 문이 열려요.</li>
+          <li><b>지나가요</b>문이 열려 있는 동안 지나가요. 짐이 많으면 폭이 넓은 개찰구를 써요.</li>
+          <li><b>내릴 때도 똑같이 대요</b>내리는 역 개찰구에서도 카드를 대야 나갈 수 있어요. 1회용 교통카드는 이때 버리지 말고 챙겨요.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>잔액이 모자라 못 나갈 때</h2>
+        <ul>
+          <li>교통카드 잔액이 모자라면 개찰구 문이 열리지 않고, 화면에 잔액이 부족하다고 나와요.</li>
+          <li>당황하지 말고 개찰구 옆의 도움 요청 인터폰을 누르거나 역무실에 말씀하세요. 모자란 요금을 내는 방법을 알려 줘요.</li>
+          <li>자주 타는 분은 타기 전에 발매기에 카드를 올려 잔액을 확인하는 습관을 들이면 좋아요.</li>
+        </ul>
       </section>
 
       <section>
@@ -204,6 +257,9 @@
             <tr><td class="ko">충전</td><td>카드에 돈 넣기</td></tr>
             <tr><td class="ko">개찰구</td><td>표를 대고 들어가는 문</td></tr>
             <tr><td class="ko">우대용</td><td>어르신·장애인 등 무임 대상</td></tr>
+            <tr><td class="ko">기본요금</td><td>가장 가까운 거리 요금</td></tr>
+            <tr><td class="ko">환승</td><td>갈아타기</td></tr>
+            <tr><td class="ko">잔액 부족</td><td>카드에 돈이 모자람</td></tr>
           </tbody>
         </table>
       </section>
@@ -217,6 +273,8 @@
           <dd>교통카드 충전은 보통 현금만 돼요. 편의점에서도 충전할 수 있어요.</dd>
           <dt>다 쓴 1회용 교통카드는 어떻게 해요?</dt>
           <dd>버리지 말고 보증금 환급기에 넣으세요. 500원을 돌려받아요.</dd>
+          <dt>1회용 교통카드로 버스를 탈 수 있나요?</dt>
+          <dd>안 돼요. 1회용 교통카드는 지하철에서만 쓸 수 있어요. 버스도 타려면 교통카드를 쓰세요.</dd>
         </dl>
       </section>
 
@@ -243,20 +301,13 @@
       </section>
 
       <section>
-        <h2>다른 키오스크 사용법</h2>
+        <h2>함께 읽으면 좋은 글</h2>
         <div class="cards">
-          <a class="card-link" href="howto-cafe.html"><span class="card-emoji" aria-hidden="true">☕</span><span><b>카페 키오스크 주문하는 법</b><span class="d">매장·포장, 따뜻한 것·차가운 것, 장바구니, 카드 결제</span></span></a>
-          <a class="card-link" href="howto-burger.html"><span class="card-emoji" aria-hidden="true">🍔</span><span><b>햄버거 가게 키오스크 주문하는 법</b><span class="d">단품과 세트, 사이드·음료, 재료 빼기, 진동벨</span></span></a>
-          <a class="card-link" href="howto-restaurant.html"><span class="card-emoji" aria-hidden="true">🍲</span><span><b>식당 테이블 태블릿으로 주문하는 법</b><span class="d">메뉴·맵기 고르기, 직원 호출, 추가 주문, 카운터 계산</span></span></a>
-          <a class="card-link" href="howto-hospital.html"><span class="card-emoji" aria-hidden="true">🏥</span><span><b>병원 무인 접수기·수납기 쓰는 법</b><span class="d">진료 접수, 진료비 수납, 처방전·증명서, 신분증 확인</span></span></a>
           <a class="card-link" href="howto-airportbus.html"><span class="card-emoji" aria-hidden="true">🚌</span><span><b>공항버스 승차권 키오스크 쓰는 법</b><span class="d">행선지·출발 시각·좌석 고르기, 예매 발권, 승차장</span></span></a>
           <a class="card-link" href="howto-train.html"><span class="card-emoji" aria-hidden="true">🚄</span><span><b>기차표 발매기로 승차권 사는 법</b><span class="d">도착역·날짜·인원, 일반실·특실, 좌석, 호차 찾기</span></span></a>
-          <a class="card-link" href="howto-civil.html"><span class="card-emoji" aria-hidden="true">🏛️</span><span><b>무인민원발급기로 주민등록등본 떼는 법</b><span class="d">주민등록등본·초본, 지문 확인, 수수료</span></span></a>
-          <a class="card-link" href="howto-selfcheckout.html"><span class="card-emoji" aria-hidden="true">🛒</span><span><b>편의점·마트 셀프 계산대 쓰는 법</b><span class="d">바코드 찍기, 개수 바꾸기, 봉투, 결제</span></span></a>
-          <a class="card-link" href="howto-cinema.html"><span class="card-emoji" aria-hidden="true">🎬</span><span><b>영화관 티켓 키오스크 쓰는 법</b><span class="d">영화·시간·인원·좌석 고르기, 예매한 표 뽑기</span></span></a>
-          <a class="card-link" href="howto-parents.html"><span class="card-emoji" aria-hidden="true">👪</span><span><b>부모님께 키오스크 알려 드리는 법</b><span class="d">미리 연습하기, 같이 가기, 도움 받는 법</span></span></a>
           <a class="card-link" href="howto-payment.html"><span class="card-emoji" aria-hidden="true">💳</span><span><b>키오스크 결제 방법 한눈에 보기</b><span class="d">카드 넣기·대기, 휴대폰·QR 결제, 현금, 일시불</span></span></a>
         </div>
+        <p><a href="howto.html">키오스크 사용법 글 전체 보기 →</a></p>
         <p class="note">연습 화면의 가게·병원·버스·지하철·철도 회사 이름은 모두 지어낸 것이고, 요금은 예시예요. 실제 키오스크는 가게마다 화면이 조금씩 다르지만, 고르는 순서는 대부분 비슷해요.</p>
       </section>
     </article>

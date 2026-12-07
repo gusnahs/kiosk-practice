@@ -144,7 +144,7 @@ settings.json에 hooks를 등록한다. "매번 X 할 때마다 Y 해줘" 같은
   - 각 절의 "직접 해 보기" 버튼은 `./?lang=en&practice=cafe`처럼 연습을 바로 연다(`practice`는 `PRACTICES`의 id: cafe·burger·restaurant·reception·payment·certificate·airportbus·subway·train·civil). 연습에서 나가면 주소의 `practice`는 지운다.
   - 4개 파일은 같은 틀이라, 고칠 때는 4개를 함께 고친다. 연습 화면의 단계·버튼 이름이 바뀌면 안내 글도 맞춘다.
   - `<link rel="canonical">`과 `hreflang` 주소는 `https://kioskpractice.kr/`로 적혀 있다. 도메인이 바뀌면 이 주소도 바꾼다.
-- **한국어 키오스크 사용법 글(`howto.html`·`howto-cafe/burger/restaurant/hospital/airportbus/subway/train/civil.html`, 연습 화면이 없는 `howto-selfcheckout/cinema.html`, 함께 읽을 글 `howto-parents/payment.html`):** 키오스크가 낯선 한국어 사용자(부모님 세대)를 위한 정적 HTML 글이다(스크립트 없음, 애드센스 심사용 읽을거리이기도 함). `howto.html`은 모음(어느 키오스크에서나 통하는 6가지 + 글 목록), 나머지는 키오스크마다 먼저 알아 둘 것, 순서대로 따라 하기, 화면에 자주 나오는 말, 이럴 땐 이렇게, 자녀분께, 연습 버튼(`./?practice=…`)과 미션 목록(연습이 없는 글은 순서가 비슷한 연습 버튼), 다른 사용법 글 링크로 되어 있다. 시작 화면의 '키오스크 사용법 글' 칸에도 모두 링크한다. 13개 파일은 같은 틀(모양은 `guide-en.html`의 스타일과 같음, 한국어 줄바꿈은 `word-break: keep-all`, 따옴표는 곧은 따옴표)이라 고칠 때 함께 고친다. 연습 화면의 단계·버튼 이름이나 미션 문장이 바뀌면 이 글도 맞춘다. 요금·제도(지하철 요금, 병원 신분증 확인, 65세 이상 무임 승차, 무인민원발급기 수수료·본인 확인) 같은 사실이 바뀌면 이 글부터 고친다.
+- **한국어 키오스크 사용법 글(`howto.html`·`howto-cafe/burger/restaurant/hospital/airportbus/subway/train/civil.html`, 연습 화면이 없는 `howto-selfcheckout/cinema.html`, 함께 읽을 글 `howto-parents/payment.html`):** 키오스크가 낯선 한국어 사용자(부모님 세대)를 위한 정적 HTML 글이다(스크립트 없음, 애드센스 심사용 읽을거리이기도 함). `howto.html`은 모음(어느 키오스크에서나 통하는 6가지 + 글 목록), 나머지는 키오스크마다 먼저 알아 둘 것, 순서대로 따라 하기, 화면에 자주 나오는 말, 이럴 땐 이렇게, 자녀분께, 연습 버튼(`./?practice=…`)과 미션 목록(연습이 없는 글은 순서가 비슷한 연습 버튼), "함께 읽으면 좋은 글"(관련 글 3편 + '키오스크 사용법 글 전체 보기' 링크)으로 되어 있다. 카페·햄버거·병원·공항버스·지하철 글은 내용을 더 보강했고(옵션표·기프티콘, 세트 창·재료 빼기·알레르기, 진료비·보험 청구 서류·대기 현황판, 좌석표·예매 발권, 요금표·개찰구 등), 단계마다 연습 화면 그림이 있다. 그림은 `img/howto/<글>-<번호>.webp`(연습 화면을 375×812로 찍어 키오스크 부분만 자른 600px 폭 WebP, 누를 곳에 빨간 테두리)이고, 처음 그림 앞에 '이 사이트의 연습 화면이고 실제 키오스크는 가게마다 다르다'는 안내가 있다. 연습 화면 모양이 바뀌면 그림도 다시 찍는다. 시작 화면의 '키오스크 사용법 글' 칸에도 모두 링크한다. 13개 파일은 같은 틀(모양은 `guide-en.html`의 스타일과 같음, 한국어 줄바꿈은 `word-break: keep-all`, 따옴표는 곧은 따옴표)이라 고칠 때 함께 고친다. 연습 화면의 단계·버튼 이름이나 미션 문장이 바뀌면 이 글도 맞춘다. 요금·제도(지하철 요금, 병원 신분증 확인, 65세 이상 무임 승차, 무인민원발급기 수수료·본인 확인) 같은 사실이 바뀌면 이 글부터 고친다.
 - **개발 서버 실행:** 필요 없음. `index.html`을 브라우저로 연다. (미리보기 서버가 필요하면 `python -m http.server 8123`)
 - **빌드:** 없음
 - **테스트:** 자동 테스트 없음. 수정 후 브라우저에서 확인한다.
@@ -185,6 +185,7 @@ settings.json에 hooks를 등록한다. "매번 X 할 때마다 Y 해줘" 같은
   - `MISSIONS` — 미션 문장과 `expect`(채점 기준). 채점은 `evaluateOrder`/`evaluateTable`(식당: `expect.rounds` 주문 차례별 메뉴, `call` 직원 호출, `removed` 담았다가 뺄 메뉴)/`evaluateHospital`/`evaluateBus`/`evaluateSubway`/`evaluateTrain`/`evaluateCivil`, 도움말은 각 화면의 `help()`가 `expect`를 보고 정한다.
   - `ART` — 메뉴 그림(SVG). 메뉴의 `art.kind`로 고른다.
   - 화면은 `SCREENS`(render·guide·help), 팝업은 `SHEETS`에 있다.
+  - 병원 대기 현황판과 식당 직원 호출 목록이 같은 클래스 `.call-row`를 쓴다. 식당 쪽 CSS는 `.call-list .call-row`처럼 `.call-list` 안으로 한정한다(한정하지 않으면 현황판 글자가 밝은 바탕에 묻힌다).
   - `LANGS`·`M_KO`·언어 묶음(`addLang`)·`FLAGS`(국기 그림)는 `<script>` 맨 위에 있다.
 - **브라우저 창이 숨겨져 있으면** 애니메이션이 멈춰서 스크린샷에 중간 상태가 찍힌다. 레이아웃은 `document.getAnimations()`로 애니메이션을 끝낸 뒤 확인한다.
 - **주의사항:**
