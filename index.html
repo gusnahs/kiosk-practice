@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국 키오스크 연습</title>
-<meta name="description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
+<meta name="description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한국 키오스크 연습 · Korea Kiosk Practice">
-<meta property="og:description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
+<meta property="og:description" content="카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 미리 눌러 보며 연습해 보세요. English · 日本語 · 中文 지원. 실제로 결제되지 않아요.">
 <meta name="theme-color" content="#3F3A36">
 <meta name="format-detection" content="telephone=no">
 <meta name="google-adsense-account" content="ca-pub-7426969547164889">
@@ -91,7 +91,7 @@
   .machine { width: min(100%, 540px); margin: 2px auto 0; padding: 12px 14px 0; background: #2A2725; border: 3px solid #141211; border-radius: 34px 34px 16px 16px; box-shadow: 0 16px 28px rgba(40, 25, 10, .28); }
   .machine-sign { padding: 2px 0 10px; color: #F6EFE6; font-size: 21px; font-weight: 900; letter-spacing: .5px; text-align: center; }
   .machine-screen { padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; background: #FBF6F0; border: 5px solid #111; border-radius: 20px; text-align: center; }
-  .machine-icons { font-size: 26px; line-height: 1.3; white-space: nowrap; }
+  .machine-icons { font-size: min(26px, 5.2vw); line-height: 1.3; white-space: nowrap; }
   .start-h1 { font-size: 32px; font-weight: 900; line-height: 1.3; }
   .start-h1:focus { outline: none; }
   .start-sub { font-size: 21px; color: var(--muted); }
@@ -790,6 +790,93 @@
   .cp-list li { display: flex; flex-wrap: wrap; gap: 0 10px; }
   .cp-note { margin-top: 4px; color: var(--muted); font-size: 16px; }
   .civil-take { width: 100%; font-size: 22px; text-align: center; }
+  /* 공항 셀프 체크인 */
+  .ck-kiosk-label { padding: 4px 14px; border-radius: 999px; background: var(--action-soft); color: var(--brand); font-size: 20px; font-weight: 800; }
+  .ck-airlines { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ck-airline { min-height: 84px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #fff; border: 3px solid var(--line); border-top: 8px solid var(--al); border-radius: 16px; font-size: 21px; font-weight: 800; line-height: 1.2; }
+  .ck-al-mark { color: var(--al); font-size: 26px; line-height: 1; }
+  .ck-booking { font-size: 21px; }
+  .ck-booking b { font-size: 24px; letter-spacing: 2px; }
+  .ck-tag { display: inline-block; padding: 0 8px; border-radius: 8px; background: var(--soft); color: var(--muted); font-size: 20px; }
+  .ck-pax, .ck-agree { width: 100%; min-height: 84px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; background: #fff; border: 3px solid var(--line); border-radius: 18px; text-align: left; }
+  .ck-pax.on, .ck-agree.on { border-color: var(--action); background: var(--action-soft); }
+  .ck-check { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 3px solid #A8A29E; border-radius: 10px; background: #fff; color: #fff; font-size: 24px; font-weight: 900; }
+  .on > .ck-check { border-color: var(--action); background: var(--action); }
+  .ck-pax-text { display: flex; flex-direction: column; gap: 2px; font-size: 20px; }
+  .ck-pax-text b { font-size: 24px; }
+  .ck-pax-note { color: var(--action); font-weight: 800; }
+  .ck-agree { font-size: 22px; font-weight: 800; }
+  .ck-flight { padding: 14px; border-radius: 18px; background: var(--brand); color: #fff; }
+  .ck-fl-air { font-size: 20px; font-weight: 800; opacity: .9; }
+  .ck-fl-route { margin: 8px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ck-fl-route > div { display: flex; flex-direction: column; align-items: center; min-width: 0; font-size: 20px; }
+  .ck-fl-route b { font-size: 34px; font-weight: 900; letter-spacing: 1px; }
+  .ck-fl-route strong { font-size: 26px; }
+  .ck-fl-plane { font-size: 30px; }
+  .ck-fl-dur { text-align: center; font-size: 20px; opacity: .9; }
+  .seatmap.plane { grid-template-columns: 1fr 1fr 1fr .8fr 1fr 1fr 1fr; gap: 6px; }
+  .seat.ck { min-height: 46px; padding: 0; font-size: 20px; }
+  .seat.ck.mate { background: var(--action-soft); border-color: var(--action); color: var(--action); }
+  .seat.ck.exit { background: #FFF7E6; border-color: #F59E0B; color: #B45309; }
+  .seat.ck.extra { background: #F3E8FF; border-color: #A855F7; color: #7E22CE; }
+  .seat-dot.exit { background: #FFF7E6; border-color: #F59E0B; }
+  .seat-dot.extra { background: #F3E8FF; border-color: #A855F7; }
+  .ck-row-no { display: grid; place-items: center; color: var(--muted); font-size: 20px; font-weight: 800; }
+  .ck-row-no.pair { color: #15803D; }
+  .ck-exit-row { color: #B45309; }
+  .ck-seat-now { padding: 10px 14px; border-radius: 14px; background: var(--action-soft); font-size: 21px; font-weight: 800; }
+  .ck-danger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ck-dg { padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 16px; border: 3px solid var(--line); background: #fff; text-align: center; font-size: 20px; line-height: 1.3; }
+  .ck-dg.cabin { border-color: #F59E0B; }
+  .ck-dg.checked { border-color: #0EA5E9; }
+  .ck-dg-emoji { font-size: 34px; line-height: 1; }
+  .ck-dg-rule { white-space: nowrap; }
+  .ck-dg-rule b { display: inline-block; min-width: 1.2em; font-weight: 900; }
+  .ck-dg-rule b.ok { color: #15803D; }
+  .ck-dg-rule b.no { color: #B42318; }
+  .ck-allow { padding: 10px 14px; border-radius: 14px; background: var(--action-soft); font-size: 21px; font-weight: 800; }
+  .ck-bp-route { text-align: center; font-size: 30px; letter-spacing: 1px; }
+  .ck-strong { font-size: 20px; font-weight: 900; color: var(--brand); }
+  .ck-next-h { align-self: flex-start; font-size: 24px; font-weight: 900; }
+  .ck-kiosk-label.bd { background: #FFF3E0; color: #E65100; }
+  .bd-count { font-size: 20px; font-weight: 800; }
+  .bd-mini-pass { display: flex; flex-direction: column; align-items: center; width: 120px; padding: 8px; border-radius: 10px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 6px rgba(0, 0, 0, .15); font-size: 20px; font-weight: 800; }
+  .bd-mini-pass b { font-size: 26px; color: var(--brand); }
+  .bd-contents { width: 100%; padding: 10px 14px; border-radius: 16px; background: var(--soft); font-size: 20px; }
+  .bd-contents p { font-weight: 800; color: var(--muted); }
+  .bd-contents div { margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+  .bd-contents span { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; }
+  .bd-contents i { font-style: normal; font-size: 28px; }
+  .bd-move { display: flex; align-items: center; gap: 16px; font-size: 48px; }
+  .bd-belt { width: min(100%, 300px); }
+  .bd-scale { margin: 0 auto 8px; width: 150px; padding: 6px; border-radius: 10px; background: #111827; color: #34D399; font-size: 28px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+  .bd-belt.over .bd-scale { color: #F87171; }
+  .bd-belt-top { position: relative; min-height: 84px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  /* 벨트 끝의 고무 커튼: 보낸 짐이 이 뒤로 들어가요 */
+  .bd-curtain { position: absolute; z-index: 2; top: 6px; right: 0; bottom: 0; width: 44px; border-radius: 8px 0 0 0; background: repeating-linear-gradient(90deg, #374151 0 7px, #1F2937 7px 9px); }
+  .bd-rollers { height: 18px; border-radius: 9px; background: repeating-linear-gradient(90deg, #4B5563 0 14px, #6B7280 14px 28px); }
+  .bd-belt.moving .bd-bag-on { animation: bd-go 1.8s ease-in forwards; }
+  @keyframes bd-go { 70% { opacity: 1; } to { transform: translateX(70px); opacity: 0; } }
+  .bd-bag-svg { width: 110px; height: auto; display: block; }
+  .bd-bag-svg.wide { width: 150px; }
+  .bd-tag-svg { width: min(100%, 250px); height: auto; display: block; }
+  .phone.bd-phone { font-size: 20px; }
+  .ck-bp-code { margin-top: 10px; height: 40px; border-radius: 4px; background:
+    repeating-linear-gradient(90deg, #111 0 3px, transparent 3px 5px, #111 5px 6px, transparent 6px 10px),
+    repeating-linear-gradient(0deg, #fff 0 4px, transparent 4px 7px); }
+  .bp-big { display: flex; flex-direction: column; gap: 10px; }
+  .bp-row { padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+  .bp-row.key { border-color: var(--action); background: var(--action-soft); }
+  .bp-k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 22px; font-weight: 900; }
+  .bp-k span { color: var(--muted); font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+  .bp-v { font-size: 28px; font-weight: 900; color: var(--brand); white-space: nowrap; }
+  .bp-d { grid-column: 1 / -1; font-size: 20px; line-height: 1.4; color: #44403C; }
+  .bd-bag-btn { padding: 0; }
+  .bd-over { font-size: 26px; font-weight: 900; color: #B42318; }
+  .bd-tagsteps { width: 100%; margin: 0; padding: 10px 14px 10px 40px; border-radius: 14px; background: var(--soft); font-size: 20px; text-align: left; }
+  .bd-tagsteps li.done { color: var(--muted); text-decoration: line-through; }
+  .bd-tagsteps li.now { font-weight: 900; color: var(--action); }
+  .ck-passport { width: 84px; height: auto; display: block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .25)); }
 
   /* 식당 테이블 주문 */
   .start-table { padding: 6px 18px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 22px; font-weight: 800; }
@@ -886,6 +973,7 @@
     .verify .ref-word { display: none; }
     .table-tools { padding-top: 6px; }
     .table-tool { min-height: 48px; }
+    .bd-tag-svg { width: min(100%, 200px); }
   }
   @media (max-height: 560px) {
     .app { height: auto; min-height: 100dvh; container-type: normal; }
@@ -910,9 +998,9 @@
     <div class="machine">
       <div class="machine-sign" data-t="한국 키오스크 연습">한국 키오스크 연습</div>
       <div class="machine-screen">
-        <div class="machine-icons" aria-hidden="true">☕ 🍔 🍲 🏥 🚌 🚇 🚄</div>
+        <div class="machine-icons" aria-hidden="true">☕ 🍔 🍲 🏥 🚌 ✈️ 🚇 🚄</div>
         <h1 class="start-h1" id="startTitle" tabindex="-1" data-t="키오스크, 미리 눌러 보면 쉬워요">키오스크, 미리 눌러 보면 쉬워요</h1>
-        <p class="start-sub" data-t="카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.">카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.</p>
+        <p class="start-sub" data-t="카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.">카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.</p>
         <button class="start-go hint" data-app="home"><span data-t="시작하기">시작하기</span> <span class="start-finger" aria-hidden="true">👆</span></button>
         <button class="start-mission" data-app="missions"><span data-t="🎯 미션 모드로 도전하기">🎯 미션 모드로 도전하기</span> <span class="start-count" id="startMissionCount"></span></button>
         <p class="start-free" data-t="무료 · 회원가입 없음 · 실제로 결제되지 않아요">무료 · 회원가입 없음 · 실제로 결제되지 않아요</p>
@@ -956,6 +1044,7 @@
           <a class="sv-link" href="howto-restaurant.html"><span aria-hidden="true">🍲</span>식당 테이블 태블릿으로 주문하는 법</a>
           <a class="sv-link" href="howto-hospital.html"><span aria-hidden="true">🏥</span>병원 무인 접수기·수납기 쓰는 법</a>
           <a class="sv-link" href="howto-airportbus.html"><span aria-hidden="true">🚌</span>공항버스 승차권 키오스크 쓰는 법</a>
+          <a class="sv-link" href="howto-airport.html"><span aria-hidden="true">✈️</span>공항 셀프 체크인 키오스크와 짐 부치는 기계 쓰는 법</a>
           <a class="sv-link" href="howto-subway.html"><span aria-hidden="true">🚇</span>지하철 1회용 교통카드 사는 법</a>
           <a class="sv-link" href="howto-train.html"><span aria-hidden="true">🚄</span>기차표 발매기로 승차권 사는 법</a>
           <a class="sv-link" href="howto-civil.html"><span aria-hidden="true">🏛️</span>무인민원발급기로 주민등록등본 떼는 법</a>
@@ -1229,6 +1318,23 @@ const M_KO = {
   dUpsell: s => `디저트 권유 창에서 '${s}' 대신 디저트를 담으셨어요`,
   dPick: (what, w, g) => `${what}에서 '${w}' 대신 '${g}'${pick(g, '을', '를')} 고르셨어요`,
   dCopies: (w, g) => `${w}부 대신 ${g}부를 고르셨어요`,
+  dCkPeople: (w, g) => `함께 체크인할 사람은 ${w}명인데 ${g}명으로 하셨어요`,
+  dCkBags: (w, g) => `부칠 짐은 ${w}개인데 ${g}개를 부치셨어요`,
+  ckPassportOf: n => `${n} 님의 여권도 넣어 주세요`,
+  ckFlightNo: n => `${n}편`,
+  ckAllow: (n, kg) => `무료로 부칠 수 있는 짐: 한 사람 ${n}개, ${kg}kg까지`,
+  ckBagsOf: n => `${n} 님이 부칠 짐`,
+  ckBagCount: n => `${n}개`,
+  ckSeatOf: (n, seat, kind) => `${n} 님: ${seat} (${kind})`,
+  ckSeatAria: (seat, status) => `${seat} 좌석, ${status}`,
+  ckGoGate: (gate, time) => `${gate}번 탑승구로 가요. 탑승은 ${time}부터예요`,
+  ckGateClose: t => `탑승구는 ${t}에 닫혀요. 탑승구 번호는 바뀔 수 있으니 공항 안내판을 꼭 보세요`,
+  ckDuration: (h, m) => `${h}시간 ${m}분`,
+  bdBagOf: (n, i, t) => `${n} 님의 짐 (${i}/${t})`,
+  bdOver: kg => `${kg}kg을 넘었어요`,
+  bdTakeOut: (label, kg) => `${label} 꺼내기 (−${kg}kg)`,
+  ckPassBigOf: name => `🔍 ${name}님 탑승권 크게 보기`,
+  ckBoardNote: n => `출발 시각보다 ${n}분 이른 시각이에요. 이때까지 탑승구 앞에 가 있어요`,
   dDocYes: l => `${josa(l, '을', '를')} '받을게요'로 고르지 않으셨어요`,
   dDocNo: l => `${josa(l, '은', '는')} '안 받을게요'로 골라야 했어요`,
 };
@@ -1387,6 +1493,23 @@ addLang('en', {
     dCopies: (w, g) => `You chose ${g} copies instead of ${w}`,
     dDocYes: l => `You didn't choose 'Yes, please' for the ${l.toLowerCase()}`,
     dDocNo: l => `You should have chosen 'No, thanks' for the ${l.toLowerCase()}`,
+    dCkPeople: (w, g) => `You checked in ${g} ${g === 1 ? 'person' : 'people'} instead of ${w}`,
+    dCkBags: (w, g) => `You dropped ${g} bag${g === 1 ? '' : 's'} instead of ${w}`,
+    ckPassportOf: n => `Please also insert ${n}'s passport`,
+    ckFlightNo: n => `Flight ${n}`,
+    ckAllow: (n, kg) => `Free checked bags: ${n} per person, up to ${kg} kg`,
+    ckBagsOf: n => `Bags for ${n}`,
+    ckBagCount: n => `${n} bag${n === 1 ? '' : 's'}`,
+    ckSeatOf: (n, seat, kind) => `${n}: ${seat} (${kind})`,
+    ckSeatAria: (seat, status) => `Seat ${seat}, ${status}`,
+    ckGoGate: (gate, time) => `Go to gate ${gate}. Boarding starts at ${time}`,
+    ckGateClose: t => `The gate closes at ${t}. Gate numbers can change, so always check the airport screens`,
+    ckDuration: (h, m) => `${h} h ${m} min`,
+    bdBagOf: (n, i, t) => `${n}'s bag (${i}/${t})`,
+    bdOver: kg => `Over ${kg} kg`,
+    bdTakeOut: (label, kg) => `Take out: ${label} (−${kg} kg)`,
+    ckPassBigOf: name => `🔍 View ${name}'s boarding pass`,
+    ckBoardNote: n => `${n} minutes before departure. Be at the gate by then`,
   },
   tx: {
     "카페 주문": "Cafe order",
@@ -2119,7 +2242,7 @@ addLang('en', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "You've already paid. Go through the gate",
     "카드를 단말기에 대기": "Tap the card on the reader",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe, burger and restaurant orders, hospital check-in, payment and certificates, airport bus, subway and train tickets, and resident registration copies, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "Practice Korean kiosks before you go: cafe, burger and restaurant orders, hospital check-in, payment and certificates, airport bus tickets, airport check-in and bag drop, subway and train tickets, and resident registration copies, on screens like the real ones. Available in Korean, English, Japanese and Chinese. No sign-up, and nothing is really paid.",
     // 기차표
     "기차표": "Train ticket",
     "기차역에서 승차권 사기": "Buy a ticket at the train station",
@@ -2275,7 +2398,7 @@ addLang('en', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "Tap 'Start'",
     "키오스크, 미리 눌러 보면 쉬워요": "Kiosks are easier once you practice",
-    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "Practice cafe, restaurant, hospital, airport bus, subway, train ticket and document kiosks on screens like the real ones.",
+    "카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "Practice cafe, restaurant, hospital, airport bus, airport check-in, subway, train ticket and document kiosks on screens like the real ones.",
     "시작하기": "Start",
     "🎯 미션 모드로 도전하기": "🎯 Try mission mode",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "Free · No sign-up · Nothing is really charged",
@@ -2406,6 +2529,256 @@ addLang('en', {
     "민원 발급": "Documents",
     "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "Family relation certificates can only be printed at machines inside government offices. This one is in a station, so it cannot print them",
     "연습에서는 주민등록 서류만 뗄 수 있어요": "In this practice you can only print resident registration documents",
+    "공항 체크인": "Airport check-in",
+    "탑승권 받고 짐 부치기": "Get a boarding pass and drop bags",
+    "혼자 체크인하고 창가 자리에 앉아 짐 1개 부치기": "Check in alone, take a window seat and drop 1 bag",
+    "짐 없이 통로 자리 탑승권만 받기": "No bags: just get a boarding pass for an aisle seat",
+    "김바다 님과 함께 체크인하고 나란히 앉아 짐 2개 부치기": "Check in with Kim Bada, sit side by side and drop 2 bags",
+    "23kg이 넘는 짐에서 물건을 덜어 내고 부치기": "Take things out of a bag over 23 kg, then drop it",
+    "짐에 든 보조배터리를 꺼내 들고 타고, 짐 1개 부치기": "Take the power bank out to carry on, and drop 1 bag",
+    "휴대폰으로 체크인했어요. 짐 1개만 부치기": "You checked in on your phone. Just drop 1 bag",
+    "하늘길항공": "Haneulgil Air",
+    "바람항공": "Baram Air",
+    "별빛항공": "Byeolbit Air",
+    "파도항공": "Pado Air",
+    "노을항공": "Noeul Air",
+    "구름항공": "Gureum Air",
+    "체크인": "Check-in",
+    "탑승권을 받고 짐을 부쳐요": "Get your boarding pass and drop bags",
+    "짐만 부치기": "Bag drop only",
+    "휴대폰으로 체크인을 이미 하셨으면": "If you already checked in on your phone",
+    "여권": "Passport",
+    "여권 사진면을 넣으면 예약을 찾아요": "Insert the photo page to find your booking",
+    "예약번호": "Booking number",
+    "영문과 숫자 6자리": "6 letters and numbers",
+    "QR·바코드": "QR / barcode",
+    "휴대폰이나 종이 항공권의 QR": "QR on your phone or paper ticket",
+    "항공권 번호": "Ticket number",
+    "숫자 13자리": "13 digits",
+    "남": "Male",
+    "여": "Female",
+    "인천": "Incheon",
+    "제1터미널": "Terminal 1",
+    "도쿄 나리타": "Tokyo Narita",
+    "일반석": "Economy",
+    "기념품 상자": "Souvenir box",
+    "책 묶음": "Stack of books",
+    "신발": "Shoes",
+    "옷": "Clothes",
+    "화장품": "Cosmetics",
+    "선물": "Gifts",
+    "보조배터리": "Power bank",
+    "전자담배": "E-cigarette",
+    "라이터(1개)": "Lighter (1)",
+    "100ml 넘는 화장품·음료": "Liquids over 100 ml",
+    "칼·가위": "Knives, scissors",
+    "스프레이": "Spray cans",
+    "통로": "aisle seat",
+    "가운데": "middle seat",
+    "자리": "Seat",
+    "짐 무게를 23kg 아래로 덜어 내지 않으셨어요": "You didn't lighten the bag to under 23 kg",
+    "짐에서 보조배터리를 꺼내지 않으셨어요": "You didn't take the power bank out of your bag",
+    "무게": "Weight",
+    "모바일 탑승권": "Mobile boarding pass",
+    "탑승권": "Boarding pass",
+    "탑승권 읽는 곳": "Boarding pass reader",
+    "여권 읽는 곳": "Passport reader",
+    "탑승권 대기": "Hold boarding pass to reader",
+    "여권 대기": "Hold passport to reader",
+    "짐 부치는 기계(셀프 백드랍)로 가서 짐을 부쳐요": "Go to the self bag drop machine and drop your bags",
+    "항공사 카운터에 가서 짐을 부쳐요": "Go to the airline counter and drop your bags",
+    "출국장에서 탑승권과 여권을 보여 주고 보안 검색을 받아요": "At departures, show your boarding pass and passport, then go through security",
+    "출국 심사를 받아요": "Go through immigration",
+    "편명": "Flight",
+    "탑승 시각": "Boarding time",
+    "탑승구": "Gate",
+    "탑승 그룹": "Boarding group",
+    "여권을 넣어 주세요": "Insert your passport",
+    "여권을 읽고 있어요": "Reading your passport",
+    "여권을 끝까지 넣어 주세요": "Push the passport all the way in",
+    "여권을 확인했어요": "Passport confirmed",
+    "사진이 있는 면을 아래로 펼쳐서 넣어요. 아래 여권 그림을 눌러 보세요": "Open it and place the photo page face down. Tap the passport picture below",
+    "읽는 중": "Reading",
+    "여권을 빼지 말고 잠시 기다려 주세요": "Leave the passport in and wait a moment",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 끝까지 밀어 넣어 보세요": "The passport isn't all the way in. Tap the passport picture again to push it in",
+    "여권 넣는 곳": "Passport slot",
+    "여권 넣기": "Insert passport",
+    "연습용이에요. 진짜 여권 정보는 읽지 않아요.": "This is practice. No real passport data is read.",
+    "여권을 읽고 있어요. 잠시 기다려 주세요": "Reading your passport. Please wait",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 보세요": "The passport isn't all the way in. Tap the passport picture again",
+    "여권 확인 끝! '다음'을 눌러 보세요": "Passport checked! Tap 'Next'",
+    "여권 그림을 눌러 여권을 넣어 보세요": "Tap the passport picture to insert it",
+    "셀프 체크인": "Self check-in",
+    "이용하실 항공사를 골라 주세요": "Choose your airline",
+    "국제선은 출발 1시간 전까지 체크인할 수 있어요": "For international flights, you can check in until 1 hour before departure",
+    "연습용 화면이에요. 실제 항공권은 없어요.": "This is a practice screen. There is no real ticket.",
+    "하늘길항공을 찾아 눌러 보세요": "Find and tap Haneulgil Air",
+    "예약을 어떻게 찾을까요?": "How should we find your booking?",
+    "여권으로 찾는 게 가장 쉬워요": "Your passport is the easiest way",
+    "여권으로 예약을 찾아 보세요": "Find your booking with your passport",
+    "오늘 함께 체크인할 분을 골라 주세요": "Choose who is checking in together today",
+    "여권을 넣은 분": "Passport inserted",
+    "같은 예약에 있는 분은 함께 체크인할 수 있어요. 함께 가는 분의 여권도 넣어야 해요": "People on the same booking can check in together. Your companion's passport must be inserted too",
+    "함께 체크인할 분을 고르고 '다음'을 눌러 보세요": "Choose who checks in with you and tap 'Next'",
+    "승객 정보가 맞는지 확인해 주세요": "Check that the passenger details are correct",
+    "영문 이름": "Name (English)",
+    "성별": "Sex",
+    "국적": "Nationality",
+    "대한민국": "Republic of Korea",
+    "여권 만료일": "Passport expiry",
+    "이름 철자가 여권과 같은지 꼭 보세요. 항공권과 여권의 이름이 다르면 비행기를 탈 수 없어요": "Make sure the spelling matches your passport. If the names on the ticket and passport differ, you can't fly",
+    "틀려요": "Wrong",
+    "맞아요": "Correct",
+    "내용이 맞으면 '맞아요'를 눌러 보세요": "If it's right, tap 'Correct'",
+    "항공편을 확인해 주세요": "Check your flight",
+    "출발": "Departure",
+    "무료로 부치는 짐": "Free checked bags",
+    "체크인 마감": "Check-in closes",
+    "도착 시각은 도착하는 곳의 시각이에요": "Arrival time is local time at the destination",
+    "가는 곳과 시각을 보고 '확인'을 눌러 보세요": "Check the destination and times, then tap 'OK'",
+    "마일리지를 쌓을 회원 번호가 있나요?": "Do you have a member number to earn miles?",
+    "없거나 모르면 건너뛰어도 비행기는 탈 수 있어요": "If you don't have one or don't know it, you can skip and still fly",
+    "회원 번호 넣기": "Enter member number",
+    "회원 카드나 번호가 있어요": "I have a member card or number",
+    "회원 번호가 없거나 나중에 할게요": "No number, or I'll do it later",
+    "함께 가는 분 자리": "Companion's seat",
+    "비상구 자리": "Exit row seat",
+    "추가 요금 자리": "Extra-fee seat",
+    "▲ 앞쪽": "▲ Front",
+    "비상구": "Exit",
+    "— 날개 —": "— Wing —",
+    "▼ 뒤쪽 · 화장실": "▼ Back · Restrooms",
+    "자리를 확인해 주세요": "Check your seat",
+    "승객": "Passenger",
+    "바꾸려면 빈자리를 누르세요": "To change, tap an available seat",
+    "추가 요금": "Extra fee",
+    "A·F는 창가, C·D는 통로 쪽, B·E는 가운데 자리예요": "A/F are window, C/D aisle and B/E middle seats",
+    "줄 번호가 초록색인 줄에 나란히 앉을 수 있는 두 자리가 있어요": "Rows with a green number have two seats side by side",
+    "이 자리로 할게요": "Use this seat",
+    "사람을 고르고 자리를 누른 뒤 '이 자리로 할게요'": "Pick a person, tap a seat, then 'Use this seat'",
+    "바꿀 자리를 누르거나 '이 자리로 할게요'를 눌러 보세요": "Tap a seat to change, or tap 'Use this seat'",
+    "부치는 짐에 넣으면 안 되는 물건을 확인해 주세요": "Check what can't go in checked bags",
+    "항공사에 확인": "Ask the airline",
+    "부치는 짐": "Checked bag",
+    "들고 타기": "Carry-on",
+    "보조배터리는 부치는 짐에 넣으면 안 되고, 들고 탈 때도 개수와 용량 제한이 있어요": "Power banks can't go in checked bags, and there are limits on how many and how big for carry-on too",
+    "위 내용을 확인했어요": "I've read the above",
+    "'다음'을 눌러 보세요": "Tap 'Next'",
+    "물건 그림을 보고 '위 내용을 확인했어요'를 눌러 보세요": "Look at the items and tap 'I've read the above'",
+    "부치실 짐은 몇 개인가요?": "How many bags will you check?",
+    "짐은 탑승권을 받은 뒤 짐 부치는 기계(셀프 백드랍)에서 부쳐요": "After you get your boarding pass, drop your bags at the self bag drop machine",
+    "들고 타는 가방만 있으면 0개로 두세요": "If you only have carry-on bags, leave it at 0",
+    "비행기에 들고 타는 가방은 여기에 세지 않아요": "Don't count carry-on bags here",
+    "부칠 짐 개수를 맞추고 '다음'을 눌러 보세요": "Set the number of bags and tap 'Next'",
+    "항공편": "Flight",
+    "부칠 짐": "Checked bags",
+    "체크인 내용을 확인해 주세요": "Check your check-in details",
+    "탑승권 받기": "Get boarding pass",
+    "탑승권을 뽑고 있어요": "Printing your boarding pass",
+    "탑승권이 나왔어요": "Your boarding pass is ready",
+    "뽑는 중": "Printing",
+    "탑승권과 여권을 꼭 챙기세요": "Don't forget your boarding pass and passport",
+    "이제 할 일": "What to do next",
+    "짐 부치러 가기": "Go drop bags",
+    "출국장으로 가기": "Go to departures",
+    "탑승권을 뽑고 있어요. 잠시 기다려 주세요": "Printing your boarding pass. Please wait",
+    "휴대폰의 모바일 탑승권을 읽는 곳에 대 주세요": "Hold the mobile boarding pass on your phone to the reader",
+    "탑승권을 읽는 곳에 대 주세요": "Hold your boarding pass to the reader",
+    "탑승권을 읽고 있어요": "Reading your boarding pass",
+    "탑승권을 확인했어요": "Boarding pass confirmed",
+    "짐 부치는 기계": "Self bag drop",
+    "아래 휴대폰 그림을 누르면 QR을 읽어요": "Tap the phone picture below to scan the QR",
+    "아래 탑승권 그림을 누르면 바코드를 읽어요": "Tap the boarding pass picture below to scan the barcode",
+    "탑승권 확인 끝! '다음'을 눌러 보세요": "Boarding pass checked! Tap 'Next'",
+    "탑승권을 읽고 있어요. 잠시 기다려 주세요": "Reading your boarding pass. Please wait",
+    "탑승권 그림을 눌러 읽는 곳에 대 보세요": "Tap the boarding pass picture to hold it to the reader",
+    "여권 사진면을 읽는 곳에 대 주세요": "Hold your passport photo page to the reader",
+    "도착": "Destination",
+    "이름과 가는 곳이 맞는지 보세요": "Check the name and destination",
+    "아래 여권 그림을 눌러 보세요": "Tap the passport picture below",
+    "이름과 가는 곳을 보고 '다음'을 눌러 보세요": "Check the name and destination, then tap 'Next'",
+    "여권 그림을 눌러 읽는 곳에 대 보세요": "Tap the passport picture to hold it to the reader",
+    "짐에서 꺼내 들고 타세요": "Take it out and carry it on",
+    "보조배터리·전자담배·라이터는 부치는 짐에 넣으면 안 돼요. 들고 타는 가방으로 옮겨요": "Power banks, e-cigarettes and lighters can't go in checked bags. Move them to your carry-on",
+    "꺼냈어요": "I took them out",
+    "부치는 짐에 보조배터리·전자담배·라이터가 들어 있나요?": "Is there a power bank, e-cigarette or lighter in your checked bag?",
+    "가방 속 물건": "What's in the bag",
+    "있어요": "Yes",
+    "꺼내서 들고 탈게요": "I'll take it out and carry it on",
+    "없어요": "No",
+    "짐에 넣지 않았어요": "It's not in my bag",
+    "가방 속 물건을 보고 '있어요'나 '없어요'를 눌러 보세요": "Look at what's in the bag and tap 'Yes' or 'No'",
+    "짐 올리기": "Put bag on belt",
+    "여행 가방은 눕혀서 하나씩 올려요. 아래 가방 그림을 눌러 보세요": "Lay suitcases flat, one at a time. Tap the bag picture below",
+    "재는 중": "Weighing",
+    "무게를 재고 있어요": "Weighing your bag",
+    "✓ 무게 통과": "✓ Weight OK",
+    "꺼낸 물건은 들고 타는 가방에 넣어요": "Put the items you took out in your carry-on",
+    "무게를 넘으면 추가 요금이 있어요. 이 기계에서는 낼 수 없어요": "Overweight bags cost extra. You can't pay at this machine",
+    "꺼낼 물건을 골라 주세요": "Choose what to take out",
+    "짐을 하나만 벨트 위에 올려 주세요": "Put one bag on the belt",
+    "무게가 괜찮아요": "The weight is OK",
+    "짐이 너무 무거워요": "Your bag is too heavy",
+    "짐에서 물건을 꺼내 주세요": "Take some things out",
+    "카운터로 가기": "Go to counter",
+    "짐 덜어 내기": "Lighten bag",
+    "가방 그림을 눌러 벨트 위에 올려 보세요": "Tap the bag picture to put it on the belt",
+    "무게를 재고 있어요. 잠시 기다려 주세요": "Weighing your bag. Please wait",
+    "무게가 넘었어요. '짐 덜어 내기'를 눌러 보세요": "Too heavy. Tap 'Lighten bag'",
+    "꺼낼 물건을 눌러 무게를 줄여 보세요": "Tap items to take out and reduce the weight",
+    "무게 통과! '다음'을 눌러 보세요": "Weight OK! Tap 'Next'",
+    "짐표 뒷면의 필름을 떼 주세요": "Peel the backing off the bag tag",
+    "짐표를 손잡이에 감아 붙여 주세요": "Wrap the tag around the handle and stick it",
+    "작은 바코드 스티커를 떼서 짐 옆면에 붙여 주세요": "Peel off the small barcode sticker and put it on the side of the bag",
+    "짐표를 다 붙였어요": "The tag is on",
+    "필름 떼기": "Peel backing",
+    "손잡이에 붙이기": "Attach to handle",
+    "작은 스티커 붙이기": "Attach small sticker",
+    "짐표가 나왔어요": "Your bag tag is printed",
+    "✓ 바코드가 잘 보이게 붙였어요": "✓ The barcode is easy to see",
+    "다 붙였어요. '다음'을 눌러 보세요": "All attached. Tap 'Next'",
+    "짐을 보내고 있어요": "Sending your bag",
+    "짐표가 잘 보이는지 확인하고 '보내기'를 눌러 주세요": "Check the tag is easy to see, then tap 'Send'",
+    "보내는 중": "Sending",
+    "벨트가 움직여요. 잠시 기다려 주세요": "The belt is moving. Please wait",
+    "보내면 짐을 다시 꺼낼 수 없어요": "Once sent, you can't get the bag back",
+    "보내기": "Send",
+    "짐을 보내고 있어요. 잠시 기다려 주세요": "Sending your bag. Please wait",
+    "짐을 보냈어요": "Bag sent",
+    "확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "Keep the receipt until you collect your bag on arrival",
+    "수하물 확인증": "Baggage receipt",
+    "짐 번호": "Bag number",
+    "짐을 보낸 뒤 5분쯤 근처에서 기다려 주세요. 짐 검사에서 부를 수 있어요": "After sending, wait nearby for about 5 minutes. Security may call you about your bag",
+    "다음 짐 부치기": "Drop next bag",
+    "다 부쳤어요": "All done",
+    "짐은 이미 보냈어요. 다시 꺼낼 수 없어요": "The bag has already been sent. You can't take it back",
+    "항공사 카운터로 가요": "Go to the airline counter",
+    "짐까지 다 부쳤어요": "All bags dropped",
+    "체크인을 마쳤어요": "Check-in complete",
+    "무게가 넘는 짐은 카운터에서 추가 요금을 내고 부쳐요": "Overweight bags are checked at the counter for an extra fee",
+    "짐 확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "Keep your baggage receipt until you collect your bag on arrival",
+    "이제 출국장으로 가요. 탑승권과 여권을 손에 들고 가요": "Now head to departures with your boarding pass and passport in hand",
+    "여권의 영문 이름과 같아야 해요": "Must match the name in your passport",
+    "공항 안내판에서 이 편명을 찾아요": "Look for this flight on the airport screens",
+    "비행기를 타러 가는 문 번호예요. 바뀔 수 있으니 안내판을 다시 봐요": "The number of the gate where you board. It can change, so check the screens again",
+    "비행기가 움직이기 시작하는 시각이에요. 이때 가면 늦어요": "When the plane starts moving. Arriving then is too late",
+    "숫자는 줄, 글자는 그 줄의 자리예요": "The number is the row, the letter is the seat in that row",
+    "탑승구에서 이 번호를 부르면 줄을 서요": "Line up when this number is called at the gate",
+    "탑승권 크게 보기": "View boarding pass",
+    "탑승권을 읽어 보고 '닫기'를 눌러 보세요": "Read the boarding pass and tap 'Close'",
+    "짐 부치기": "Bag drop",
+    "연습은 하늘길항공으로 해요. 하늘길항공을 찾아 눌러 보세요": "This practice uses Haneulgil Air. Find and tap it",
+    "연습에서는 여권으로 찾아 보세요": "In this practice, use your passport",
+    "여권을 넣은 분은 뺄 수 없어요": "The person who inserted the passport can't be removed",
+    "정보가 틀리면 이 기계로는 고칠 수 없어요. 항공사 카운터에 가서 고쳐요": "If anything is wrong, it can't be fixed at this machine. Go to the airline counter",
+    "연습에서는 건너뛰어요. 실제로는 회원 카드나 번호를 넣어요": "We skip this in practice. In real life, you'd enter your member card or number",
+    "함께 가는 분이 고른 자리예요": "Your companion chose this seat",
+    "이미 팔린 자리예요. 다른 빈자리를 골라 보세요": "That seat is taken. Choose another available seat",
+    "비상구 자리는 비상시 승무원을 도울 수 있는 분만 앉을 수 있어서 카운터에서 정해요": "Exit row seats are only for people who can help the crew in an emergency, so they're assigned at the counter",
+    "앞쪽 추가 요금 자리는 이 기계에서 고를 수 없어요": "Extra-fee seats at the front can't be chosen at this machine",
+    "물건을 보고 '위 내용을 확인했어요'를 먼저 눌러 주세요": "Look at the items and tap 'I've read the above' first",
+    "무료보다 많아요. 추가 요금이 있는 짐은 짐 부치는 기계에서 낼 수 없어서 항공사 카운터로 가야 해요": "That's more than the free allowance. Extra bags can't be paid for at the bag drop machine, so you'd go to the airline counter",
+    "무게가 넘는 짐은 항공사 카운터에서 부쳐요": "Overweight bags are checked at the airline counter",
   },
 });
 addLang('ja', {
@@ -2545,6 +2918,23 @@ addLang('ja', {
     dCopies: (w, g) => `${w}部ではなく${g}部を選びました`,
     dDocYes: l => `${l}を「受け取る」にしていません`,
     dDocNo: l => `${l}は「受け取らない」を選ぶ必要がありました`,
+    dCkPeople: (w, g) => `一緒にチェックインする人は${w}人ですが、${g}人にしました`,
+    dCkBags: (w, g) => `預ける荷物は${w}個ですが、${g}個預けました`,
+    ckPassportOf: n => `${n}さんのパスポートも入れてください`,
+    ckFlightNo: n => `${n}便`,
+    ckAllow: (n, kg) => `無料で預けられる荷物: 1人${n}個、${kg}kgまで`,
+    ckBagsOf: n => `${n}さんが預ける荷物`,
+    ckBagCount: n => `${n}個`,
+    ckSeatOf: (n, seat, kind) => `${n}さん: ${seat}(${kind})`,
+    ckSeatAria: (seat, status) => `${seat}席、${status}`,
+    ckGoGate: (gate, time) => `${gate}番搭乗口へ行きます。搭乗は${time}からです`,
+    ckGateClose: t => `搭乗口は${t}に閉まります。搭乗口の番号は変わることがあるので、空港の案内板を必ず見てください`,
+    ckDuration: (h, m) => `${h}時間${m}分`,
+    bdBagOf: (n, i, t) => `${n}さんの荷物(${i}/${t})`,
+    bdOver: kg => `${kg}kgを超えました`,
+    bdTakeOut: (label, kg) => `${label}を出す(−${kg}kg)`,
+    ckPassBigOf: name => `🔍 ${name}さんの搭乗券を大きく見る`,
+    ckBoardNote: n => `出発時刻の${n}分前です。この時刻までに搭乗口に行っておきます`,
   },
   tx: {
     "카페 주문": "カフェの注文",
@@ -3277,7 +3667,7 @@ addLang('ja', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "支払いはもう終わっています。改札を通ってみましょう",
     "카드를 단말기에 대기": "カードを読み取り機にタッチする",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガー・食堂の注文、病院の受付・会計・証明書発行、空港バスの乗車券、地下鉄の交通カード、列車の乗車券、住民登録謄本の発行のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "カフェ・ハンバーガー・食堂の注文、病院の受付・会計・証明書発行、空港バスの乗車券、空港のチェックインと手荷物預け、地下鉄の交通カード、列車の乗車券、住民登録謄本の発行のキオスクを、本物に近い画面で前もって練習できます。韓国語・英語・日本語・中国語に対応。会員登録不要で、実際の支払いはありません。",
     // 기차표
     "기차표": "列車の切符",
     "기차역에서 승차권 사기": "駅で乗車券を買う",
@@ -3433,7 +3823,7 @@ addLang('ja', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "「はじめる」を押してください",
     "키오스크, 미리 눌러 보면 쉬워요": "キオスクは、前もって押してみれば簡単です",
-    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "カフェ・食堂・病院・空港バス・地下鉄・列車の切符・証明書発行のキオスクを、本物に近い画面で練習できます。",
+    "카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "カフェ・食堂・病院・空港バス・空港チェックイン・地下鉄・列車の切符・証明書発行のキオスクを、本物に近い画面で練習できます。",
     "시작하기": "はじめる",
     "🎯 미션 모드로 도전하기": "🎯 ミッションモードに挑戦",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "無料 · 会員登録なし · 実際には支払われません",
@@ -3564,6 +3954,256 @@ addLang('ja', {
     "민원 발급": "証明書発行",
     "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家族関係証明書は役所の中にある機械でしか発行できません。この機械は駅にあるので発行できません",
     "연습에서는 주민등록 서류만 뗄 수 있어요": "練習では住民登録の書類だけ発行できます",
+    "공항 체크인": "空港チェックイン",
+    "탑승권 받고 짐 부치기": "搭乗券を受け取り荷物を預ける",
+    "혼자 체크인하고 창가 자리에 앉아 짐 1개 부치기": "一人でチェックインし、窓側の席にして荷物を1個預ける",
+    "짐 없이 통로 자리 탑승권만 받기": "荷物なしで通路側の席の搭乗券だけ受け取る",
+    "김바다 님과 함께 체크인하고 나란히 앉아 짐 2개 부치기": "キム・バダさんと一緒にチェックインし、隣同士の席にして荷物を2個預ける",
+    "23kg이 넘는 짐에서 물건을 덜어 내고 부치기": "23kgを超えた荷物から物を出してから預ける",
+    "짐에 든 보조배터리를 꺼내 들고 타고, 짐 1개 부치기": "荷物の中のモバイルバッテリーを出して機内に持ち込み、荷物を1個預ける",
+    "휴대폰으로 체크인했어요. 짐 1개만 부치기": "スマホでチェックイン済みです。荷物を1個だけ預ける",
+    "하늘길항공": "ハヌルギル航空",
+    "바람항공": "バラム航空",
+    "별빛항공": "ピョルビッ航空",
+    "파도항공": "パド航空",
+    "노을항공": "ノウル航空",
+    "구름항공": "クルム航空",
+    "체크인": "チェックイン",
+    "탑승권을 받고 짐을 부쳐요": "搭乗券を受け取り、荷物を預けます",
+    "짐만 부치기": "荷物を預けるだけ",
+    "휴대폰으로 체크인을 이미 하셨으면": "スマホでチェックイン済みの方",
+    "여권": "パスポート",
+    "여권 사진면을 넣으면 예약을 찾아요": "パスポートの顔写真ページで予約を探します",
+    "예약번호": "予約番号",
+    "영문과 숫자 6자리": "英数字6桁",
+    "QR·바코드": "QR・バーコード",
+    "휴대폰이나 종이 항공권의 QR": "スマホや紙の航空券のQR",
+    "항공권 번호": "航空券番号",
+    "숫자 13자리": "数字13桁",
+    "남": "男",
+    "여": "女",
+    "인천": "仁川",
+    "제1터미널": "第1ターミナル",
+    "도쿄 나리타": "東京成田",
+    "일반석": "エコノミークラス",
+    "기념품 상자": "お土産の箱",
+    "책 묶음": "本の束",
+    "신발": "靴",
+    "옷": "服",
+    "화장품": "化粧品",
+    "선물": "プレゼント",
+    "보조배터리": "モバイルバッテリー",
+    "전자담배": "電子たばこ",
+    "라이터(1개)": "ライター(1個)",
+    "100ml 넘는 화장품·음료": "100mlを超える化粧品・飲み物",
+    "칼·가위": "刃物・はさみ",
+    "스프레이": "スプレー缶",
+    "통로": "通路側",
+    "가운데": "真ん中",
+    "자리": "座席",
+    "짐 무게를 23kg 아래로 덜어 내지 않으셨어요": "荷物を23kg以下に減らしていません",
+    "짐에서 보조배터리를 꺼내지 않으셨어요": "荷物からモバイルバッテリーを出していません",
+    "무게": "重さ",
+    "모바일 탑승권": "モバイル搭乗券",
+    "탑승권": "搭乗券",
+    "탑승권 읽는 곳": "搭乗券読み取り口",
+    "여권 읽는 곳": "パスポート読み取り口",
+    "탑승권 대기": "搭乗券をかざす",
+    "여권 대기": "パスポートをかざす",
+    "짐 부치는 기계(셀프 백드랍)로 가서 짐을 부쳐요": "自動手荷物預け機(セルフバッグドロップ)で荷物を預けます",
+    "항공사 카운터에 가서 짐을 부쳐요": "航空会社のカウンターで荷物を預けます",
+    "출국장에서 탑승권과 여권을 보여 주고 보안 검색을 받아요": "出発口で搭乗券とパスポートを見せて、保安検査を受けます",
+    "출국 심사를 받아요": "出国審査を受けます",
+    "편명": "便名",
+    "탑승 시각": "搭乗開始時刻",
+    "탑승구": "搭乗口",
+    "탑승 그룹": "搭乗グループ",
+    "여권을 넣어 주세요": "パスポートを入れてください",
+    "여권을 읽고 있어요": "パスポートを読み取っています",
+    "여권을 끝까지 넣어 주세요": "パスポートを奥まで入れてください",
+    "여권을 확인했어요": "パスポートを確認しました",
+    "사진이 있는 면을 아래로 펼쳐서 넣어요. 아래 여권 그림을 눌러 보세요": "顔写真のページを開いて下向きに入れます。下のパスポートの絵を押してください",
+    "읽는 중": "読み取り中",
+    "여권을 빼지 말고 잠시 기다려 주세요": "パスポートを抜かずに少しお待ちください",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 끝까지 밀어 넣어 보세요": "パスポートが奥まで入っていません。もう一度パスポートの絵を押して奥まで入れてください",
+    "여권 넣는 곳": "パスポート挿入口",
+    "여권 넣기": "パスポートを入れる",
+    "연습용이에요. 진짜 여권 정보는 읽지 않아요.": "練習用です。本物のパスポート情報は読み取りません。",
+    "여권을 읽고 있어요. 잠시 기다려 주세요": "パスポートを読み取っています。少しお待ちください",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 보세요": "パスポートが奥まで入っていません。もう一度パスポートの絵を押してください",
+    "여권 확인 끝! '다음'을 눌러 보세요": "パスポートの確認完了!「次へ」を押してください",
+    "여권 그림을 눌러 여권을 넣어 보세요": "パスポートの絵を押して入れてみましょう",
+    "셀프 체크인": "セルフチェックイン",
+    "이용하실 항공사를 골라 주세요": "ご利用の航空会社を選んでください",
+    "국제선은 출발 1시간 전까지 체크인할 수 있어요": "国際線は出発1時間前までチェックインできます",
+    "연습용 화면이에요. 실제 항공권은 없어요.": "練習用の画面です。本物の航空券はありません。",
+    "하늘길항공을 찾아 눌러 보세요": "ハヌルギル航空を探して押してください",
+    "예약을 어떻게 찾을까요?": "予約をどうやって探しますか?",
+    "여권으로 찾는 게 가장 쉬워요": "パスポートで探すのがいちばん簡単です",
+    "여권으로 예약을 찾아 보세요": "パスポートで予約を探してみましょう",
+    "오늘 함께 체크인할 분을 골라 주세요": "今日一緒にチェックインする人を選んでください",
+    "여권을 넣은 분": "パスポートを入れた方",
+    "같은 예약에 있는 분은 함께 체크인할 수 있어요. 함께 가는 분의 여권도 넣어야 해요": "同じ予約の人は一緒にチェックインできます。同行者のパスポートも入れる必要があります",
+    "함께 체크인할 분을 고르고 '다음'을 눌러 보세요": "一緒にチェックインする人を選んで「次へ」を押してください",
+    "승객 정보가 맞는지 확인해 주세요": "搭乗者の情報が正しいか確認してください",
+    "영문 이름": "英字氏名",
+    "성별": "性別",
+    "국적": "国籍",
+    "대한민국": "大韓民国",
+    "여권 만료일": "パスポート有効期限",
+    "이름 철자가 여권과 같은지 꼭 보세요. 항공권과 여권의 이름이 다르면 비행기를 탈 수 없어요": "名前のつづりがパスポートと同じか必ず確認してください。航空券とパスポートの名前が違うと搭乗できません",
+    "틀려요": "違います",
+    "맞아요": "合っています",
+    "내용이 맞으면 '맞아요'를 눌러 보세요": "合っていれば「合っています」を押してください",
+    "항공편을 확인해 주세요": "便を確認してください",
+    "출발": "出発",
+    "무료로 부치는 짐": "無料受託手荷物",
+    "체크인 마감": "チェックイン締め切り",
+    "도착 시각은 도착하는 곳의 시각이에요": "到着時刻は到着地の時刻です",
+    "가는 곳과 시각을 보고 '확인'을 눌러 보세요": "行き先と時刻を見て「確認」を押してください",
+    "마일리지를 쌓을 회원 번호가 있나요?": "マイルを貯める会員番号はありますか?",
+    "없거나 모르면 건너뛰어도 비행기는 탈 수 있어요": "なかったりわからなかったりしたら、スキップしても搭乗できます",
+    "회원 번호 넣기": "会員番号を入れる",
+    "회원 카드나 번호가 있어요": "会員カードか番号があります",
+    "회원 번호가 없거나 나중에 할게요": "会員番号がない、または後でします",
+    "함께 가는 분 자리": "同行者の席",
+    "비상구 자리": "非常口座席",
+    "추가 요금 자리": "追加料金の席",
+    "▲ 앞쪽": "▲ 前方",
+    "비상구": "非常口",
+    "— 날개 —": "— 翼 —",
+    "▼ 뒤쪽 · 화장실": "▼ 後方・トイレ",
+    "자리를 확인해 주세요": "座席を確認してください",
+    "승객": "搭乗者",
+    "바꾸려면 빈자리를 누르세요": "変えるには空席を押してください",
+    "추가 요금": "追加料金",
+    "A·F는 창가, C·D는 통로 쪽, B·E는 가운데 자리예요": "A・Fは窓側、C・Dは通路側、B・Eは真ん中の席です",
+    "줄 번호가 초록색인 줄에 나란히 앉을 수 있는 두 자리가 있어요": "列番号が緑色の列に、隣り合った2席があります",
+    "이 자리로 할게요": "この席にします",
+    "사람을 고르고 자리를 누른 뒤 '이 자리로 할게요'": "人を選んで席を押し、「この席にします」",
+    "바꿀 자리를 누르거나 '이 자리로 할게요'를 눌러 보세요": "変える席を押すか、「この席にします」を押してください",
+    "부치는 짐에 넣으면 안 되는 물건을 확인해 주세요": "預け荷物に入れてはいけない物を確認してください",
+    "항공사에 확인": "航空会社に確認",
+    "부치는 짐": "預け荷物",
+    "들고 타기": "機内持ち込み",
+    "보조배터리는 부치는 짐에 넣으면 안 되고, 들고 탈 때도 개수와 용량 제한이 있어요": "モバイルバッテリーは預け荷物に入れられず、持ち込みにも個数と容量の制限があります",
+    "위 내용을 확인했어요": "上の内容を確認しました",
+    "'다음'을 눌러 보세요": "「次へ」を押してください",
+    "물건 그림을 보고 '위 내용을 확인했어요'를 눌러 보세요": "物の絵を見て「上の内容を確認しました」を押してください",
+    "부치실 짐은 몇 개인가요?": "預ける荷物は何個ですか?",
+    "짐은 탑승권을 받은 뒤 짐 부치는 기계(셀프 백드랍)에서 부쳐요": "荷物は搭乗券を受け取った後、自動手荷物預け機で預けます",
+    "들고 타는 가방만 있으면 0개로 두세요": "機内持ち込みのかばんだけなら0個のままにしてください",
+    "비행기에 들고 타는 가방은 여기에 세지 않아요": "機内に持ち込むかばんはここに数えません",
+    "부칠 짐 개수를 맞추고 '다음'을 눌러 보세요": "預ける荷物の数を合わせて「次へ」を押してください",
+    "항공편": "便",
+    "부칠 짐": "預ける荷物",
+    "체크인 내용을 확인해 주세요": "チェックイン内容を確認してください",
+    "탑승권 받기": "搭乗券を受け取る",
+    "탑승권을 뽑고 있어요": "搭乗券を印刷しています",
+    "탑승권이 나왔어요": "搭乗券が出ました",
+    "뽑는 중": "印刷中",
+    "탑승권과 여권을 꼭 챙기세요": "搭乗券とパスポートを必ず持っていってください",
+    "이제 할 일": "次にすること",
+    "짐 부치러 가기": "荷物を預けに行く",
+    "출국장으로 가기": "出発口へ行く",
+    "탑승권을 뽑고 있어요. 잠시 기다려 주세요": "搭乗券を印刷しています。少しお待ちください",
+    "휴대폰의 모바일 탑승권을 읽는 곳에 대 주세요": "スマホのモバイル搭乗券を読み取り口にかざしてください",
+    "탑승권을 읽는 곳에 대 주세요": "搭乗券を読み取り口にかざしてください",
+    "탑승권을 읽고 있어요": "搭乗券を読み取っています",
+    "탑승권을 확인했어요": "搭乗券を確認しました",
+    "짐 부치는 기계": "自動手荷物預け機",
+    "아래 휴대폰 그림을 누르면 QR을 읽어요": "下のスマホの絵を押すとQRを読み取ります",
+    "아래 탑승권 그림을 누르면 바코드를 읽어요": "下の搭乗券の絵を押すとバーコードを読み取ります",
+    "탑승권 확인 끝! '다음'을 눌러 보세요": "搭乗券の確認完了!「次へ」を押してください",
+    "탑승권을 읽고 있어요. 잠시 기다려 주세요": "搭乗券を読み取っています。少しお待ちください",
+    "탑승권 그림을 눌러 읽는 곳에 대 보세요": "搭乗券の絵を押して読み取り口にかざしてみましょう",
+    "여권 사진면을 읽는 곳에 대 주세요": "パスポートの顔写真ページを読み取り口にかざしてください",
+    "도착": "到着地",
+    "이름과 가는 곳이 맞는지 보세요": "名前と行き先が合っているか見てください",
+    "아래 여권 그림을 눌러 보세요": "下のパスポートの絵を押してください",
+    "이름과 가는 곳을 보고 '다음'을 눌러 보세요": "名前と行き先を見て「次へ」を押してください",
+    "여권 그림을 눌러 읽는 곳에 대 보세요": "パスポートの絵を押して読み取り口にかざしてみましょう",
+    "짐에서 꺼내 들고 타세요": "荷物から出して機内に持ち込んでください",
+    "보조배터리·전자담배·라이터는 부치는 짐에 넣으면 안 돼요. 들고 타는 가방으로 옮겨요": "モバイルバッテリー・電子たばこ・ライターは預け荷物に入れられません。機内持ち込みのかばんに移します",
+    "꺼냈어요": "出しました",
+    "부치는 짐에 보조배터리·전자담배·라이터가 들어 있나요?": "預け荷物にモバイルバッテリー・電子たばこ・ライターは入っていますか?",
+    "가방 속 물건": "かばんの中身",
+    "있어요": "あります",
+    "꺼내서 들고 탈게요": "出して機内に持ち込みます",
+    "없어요": "ありません",
+    "짐에 넣지 않았어요": "荷物に入れていません",
+    "가방 속 물건을 보고 '있어요'나 '없어요'를 눌러 보세요": "かばんの中身を見て「あります」か「ありません」を押してください",
+    "짐 올리기": "荷物を載せる",
+    "여행 가방은 눕혀서 하나씩 올려요. 아래 가방 그림을 눌러 보세요": "スーツケースは寝かせて1個ずつ載せます。下のかばんの絵を押してください",
+    "재는 중": "計量中",
+    "무게를 재고 있어요": "重さを量っています",
+    "✓ 무게 통과": "✓ 重さOK",
+    "꺼낸 물건은 들고 타는 가방에 넣어요": "出した物は機内持ち込みのかばんに入れます",
+    "무게를 넘으면 추가 요금이 있어요. 이 기계에서는 낼 수 없어요": "重量を超えると追加料金がかかります。この機械では払えません",
+    "꺼낼 물건을 골라 주세요": "出す物を選んでください",
+    "짐을 하나만 벨트 위에 올려 주세요": "荷物を1個だけベルトに載せてください",
+    "무게가 괜찮아요": "重さは大丈夫です",
+    "짐이 너무 무거워요": "荷物が重すぎます",
+    "짐에서 물건을 꺼내 주세요": "荷物から物を出してください",
+    "카운터로 가기": "カウンターへ行く",
+    "짐 덜어 내기": "荷物を減らす",
+    "가방 그림을 눌러 벨트 위에 올려 보세요": "かばんの絵を押してベルトに載せてみましょう",
+    "무게를 재고 있어요. 잠시 기다려 주세요": "重さを量っています。少しお待ちください",
+    "무게가 넘었어요. '짐 덜어 내기'를 눌러 보세요": "重量オーバーです。「荷物を減らす」を押してください",
+    "꺼낼 물건을 눌러 무게를 줄여 보세요": "出す物を押して重さを減らしてみましょう",
+    "무게 통과! '다음'을 눌러 보세요": "重さOK!「次へ」を押してください",
+    "짐표 뒷면의 필름을 떼 주세요": "手荷物タグの裏のシールをはがしてください",
+    "짐표를 손잡이에 감아 붙여 주세요": "タグを持ち手に巻いて貼ってください",
+    "작은 바코드 스티커를 떼서 짐 옆면에 붙여 주세요": "小さいバーコードシールをはがして荷物の側面に貼ってください",
+    "짐표를 다 붙였어요": "タグを貼り終えました",
+    "필름 떼기": "シールをはがす",
+    "손잡이에 붙이기": "持ち手に貼る",
+    "작은 스티커 붙이기": "小さいシールを貼る",
+    "짐표가 나왔어요": "手荷物タグが出ました",
+    "✓ 바코드가 잘 보이게 붙였어요": "✓ バーコードが見えるように貼りました",
+    "다 붙였어요. '다음'을 눌러 보세요": "貼り終えました。「次へ」を押してください",
+    "짐을 보내고 있어요": "荷物を送っています",
+    "짐표가 잘 보이는지 확인하고 '보내기'를 눌러 주세요": "タグがよく見えるか確認して「送る」を押してください",
+    "보내는 중": "送っています",
+    "벨트가 움직여요. 잠시 기다려 주세요": "ベルトが動いています。少しお待ちください",
+    "보내면 짐을 다시 꺼낼 수 없어요": "送ると荷物は取り出せません",
+    "보내기": "送る",
+    "짐을 보내고 있어요. 잠시 기다려 주세요": "荷物を送っています。少しお待ちください",
+    "짐을 보냈어요": "荷物を送りました",
+    "확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "引換証は到着して荷物を受け取るまで捨てないでください",
+    "수하물 확인증": "手荷物引換証",
+    "짐 번호": "荷物番号",
+    "짐을 보낸 뒤 5분쯤 근처에서 기다려 주세요. 짐 검사에서 부를 수 있어요": "荷物を送ったら5分ほど近くで待ってください。荷物検査で呼ばれることがあります",
+    "다음 짐 부치기": "次の荷物を預ける",
+    "다 부쳤어요": "全部預けました",
+    "짐은 이미 보냈어요. 다시 꺼낼 수 없어요": "荷物はもう送りました。取り出せません",
+    "항공사 카운터로 가요": "航空会社のカウンターへ行きます",
+    "짐까지 다 부쳤어요": "荷物まで全部預けました",
+    "체크인을 마쳤어요": "チェックインが終わりました",
+    "무게가 넘는 짐은 카운터에서 추가 요금을 내고 부쳐요": "重量オーバーの荷物はカウンターで追加料金を払って預けます",
+    "짐 확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "手荷物引換証は到着して荷物を受け取るまで捨てないでください",
+    "이제 출국장으로 가요. 탑승권과 여권을 손에 들고 가요": "さあ出発口へ。搭乗券とパスポートを手に持って行きましょう",
+    "여권의 영문 이름과 같아야 해요": "パスポートの英字氏名と同じでなければなりません",
+    "공항 안내판에서 이 편명을 찾아요": "空港の案内板でこの便名を探します",
+    "비행기를 타러 가는 문 번호예요. 바뀔 수 있으니 안내판을 다시 봐요": "飛行機に乗る搭乗口の番号です。変わることがあるので、案内板をもう一度見ます",
+    "비행기가 움직이기 시작하는 시각이에요. 이때 가면 늦어요": "飛行機が動き出す時刻です。この時刻に行っては遅れます",
+    "숫자는 줄, 글자는 그 줄의 자리예요": "数字は列、文字はその列の席です",
+    "탑승구에서 이 번호를 부르면 줄을 서요": "搭乗口でこの番号が呼ばれたら並びます",
+    "탑승권 크게 보기": "搭乗券を大きく見る",
+    "탑승권을 읽어 보고 '닫기'를 눌러 보세요": "搭乗券を読んで「閉じる」を押してください",
+    "짐 부치기": "荷物預け",
+    "연습은 하늘길항공으로 해요. 하늘길항공을 찾아 눌러 보세요": "練習はハヌルギル航空で行います。ハヌルギル航空を探して押してください",
+    "연습에서는 여권으로 찾아 보세요": "練習ではパスポートで探してみましょう",
+    "여권을 넣은 분은 뺄 수 없어요": "パスポートを入れた方は外せません",
+    "정보가 틀리면 이 기계로는 고칠 수 없어요. 항공사 카운터에 가서 고쳐요": "情報が違う場合はこの機械では直せません。航空会社のカウンターで直します",
+    "연습에서는 건너뛰어요. 실제로는 회원 카드나 번호를 넣어요": "練習ではスキップします。実際は会員カードや番号を入れます",
+    "함께 가는 분이 고른 자리예요": "同行者が選んだ席です",
+    "이미 팔린 자리예요. 다른 빈자리를 골라 보세요": "もう売れた席です。ほかの空席を選んでください",
+    "비상구 자리는 비상시 승무원을 도울 수 있는 분만 앉을 수 있어서 카운터에서 정해요": "非常口座席は緊急時に乗務員を手伝える人しか座れないため、カウンターで決めます",
+    "앞쪽 추가 요금 자리는 이 기계에서 고를 수 없어요": "前方の追加料金の席はこの機械では選べません",
+    "물건을 보고 '위 내용을 확인했어요'를 먼저 눌러 주세요": "物を見て、先に「上の内容を確認しました」を押してください",
+    "무료보다 많아요. 추가 요금이 있는 짐은 짐 부치는 기계에서 낼 수 없어서 항공사 카운터로 가야 해요": "無料の数を超えています。追加料金のかかる荷物は自動手荷物預け機では払えないので、航空会社のカウンターへ行きます",
+    "무게가 넘는 짐은 항공사 카운터에서 부쳐요": "重量オーバーの荷物は航空会社のカウンターで預けます",
   },
 });
 addLang('zh-Hans', {
@@ -3703,6 +4343,23 @@ addLang('zh-Hans', {
     dCopies: (w, g) => `选了${g}份,而不是${w}份`,
     dDocYes: l => `${l}没有选“要”`,
     dDocNo: l => `${l}应该选“不要”`,
+    dCkPeople: (w, g) => `一起值机的应该是${w}人,您选了${g}人`,
+    dCkBags: (w, g) => `应托运${w}件行李,您托运了${g}件`,
+    ckPassportOf: n => `也请放入${n}的护照`,
+    ckFlightNo: n => `航班${n}`,
+    ckAllow: (n, kg) => `免费托运行李: 每人${n}件,${kg}kg以内`,
+    ckBagsOf: n => `${n}要托运的行李`,
+    ckBagCount: n => `${n}件`,
+    ckSeatOf: (n, seat, kind) => `${n}: ${seat}(${kind})`,
+    ckSeatAria: (seat, status) => `${seat}座位,${status}`,
+    ckGoGate: (gate, time) => `前往${gate}号登机口。${time}开始登机`,
+    ckGateClose: t => `登机口${t}关闭。登机口可能会变更,请务必查看机场显示屏`,
+    ckDuration: (h, m) => `${h}小时${m}分钟`,
+    bdBagOf: (n, i, t) => `${n}的行李(${i}/${t})`,
+    bdOver: kg => `超过${kg}kg了`,
+    bdTakeOut: (label, kg) => `取出${label}(−${kg}kg)`,
+    ckPassBigOf: name => `🔍 放大查看${name}的登机牌`,
+    ckBoardNote: n => `比出发时间早${n}分钟。在这之前要到登机口`,
   },
   tx: {
     "카페 주문": "咖啡店点单",
@@ -4435,7 +5092,7 @@ addLang('zh-Hans', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已经付过款了。请通过闸机",
     "카드를 단말기에 대기": "在读卡器上刷卡",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店、汉堡店和餐厅点餐、医院挂号·缴费·打印证明、机场巴士车票、地铁交通卡、火车票和居民登录誊本打印等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真实画面相似的界面,提前练习咖啡店、汉堡店和餐厅点餐、医院挂号·缴费·打印证明、机场巴士车票、机场值机和行李托运、地铁交通卡、火车票和居民登录誊本打印等韩国自助机。支持韩语、英语、日语和中文,无需注册,不会真的付款。",
     // 기차표
     "기차표": "火车票",
     "기차역에서 승차권 사기": "在火车站买车票",
@@ -4591,7 +5248,7 @@ addLang('zh-Hans', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "请点“开始”",
     "키오스크, 미리 눌러 보면 쉬워요": "自助机,提前按一按就不难",
-    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真实画面相似的界面,练习咖啡店、餐厅、医院、机场巴士、地铁、火车票和证明发放的自助机。",
+    "카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真实画面相似的界面,练习咖啡店、餐厅、医院、机场巴士、机场值机、地铁、火车票和证明发放的自助机。",
     "시작하기": "开始",
     "🎯 미션 모드로 도전하기": "🎯 挑战任务模式",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免费 · 无需注册 · 不会真的付款",
@@ -4722,6 +5379,256 @@ addLang('zh-Hans', {
     "민원 발급": "证明发放",
     "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家庭关系证明只能在政府机关里的机器打印。这台机器在车站,所以不能打印",
     "연습에서는 주민등록 서류만 뗄 수 있어요": "练习中只能打印居民登录文件",
+    "공항 체크인": "机场值机",
+    "탑승권 받고 짐 부치기": "领取登机牌并托运行李",
+    "혼자 체크인하고 창가 자리에 앉아 짐 1개 부치기": "独自值机,选靠窗座位,托运1件行李",
+    "짐 없이 통로 자리 탑승권만 받기": "不托运行李,只领取靠过道座位的登机牌",
+    "김바다 님과 함께 체크인하고 나란히 앉아 짐 2개 부치기": "和金巴达一起值机,坐相邻座位,托运2件行李",
+    "23kg이 넘는 짐에서 물건을 덜어 내고 부치기": "从超过23kg的行李中取出物品后再托运",
+    "짐에 든 보조배터리를 꺼내 들고 타고, 짐 1개 부치기": "把行李里的充电宝拿出来随身带,托运1件行李",
+    "휴대폰으로 체크인했어요. 짐 1개만 부치기": "已经用手机值机了。只托运1件行李",
+    "하늘길항공": "天路航空",
+    "바람항공": "清风航空",
+    "별빛항공": "星光航空",
+    "파도항공": "浪花航空",
+    "노을항공": "晚霞航空",
+    "구름항공": "云朵航空",
+    "체크인": "值机",
+    "탑승권을 받고 짐을 부쳐요": "领取登机牌,托运行李",
+    "짐만 부치기": "只托运行李",
+    "휴대폰으로 체크인을 이미 하셨으면": "已经用手机值机的话",
+    "여권": "护照",
+    "여권 사진면을 넣으면 예약을 찾아요": "放入护照照片页即可找到预订",
+    "예약번호": "预订号",
+    "영문과 숫자 6자리": "6位字母和数字",
+    "QR·바코드": "二维码·条形码",
+    "휴대폰이나 종이 항공권의 QR": "手机或纸质机票上的二维码",
+    "항공권 번호": "机票号码",
+    "숫자 13자리": "13位数字",
+    "남": "男",
+    "여": "女",
+    "인천": "仁川",
+    "제1터미널": "第一航站楼",
+    "도쿄 나리타": "东京成田",
+    "일반석": "经济舱",
+    "기념품 상자": "纪念品盒",
+    "책 묶음": "一捆书",
+    "신발": "鞋子",
+    "옷": "衣服",
+    "화장품": "化妆品",
+    "선물": "礼物",
+    "보조배터리": "充电宝",
+    "전자담배": "电子烟",
+    "라이터(1개)": "打火机(1个)",
+    "100ml 넘는 화장품·음료": "超过100ml的化妆品、饮料",
+    "칼·가위": "刀、剪刀",
+    "스프레이": "喷雾罐",
+    "통로": "靠过道",
+    "가운데": "中间",
+    "자리": "座位",
+    "짐 무게를 23kg 아래로 덜어 내지 않으셨어요": "您没有把行李减到23kg以下",
+    "짐에서 보조배터리를 꺼내지 않으셨어요": "您没有从行李中取出充电宝",
+    "무게": "重量",
+    "모바일 탑승권": "电子登机牌",
+    "탑승권": "登机牌",
+    "탑승권 읽는 곳": "登机牌读取处",
+    "여권 읽는 곳": "护照读取处",
+    "탑승권 대기": "放上登机牌",
+    "여권 대기": "放上护照",
+    "짐 부치는 기계(셀프 백드랍)로 가서 짐을 부쳐요": "到自助行李托运机托运行李",
+    "항공사 카운터에 가서 짐을 부쳐요": "到航空公司柜台托运行李",
+    "출국장에서 탑승권과 여권을 보여 주고 보안 검색을 받아요": "在出境口出示登机牌和护照,接受安检",
+    "출국 심사를 받아요": "办理出境检查",
+    "편명": "航班",
+    "탑승 시각": "登机时间",
+    "탑승구": "登机口",
+    "탑승 그룹": "登机组别",
+    "여권을 넣어 주세요": "请放入护照",
+    "여권을 읽고 있어요": "正在读取护照",
+    "여권을 끝까지 넣어 주세요": "请把护照放到底",
+    "여권을 확인했어요": "护照已确认",
+    "사진이 있는 면을 아래로 펼쳐서 넣어요. 아래 여권 그림을 눌러 보세요": "打开护照,照片页朝下放入。请点下方的护照图片",
+    "읽는 중": "读取中",
+    "여권을 빼지 말고 잠시 기다려 주세요": "请不要取出护照,稍等一下",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 끝까지 밀어 넣어 보세요": "护照没有放到底。请再点一次护照图片,把它推到底",
+    "여권 넣는 곳": "护照放置处",
+    "여권 넣기": "放入护照",
+    "연습용이에요. 진짜 여권 정보는 읽지 않아요.": "这是练习用的,不会读取真实护照信息。",
+    "여권을 읽고 있어요. 잠시 기다려 주세요": "正在读取护照,请稍等",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 보세요": "护照没有放到底。请再点一次护照图片",
+    "여권 확인 끝! '다음'을 눌러 보세요": "护照确认完毕!请点“下一步”",
+    "여권 그림을 눌러 여권을 넣어 보세요": "点护照图片放入护照",
+    "셀프 체크인": "自助值机",
+    "이용하실 항공사를 골라 주세요": "请选择您乘坐的航空公司",
+    "국제선은 출발 1시간 전까지 체크인할 수 있어요": "国际航班可在起飞前1小时之前值机",
+    "연습용 화면이에요. 실제 항공권은 없어요.": "这是练习画面,没有真实机票。",
+    "하늘길항공을 찾아 눌러 보세요": "请找到并点“天路航空”",
+    "예약을 어떻게 찾을까요?": "要怎么查找预订?",
+    "여권으로 찾는 게 가장 쉬워요": "用护照查找最简单",
+    "여권으로 예약을 찾아 보세요": "请用护照查找预订",
+    "오늘 함께 체크인할 분을 골라 주세요": "请选择今天一起值机的人",
+    "여권을 넣은 분": "已放入护照",
+    "같은 예약에 있는 분은 함께 체크인할 수 있어요. 함께 가는 분의 여권도 넣어야 해요": "同一预订中的人可以一起值机。同行者的护照也要放入",
+    "함께 체크인할 분을 고르고 '다음'을 눌러 보세요": "选好一起值机的人后点“下一步”",
+    "승객 정보가 맞는지 확인해 주세요": "请确认乘客信息是否正确",
+    "영문 이름": "英文姓名",
+    "성별": "性别",
+    "국적": "国籍",
+    "대한민국": "大韩民国",
+    "여권 만료일": "护照有效期至",
+    "이름 철자가 여권과 같은지 꼭 보세요. 항공권과 여권의 이름이 다르면 비행기를 탈 수 없어요": "请务必确认姓名拼写与护照一致。机票和护照上的姓名不同就不能登机",
+    "틀려요": "不对",
+    "맞아요": "正确",
+    "내용이 맞으면 '맞아요'를 눌러 보세요": "如果正确,请点“正确”",
+    "항공편을 확인해 주세요": "请确认航班",
+    "출발": "出发",
+    "무료로 부치는 짐": "免费托运行李",
+    "체크인 마감": "值机截止",
+    "도착 시각은 도착하는 곳의 시각이에요": "到达时间是目的地当地时间",
+    "가는 곳과 시각을 보고 '확인'을 눌러 보세요": "看好目的地和时间后点“确认”",
+    "마일리지를 쌓을 회원 번호가 있나요?": "有累积里程的会员号码吗?",
+    "없거나 모르면 건너뛰어도 비행기는 탈 수 있어요": "没有或不知道的话,跳过也能登机",
+    "회원 번호 넣기": "输入会员号码",
+    "회원 카드나 번호가 있어요": "我有会员卡或号码",
+    "회원 번호가 없거나 나중에 할게요": "没有会员号码,或以后再说",
+    "함께 가는 분 자리": "同行者座位",
+    "비상구 자리": "紧急出口座位",
+    "추가 요금 자리": "需加价的座位",
+    "▲ 앞쪽": "▲ 前方",
+    "비상구": "紧急出口",
+    "— 날개 —": "— 机翼 —",
+    "▼ 뒤쪽 · 화장실": "▼ 后方·洗手间",
+    "자리를 확인해 주세요": "请确认座位",
+    "승객": "乘客",
+    "바꾸려면 빈자리를 누르세요": "要换座位请点空座位",
+    "추가 요금": "加价",
+    "A·F는 창가, C·D는 통로 쪽, B·E는 가운데 자리예요": "A、F靠窗,C、D靠过道,B、E是中间座位",
+    "줄 번호가 초록색인 줄에 나란히 앉을 수 있는 두 자리가 있어요": "排号为绿色的排有两个相邻的空座位",
+    "이 자리로 할게요": "就选这个座位",
+    "사람을 고르고 자리를 누른 뒤 '이 자리로 할게요'": "选人、点座位,再点“就选这个座位”",
+    "바꿀 자리를 누르거나 '이 자리로 할게요'를 눌러 보세요": "点要换的座位,或点“就选这个座位”",
+    "부치는 짐에 넣으면 안 되는 물건을 확인해 주세요": "请确认不能放进托运行李的物品",
+    "항공사에 확인": "向航空公司确认",
+    "부치는 짐": "托运行李",
+    "들고 타기": "随身携带",
+    "보조배터리는 부치는 짐에 넣으면 안 되고, 들고 탈 때도 개수와 용량 제한이 있어요": "充电宝不能放进托运行李,随身携带也有数量和容量限制",
+    "위 내용을 확인했어요": "我已确认以上内容",
+    "'다음'을 눌러 보세요": "请点“下一步”",
+    "물건 그림을 보고 '위 내용을 확인했어요'를 눌러 보세요": "看完物品图片后点“我已确认以上内容”",
+    "부치실 짐은 몇 개인가요?": "要托运几件行李?",
+    "짐은 탑승권을 받은 뒤 짐 부치는 기계(셀프 백드랍)에서 부쳐요": "领取登机牌后,在自助行李托运机托运行李",
+    "들고 타는 가방만 있으면 0개로 두세요": "只有随身行李的话,保持0件即可",
+    "비행기에 들고 타는 가방은 여기에 세지 않아요": "随身带上飞机的包不算在这里",
+    "부칠 짐 개수를 맞추고 '다음'을 눌러 보세요": "设好托运行李件数后点“下一步”",
+    "항공편": "航班",
+    "부칠 짐": "托运行李",
+    "체크인 내용을 확인해 주세요": "请确认值机信息",
+    "탑승권 받기": "领取登机牌",
+    "탑승권을 뽑고 있어요": "正在打印登机牌",
+    "탑승권이 나왔어요": "登机牌打印好了",
+    "뽑는 중": "打印中",
+    "탑승권과 여권을 꼭 챙기세요": "请务必带好登机牌和护照",
+    "이제 할 일": "接下来要做的事",
+    "짐 부치러 가기": "去托运行李",
+    "출국장으로 가기": "前往出境口",
+    "탑승권을 뽑고 있어요. 잠시 기다려 주세요": "正在打印登机牌,请稍等",
+    "휴대폰의 모바일 탑승권을 읽는 곳에 대 주세요": "请把手机上的电子登机牌对准读取处",
+    "탑승권을 읽는 곳에 대 주세요": "请把登机牌对准读取处",
+    "탑승권을 읽고 있어요": "正在读取登机牌",
+    "탑승권을 확인했어요": "登机牌已确认",
+    "짐 부치는 기계": "自助行李托运机",
+    "아래 휴대폰 그림을 누르면 QR을 읽어요": "点下方的手机图片就会读取二维码",
+    "아래 탑승권 그림을 누르면 바코드를 읽어요": "点下方的登机牌图片就会读取条形码",
+    "탑승권 확인 끝! '다음'을 눌러 보세요": "登机牌确认完毕!请点“下一步”",
+    "탑승권을 읽고 있어요. 잠시 기다려 주세요": "正在读取登机牌,请稍等",
+    "탑승권 그림을 눌러 읽는 곳에 대 보세요": "点登机牌图片,把它对准读取处",
+    "여권 사진면을 읽는 곳에 대 주세요": "请把护照照片页对准读取处",
+    "도착": "目的地",
+    "이름과 가는 곳이 맞는지 보세요": "请确认姓名和目的地是否正确",
+    "아래 여권 그림을 눌러 보세요": "请点下方的护照图片",
+    "이름과 가는 곳을 보고 '다음'을 눌러 보세요": "看好姓名和目的地后点“下一步”",
+    "여권 그림을 눌러 읽는 곳에 대 보세요": "点护照图片,把它对准读取处",
+    "짐에서 꺼내 들고 타세요": "请从行李中取出,随身携带",
+    "보조배터리·전자담배·라이터는 부치는 짐에 넣으면 안 돼요. 들고 타는 가방으로 옮겨요": "充电宝、电子烟、打火机不能放进托运行李。请移到随身包里",
+    "꺼냈어요": "已取出",
+    "부치는 짐에 보조배터리·전자담배·라이터가 들어 있나요?": "托运行李里有充电宝、电子烟、打火机吗?",
+    "가방 속 물건": "包里的东西",
+    "있어요": "有",
+    "꺼내서 들고 탈게요": "我会拿出来随身携带",
+    "없어요": "没有",
+    "짐에 넣지 않았어요": "没放进行李",
+    "가방 속 물건을 보고 '있어요'나 '없어요'를 눌러 보세요": "看包里的东西,点“有”或“没有”",
+    "짐 올리기": "放上行李",
+    "여행 가방은 눕혀서 하나씩 올려요. 아래 가방 그림을 눌러 보세요": "行李箱要平放,一次放一件。请点下方的行李图片",
+    "재는 중": "称重中",
+    "무게를 재고 있어요": "正在称重",
+    "✓ 무게 통과": "✓ 重量合格",
+    "꺼낸 물건은 들고 타는 가방에 넣어요": "取出的物品放进随身包里",
+    "무게를 넘으면 추가 요금이 있어요. 이 기계에서는 낼 수 없어요": "超重要另付费用,这台机器不能付款",
+    "꺼낼 물건을 골라 주세요": "请选择要取出的物品",
+    "짐을 하나만 벨트 위에 올려 주세요": "请只把一件行李放上传送带",
+    "무게가 괜찮아요": "重量没问题",
+    "짐이 너무 무거워요": "行李太重了",
+    "짐에서 물건을 꺼내 주세요": "请从行李中取出物品",
+    "카운터로 가기": "去柜台",
+    "짐 덜어 내기": "减轻行李",
+    "가방 그림을 눌러 벨트 위에 올려 보세요": "点行李图片,把它放上传送带",
+    "무게를 재고 있어요. 잠시 기다려 주세요": "正在称重,请稍等",
+    "무게가 넘었어요. '짐 덜어 내기'를 눌러 보세요": "超重了。请点“减轻行李”",
+    "꺼낼 물건을 눌러 무게를 줄여 보세요": "点要取出的物品来减轻重量",
+    "무게 통과! '다음'을 눌러 보세요": "重量合格!请点“下一步”",
+    "짐표 뒷면의 필름을 떼 주세요": "请撕下行李标签背面的贴纸",
+    "짐표를 손잡이에 감아 붙여 주세요": "把行李标签绕在提手上贴好",
+    "작은 바코드 스티커를 떼서 짐 옆면에 붙여 주세요": "撕下小条形码贴纸,贴在行李侧面",
+    "짐표를 다 붙였어요": "行李标签贴好了",
+    "필름 떼기": "撕下贴纸",
+    "손잡이에 붙이기": "贴在提手上",
+    "작은 스티커 붙이기": "贴小贴纸",
+    "짐표가 나왔어요": "行李标签打印好了",
+    "✓ 바코드가 잘 보이게 붙였어요": "✓ 条形码贴在了显眼处",
+    "다 붙였어요. '다음'을 눌러 보세요": "贴好了。请点“下一步”",
+    "짐을 보내고 있어요": "正在送出行李",
+    "짐표가 잘 보이는지 확인하고 '보내기'를 눌러 주세요": "确认行李标签清晰可见后点“送出”",
+    "보내는 중": "送出中",
+    "벨트가 움직여요. 잠시 기다려 주세요": "传送带在移动,请稍等",
+    "보내면 짐을 다시 꺼낼 수 없어요": "送出后不能再取回行李",
+    "보내기": "送出",
+    "짐을 보내고 있어요. 잠시 기다려 주세요": "正在送出行李,请稍等",
+    "짐을 보냈어요": "行李已送出",
+    "확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "凭条要保留到抵达后取回行李为止",
+    "수하물 확인증": "行李凭条",
+    "짐 번호": "行李编号",
+    "짐을 보낸 뒤 5분쯤 근처에서 기다려 주세요. 짐 검사에서 부를 수 있어요": "送出行李后请在附近等约5分钟,行李检查时可能会叫您",
+    "다음 짐 부치기": "托运下一件行李",
+    "다 부쳤어요": "都托运好了",
+    "짐은 이미 보냈어요. 다시 꺼낼 수 없어요": "行李已经送出,不能再取回",
+    "항공사 카운터로 가요": "前往航空公司柜台",
+    "짐까지 다 부쳤어요": "行李也都托运好了",
+    "체크인을 마쳤어요": "值机完成了",
+    "무게가 넘는 짐은 카운터에서 추가 요금을 내고 부쳐요": "超重行李要在柜台付额外费用后托运",
+    "짐 확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "行李凭条要保留到抵达后取回行李为止",
+    "이제 출국장으로 가요. 탑승권과 여권을 손에 들고 가요": "现在去出境口,手里拿好登机牌和护照",
+    "여권의 영문 이름과 같아야 해요": "必须和护照上的英文姓名一致",
+    "공항 안내판에서 이 편명을 찾아요": "在机场显示屏上找这个航班",
+    "비행기를 타러 가는 문 번호예요. 바뀔 수 있으니 안내판을 다시 봐요": "登机口的编号。可能会变更,请再看一下显示屏",
+    "비행기가 움직이기 시작하는 시각이에요. 이때 가면 늦어요": "飞机开始移动的时间,这时才到就晚了",
+    "숫자는 줄, 글자는 그 줄의 자리예요": "数字是排,字母是那一排的座位",
+    "탑승구에서 이 번호를 부르면 줄을 서요": "登机口叫到这个号码时去排队",
+    "탑승권 크게 보기": "放大查看登机牌",
+    "탑승권을 읽어 보고 '닫기'를 눌러 보세요": "看完登机牌后点“关闭”",
+    "짐 부치기": "托运行李",
+    "연습은 하늘길항공으로 해요. 하늘길항공을 찾아 눌러 보세요": "练习使用天路航空。请找到并点天路航空",
+    "연습에서는 여권으로 찾아 보세요": "练习中请用护照查找",
+    "여권을 넣은 분은 뺄 수 없어요": "已放入护照的人不能取消",
+    "정보가 틀리면 이 기계로는 고칠 수 없어요. 항공사 카운터에 가서 고쳐요": "信息有误的话,这台机器不能修改,请到航空公司柜台修改",
+    "연습에서는 건너뛰어요. 실제로는 회원 카드나 번호를 넣어요": "练习中跳过。实际上要输入会员卡或号码",
+    "함께 가는 분이 고른 자리예요": "这是同行者选的座位",
+    "이미 팔린 자리예요. 다른 빈자리를 골라 보세요": "这个座位已售出,请选别的空座位",
+    "비상구 자리는 비상시 승무원을 도울 수 있는 분만 앉을 수 있어서 카운터에서 정해요": "紧急出口座位只能由紧急时能协助机组人员的人坐,所以在柜台安排",
+    "앞쪽 추가 요금 자리는 이 기계에서 고를 수 없어요": "前方需加价的座位不能在这台机器上选",
+    "물건을 보고 '위 내용을 확인했어요'를 먼저 눌러 주세요": "请先看物品,再点“我已确认以上内容”",
+    "무료보다 많아요. 추가 요금이 있는 짐은 짐 부치는 기계에서 낼 수 없어서 항공사 카운터로 가야 해요": "超过免费件数了。需付费的行李不能在自助托运机付款,要去航空公司柜台",
+    "무게가 넘는 짐은 항공사 카운터에서 부쳐요": "超重行李要在航空公司柜台托运",
   },
 });
 addLang('zh-Hant', {
@@ -4861,6 +5768,23 @@ addLang('zh-Hant', {
     dCopies: (w, g) => `選了${g}份,而不是${w}份`,
     dDocYes: l => `${l}沒有選「要」`,
     dDocNo: l => `${l}應該選「不要」`,
+    dCkPeople: (w, g) => `一起報到的應該是${w}人,您選了${g}人`,
+    dCkBags: (w, g) => `應託運${w}件行李,您託運了${g}件`,
+    ckPassportOf: n => `也請放入${n}的護照`,
+    ckFlightNo: n => `航班${n}`,
+    ckAllow: (n, kg) => `免費託運行李: 每人${n}件,${kg}kg以內`,
+    ckBagsOf: n => `${n}要託運的行李`,
+    ckBagCount: n => `${n}件`,
+    ckSeatOf: (n, seat, kind) => `${n}: ${seat}(${kind})`,
+    ckSeatAria: (seat, status) => `${seat}座位,${status}`,
+    ckGoGate: (gate, time) => `前往${gate}號登機門。${time}開始登機`,
+    ckGateClose: t => `登機門${t}關閉。登機門可能會變更,請務必查看機場顯示屏`,
+    ckDuration: (h, m) => `${h}小時${m}分鐘`,
+    bdBagOf: (n, i, t) => `${n}的行李(${i}/${t})`,
+    bdOver: kg => `超過${kg}kg了`,
+    bdTakeOut: (label, kg) => `取出${label}(−${kg}kg)`,
+    ckPassBigOf: name => `🔍 放大查看${name}的登機證`,
+    ckBoardNote: n => `比出發時間早${n}分鐘。在這之前要到登機門`,
   },
   tx: {
     "카페 주문": "咖啡店點餐",
@@ -5593,7 +6517,7 @@ addLang('zh-Hant', {
     "결제는 이미 끝났어요. 개찰구를 지나가 보세요": "已經付過款了。請通過閘門",
     "카드를 단말기에 대기": "在感應器上刷卡",
     // 검색 설명
-    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店、漢堡店和餐廳點餐、醫院掛號·繳費·列印證明、機場巴士車票、地鐵交通卡、火車票和居民登錄謄本列印等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
+    "카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.": "用和真實畫面相似的介面,事先練習咖啡店、漢堡店和餐廳點餐、醫院掛號·繳費·列印證明、機場巴士車票、機場報到和託運行李、地鐵交通卡、火車票和居民登錄謄本列印等韓國自助機。支援韓文、英文、日文和中文,不需要註冊,也不會真的付款。",
     // 기차표
     "기차표": "火車票",
     "기차역에서 승차권 사기": "在火車站買車票",
@@ -5749,7 +6673,7 @@ addLang('zh-Hant', {
     // 시작 화면
     "'시작하기'를 눌러 보세요": "請點「開始」",
     "키오스크, 미리 눌러 보면 쉬워요": "自助機,事先按按看就不難",
-    "카페·식당·병원·공항버스·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真實畫面相似的介面,練習咖啡店、餐廳、醫院、機場巴士、地鐵、火車票和證明發放的自助機。",
+    "카페·식당·병원·공항버스·공항 체크인·지하철·기차표·민원 발급 키오스크를 실제와 비슷한 화면으로 연습해요.": "用和真實畫面相似的介面,練習咖啡店、餐廳、醫院、機場巴士、機場報到、地鐵、火車票和證明發放的自助機。",
     "시작하기": "開始",
     "🎯 미션 모드로 도전하기": "🎯 挑戰任務模式",
     "무료 · 회원가입 없음 · 실제로 결제되지 않아요": "免費 · 不用註冊 · 不會真的付款",
@@ -5880,6 +6804,256 @@ addLang('zh-Hant', {
     "민원 발급": "證明發放",
     "가족관계증명서는 관공서 안에 있는 기계에서만 뗄 수 있어요. 이 기계는 역에 있어서 뗄 수 없어요": "家庭關係證明只能在公家機關裡的機器列印。這台機器在車站,所以不能列印",
     "연습에서는 주민등록 서류만 뗄 수 있어요": "練習中只能列印居民登錄文件",
+    "공항 체크인": "機場報到",
+    "탑승권 받고 짐 부치기": "領取登機證並託運行李",
+    "혼자 체크인하고 창가 자리에 앉아 짐 1개 부치기": "獨自報到,選靠窗座位,託運1件行李",
+    "짐 없이 통로 자리 탑승권만 받기": "不託運行李,只領取靠走道座位的登機證",
+    "김바다 님과 함께 체크인하고 나란히 앉아 짐 2개 부치기": "和金巴達一起報到,坐相鄰座位,託運2件行李",
+    "23kg이 넘는 짐에서 물건을 덜어 내고 부치기": "從超過23kg的行李中取出物品後再託運",
+    "짐에 든 보조배터리를 꺼내 들고 타고, 짐 1개 부치기": "把行李裡的行動電源拿出來隨身帶,託運1件行李",
+    "휴대폰으로 체크인했어요. 짐 1개만 부치기": "已經用手機報到了。只託運1件行李",
+    "하늘길항공": "天路航空",
+    "바람항공": "清風航空",
+    "별빛항공": "星光航空",
+    "파도항공": "浪花航空",
+    "노을항공": "晚霞航空",
+    "구름항공": "雲朵航空",
+    "체크인": "報到",
+    "탑승권을 받고 짐을 부쳐요": "領取登機證,託運行李",
+    "짐만 부치기": "只託運行李",
+    "휴대폰으로 체크인을 이미 하셨으면": "已經用手機報到的話",
+    "여권": "護照",
+    "여권 사진면을 넣으면 예약을 찾아요": "放入護照照片頁即可找到訂位",
+    "예약번호": "訂位代號",
+    "영문과 숫자 6자리": "6位英文字母和數字",
+    "QR·바코드": "QR碼·條碼",
+    "휴대폰이나 종이 항공권의 QR": "手機或紙本機票上的QR碼",
+    "항공권 번호": "機票號碼",
+    "숫자 13자리": "13位數字",
+    "남": "男",
+    "여": "女",
+    "인천": "仁川",
+    "제1터미널": "第一航廈",
+    "도쿄 나리타": "東京成田",
+    "일반석": "經濟艙",
+    "기념품 상자": "紀念品盒",
+    "책 묶음": "一捆書",
+    "신발": "鞋子",
+    "옷": "衣服",
+    "화장품": "化妝品",
+    "선물": "禮物",
+    "보조배터리": "行動電源",
+    "전자담배": "電子菸",
+    "라이터(1개)": "打火機(1個)",
+    "100ml 넘는 화장품·음료": "超過100ml的化妝品、飲料",
+    "칼·가위": "刀、剪刀",
+    "스프레이": "噴霧罐",
+    "통로": "靠走道",
+    "가운데": "中間",
+    "자리": "座位",
+    "짐 무게를 23kg 아래로 덜어 내지 않으셨어요": "您沒有把行李減到23kg以下",
+    "짐에서 보조배터리를 꺼내지 않으셨어요": "您沒有從行李中取出行動電源",
+    "무게": "重量",
+    "모바일 탑승권": "行動登機證",
+    "탑승권": "登機證",
+    "탑승권 읽는 곳": "登機證讀取處",
+    "여권 읽는 곳": "護照讀取處",
+    "탑승권 대기": "放上登機證",
+    "여권 대기": "放上護照",
+    "짐 부치는 기계(셀프 백드랍)로 가서 짐을 부쳐요": "到自助行李託運機託運行李",
+    "항공사 카운터에 가서 짐을 부쳐요": "到航空公司櫃檯託運行李",
+    "출국장에서 탑승권과 여권을 보여 주고 보안 검색을 받아요": "在出境口出示登機證和護照,接受安全檢查",
+    "출국 심사를 받아요": "辦理出境查驗",
+    "편명": "航班",
+    "탑승 시각": "登機時間",
+    "탑승구": "登機門",
+    "탑승 그룹": "登機組別",
+    "여권을 넣어 주세요": "請放入護照",
+    "여권을 읽고 있어요": "正在讀取護照",
+    "여권을 끝까지 넣어 주세요": "請把護照放到底",
+    "여권을 확인했어요": "護照已確認",
+    "사진이 있는 면을 아래로 펼쳐서 넣어요. 아래 여권 그림을 눌러 보세요": "打開護照,照片頁朝下放入。請點下方的護照圖片",
+    "읽는 중": "讀取中",
+    "여권을 빼지 말고 잠시 기다려 주세요": "請不要取出護照,稍等一下",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 끝까지 밀어 넣어 보세요": "護照沒有放到底。請再點一次護照圖片,把它推到底",
+    "여권 넣는 곳": "護照放置處",
+    "여권 넣기": "放入護照",
+    "연습용이에요. 진짜 여권 정보는 읽지 않아요.": "這是練習用的,不會讀取真實護照資料。",
+    "여권을 읽고 있어요. 잠시 기다려 주세요": "正在讀取護照,請稍等",
+    "여권이 덜 들어갔어요. 여권 그림을 다시 눌러 보세요": "護照沒有放到底。請再點一次護照圖片",
+    "여권 확인 끝! '다음'을 눌러 보세요": "護照確認完畢!請點「下一步」",
+    "여권 그림을 눌러 여권을 넣어 보세요": "點護照圖片放入護照",
+    "셀프 체크인": "自助報到",
+    "이용하실 항공사를 골라 주세요": "請選擇您搭乘的航空公司",
+    "국제선은 출발 1시간 전까지 체크인할 수 있어요": "國際航班可在起飛前1小時之前報到",
+    "연습용 화면이에요. 실제 항공권은 없어요.": "這是練習畫面,沒有真實機票。",
+    "하늘길항공을 찾아 눌러 보세요": "請找到並點「天路航空」",
+    "예약을 어떻게 찾을까요?": "要怎麼查詢訂位?",
+    "여권으로 찾는 게 가장 쉬워요": "用護照查詢最簡單",
+    "여권으로 예약을 찾아 보세요": "請用護照查詢訂位",
+    "오늘 함께 체크인할 분을 골라 주세요": "請選擇今天一起報到的人",
+    "여권을 넣은 분": "已放入護照",
+    "같은 예약에 있는 분은 함께 체크인할 수 있어요. 함께 가는 분의 여권도 넣어야 해요": "同一訂位中的人可以一起報到。同行者的護照也要放入",
+    "함께 체크인할 분을 고르고 '다음'을 눌러 보세요": "選好一起報到的人後點「下一步」",
+    "승객 정보가 맞는지 확인해 주세요": "請確認旅客資料是否正確",
+    "영문 이름": "英文姓名",
+    "성별": "性別",
+    "국적": "國籍",
+    "대한민국": "大韓民國",
+    "여권 만료일": "護照效期",
+    "이름 철자가 여권과 같은지 꼭 보세요. 항공권과 여권의 이름이 다르면 비행기를 탈 수 없어요": "請務必確認姓名拼寫與護照一致。機票和護照上的姓名不同就不能登機",
+    "틀려요": "不對",
+    "맞아요": "正確",
+    "내용이 맞으면 '맞아요'를 눌러 보세요": "如果正確,請點「正確」",
+    "항공편을 확인해 주세요": "請確認航班",
+    "출발": "出發",
+    "무료로 부치는 짐": "免費託運行李",
+    "체크인 마감": "報到截止",
+    "도착 시각은 도착하는 곳의 시각이에요": "到達時間是目的地當地時間",
+    "가는 곳과 시각을 보고 '확인'을 눌러 보세요": "看好目的地和時間後點「確認」",
+    "마일리지를 쌓을 회원 번호가 있나요?": "有累積里程的會員號碼嗎?",
+    "없거나 모르면 건너뛰어도 비행기는 탈 수 있어요": "沒有或不知道的話,略過也能登機",
+    "회원 번호 넣기": "輸入會員號碼",
+    "회원 카드나 번호가 있어요": "我有會員卡或號碼",
+    "회원 번호가 없거나 나중에 할게요": "沒有會員號碼,或之後再說",
+    "함께 가는 분 자리": "同行者座位",
+    "비상구 자리": "緊急出口座位",
+    "추가 요금 자리": "需加價的座位",
+    "▲ 앞쪽": "▲ 前方",
+    "비상구": "緊急出口",
+    "— 날개 —": "— 機翼 —",
+    "▼ 뒤쪽 · 화장실": "▼ 後方·洗手間",
+    "자리를 확인해 주세요": "請確認座位",
+    "승객": "旅客",
+    "바꾸려면 빈자리를 누르세요": "要換座位請點空位",
+    "추가 요금": "加價",
+    "A·F는 창가, C·D는 통로 쪽, B·E는 가운데 자리예요": "A、F靠窗,C、D靠走道,B、E是中間座位",
+    "줄 번호가 초록색인 줄에 나란히 앉을 수 있는 두 자리가 있어요": "排號為綠色的排有兩個相鄰的空位",
+    "이 자리로 할게요": "就選這個座位",
+    "사람을 고르고 자리를 누른 뒤 '이 자리로 할게요'": "選人、點座位,再點「就選這個座位」",
+    "바꿀 자리를 누르거나 '이 자리로 할게요'를 눌러 보세요": "點要換的座位,或點「就選這個座位」",
+    "부치는 짐에 넣으면 안 되는 물건을 확인해 주세요": "請確認不能放進託運行李的物品",
+    "항공사에 확인": "向航空公司確認",
+    "부치는 짐": "託運行李",
+    "들고 타기": "隨身攜帶",
+    "보조배터리는 부치는 짐에 넣으면 안 되고, 들고 탈 때도 개수와 용량 제한이 있어요": "行動電源不能放進託運行李,隨身攜帶也有數量和容量限制",
+    "위 내용을 확인했어요": "我已確認以上內容",
+    "'다음'을 눌러 보세요": "請點「下一步」",
+    "물건 그림을 보고 '위 내용을 확인했어요'를 눌러 보세요": "看完物品圖片後點「我已確認以上內容」",
+    "부치실 짐은 몇 개인가요?": "要託運幾件行李?",
+    "짐은 탑승권을 받은 뒤 짐 부치는 기계(셀프 백드랍)에서 부쳐요": "領取登機證後,在自助行李託運機託運行李",
+    "들고 타는 가방만 있으면 0개로 두세요": "只有隨身行李的話,保持0件即可",
+    "비행기에 들고 타는 가방은 여기에 세지 않아요": "隨身帶上飛機的包不算在這裡",
+    "부칠 짐 개수를 맞추고 '다음'을 눌러 보세요": "設好託運行李件數後點「下一步」",
+    "항공편": "航班",
+    "부칠 짐": "託運行李",
+    "체크인 내용을 확인해 주세요": "請確認報到資料",
+    "탑승권 받기": "領取登機證",
+    "탑승권을 뽑고 있어요": "正在列印登機證",
+    "탑승권이 나왔어요": "登機證印好了",
+    "뽑는 중": "列印中",
+    "탑승권과 여권을 꼭 챙기세요": "請務必帶好登機證和護照",
+    "이제 할 일": "接下來要做的事",
+    "짐 부치러 가기": "去託運行李",
+    "출국장으로 가기": "前往出境口",
+    "탑승권을 뽑고 있어요. 잠시 기다려 주세요": "正在列印登機證,請稍等",
+    "휴대폰의 모바일 탑승권을 읽는 곳에 대 주세요": "請把手機上的行動登機證對準讀取處",
+    "탑승권을 읽는 곳에 대 주세요": "請把登機證對準讀取處",
+    "탑승권을 읽고 있어요": "正在讀取登機證",
+    "탑승권을 확인했어요": "登機證已確認",
+    "짐 부치는 기계": "自助行李託運機",
+    "아래 휴대폰 그림을 누르면 QR을 읽어요": "點下方的手機圖片就會讀取QR碼",
+    "아래 탑승권 그림을 누르면 바코드를 읽어요": "點下方的登機證圖片就會讀取條碼",
+    "탑승권 확인 끝! '다음'을 눌러 보세요": "登機證確認完畢!請點「下一步」",
+    "탑승권을 읽고 있어요. 잠시 기다려 주세요": "正在讀取登機證,請稍等",
+    "탑승권 그림을 눌러 읽는 곳에 대 보세요": "點登機證圖片,把它對準讀取處",
+    "여권 사진면을 읽는 곳에 대 주세요": "請把護照照片頁對準讀取處",
+    "도착": "目的地",
+    "이름과 가는 곳이 맞는지 보세요": "請確認姓名和目的地是否正確",
+    "아래 여권 그림을 눌러 보세요": "請點下方的護照圖片",
+    "이름과 가는 곳을 보고 '다음'을 눌러 보세요": "看好姓名和目的地後點「下一步」",
+    "여권 그림을 눌러 읽는 곳에 대 보세요": "點護照圖片,把它對準讀取處",
+    "짐에서 꺼내 들고 타세요": "請從行李中取出,隨身攜帶",
+    "보조배터리·전자담배·라이터는 부치는 짐에 넣으면 안 돼요. 들고 타는 가방으로 옮겨요": "行動電源、電子菸、打火機不能放進託運行李。請移到隨身包裡",
+    "꺼냈어요": "已取出",
+    "부치는 짐에 보조배터리·전자담배·라이터가 들어 있나요?": "託運行李裡有行動電源、電子菸、打火機嗎?",
+    "가방 속 물건": "包裡的東西",
+    "있어요": "有",
+    "꺼내서 들고 탈게요": "我會拿出來隨身攜帶",
+    "없어요": "沒有",
+    "짐에 넣지 않았어요": "沒放進行李",
+    "가방 속 물건을 보고 '있어요'나 '없어요'를 눌러 보세요": "看包裡的東西,點「有」或「沒有」",
+    "짐 올리기": "放上行李",
+    "여행 가방은 눕혀서 하나씩 올려요. 아래 가방 그림을 눌러 보세요": "行李箱要平放,一次放一件。請點下方的行李圖片",
+    "재는 중": "秤重中",
+    "무게를 재고 있어요": "正在秤重",
+    "✓ 무게 통과": "✓ 重量合格",
+    "꺼낸 물건은 들고 타는 가방에 넣어요": "取出的物品放進隨身包裡",
+    "무게를 넘으면 추가 요금이 있어요. 이 기계에서는 낼 수 없어요": "超重要另付費用,這台機器不能付款",
+    "꺼낼 물건을 골라 주세요": "請選擇要取出的物品",
+    "짐을 하나만 벨트 위에 올려 주세요": "請只把一件行李放上輸送帶",
+    "무게가 괜찮아요": "重量沒問題",
+    "짐이 너무 무거워요": "行李太重了",
+    "짐에서 물건을 꺼내 주세요": "請從行李中取出物品",
+    "카운터로 가기": "去櫃檯",
+    "짐 덜어 내기": "減輕行李",
+    "가방 그림을 눌러 벨트 위에 올려 보세요": "點行李圖片,把它放上輸送帶",
+    "무게를 재고 있어요. 잠시 기다려 주세요": "正在秤重,請稍等",
+    "무게가 넘었어요. '짐 덜어 내기'를 눌러 보세요": "超重了。請點「減輕行李」",
+    "꺼낼 물건을 눌러 무게를 줄여 보세요": "點要取出的物品來減輕重量",
+    "무게 통과! '다음'을 눌러 보세요": "重量合格!請點「下一步」",
+    "짐표 뒷면의 필름을 떼 주세요": "請撕下行李條背面的貼紙",
+    "짐표를 손잡이에 감아 붙여 주세요": "把行李條繞在提把上貼好",
+    "작은 바코드 스티커를 떼서 짐 옆면에 붙여 주세요": "撕下小條碼貼紙,貼在行李側面",
+    "짐표를 다 붙였어요": "行李條貼好了",
+    "필름 떼기": "撕下貼紙",
+    "손잡이에 붙이기": "貼在提把上",
+    "작은 스티커 붙이기": "貼小貼紙",
+    "짐표가 나왔어요": "行李條印好了",
+    "✓ 바코드가 잘 보이게 붙였어요": "✓ 條碼貼在了明顯處",
+    "다 붙였어요. '다음'을 눌러 보세요": "貼好了。請點「下一步」",
+    "짐을 보내고 있어요": "正在送出行李",
+    "짐표가 잘 보이는지 확인하고 '보내기'를 눌러 주세요": "確認行李條清楚可見後點「送出」",
+    "보내는 중": "送出中",
+    "벨트가 움직여요. 잠시 기다려 주세요": "輸送帶在移動,請稍等",
+    "보내면 짐을 다시 꺼낼 수 없어요": "送出後不能再取回行李",
+    "보내기": "送出",
+    "짐을 보내고 있어요. 잠시 기다려 주세요": "正在送出行李,請稍等",
+    "짐을 보냈어요": "行李已送出",
+    "확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "收據要保留到抵達後領回行李為止",
+    "수하물 확인증": "行李收據",
+    "짐 번호": "行李編號",
+    "짐을 보낸 뒤 5분쯤 근처에서 기다려 주세요. 짐 검사에서 부를 수 있어요": "送出行李後請在附近等約5分鐘,行李檢查時可能會叫您",
+    "다음 짐 부치기": "託運下一件行李",
+    "다 부쳤어요": "都託運好了",
+    "짐은 이미 보냈어요. 다시 꺼낼 수 없어요": "行李已經送出,不能再取回",
+    "항공사 카운터로 가요": "前往航空公司櫃檯",
+    "짐까지 다 부쳤어요": "行李也都託運好了",
+    "체크인을 마쳤어요": "報到完成了",
+    "무게가 넘는 짐은 카운터에서 추가 요금을 내고 부쳐요": "超重行李要在櫃檯付額外費用後託運",
+    "짐 확인증은 도착해서 짐을 찾을 때까지 버리지 마세요": "行李收據要保留到抵達後領回行李為止",
+    "이제 출국장으로 가요. 탑승권과 여권을 손에 들고 가요": "現在去出境口,手裡拿好登機證和護照",
+    "여권의 영문 이름과 같아야 해요": "必須和護照上的英文姓名一致",
+    "공항 안내판에서 이 편명을 찾아요": "在機場顯示屏上找這個航班",
+    "비행기를 타러 가는 문 번호예요. 바뀔 수 있으니 안내판을 다시 봐요": "登機門的號碼。可能會變更,請再看一下顯示屏",
+    "비행기가 움직이기 시작하는 시각이에요. 이때 가면 늦어요": "飛機開始移動的時間,這時才到就晚了",
+    "숫자는 줄, 글자는 그 줄의 자리예요": "數字是排,字母是那一排的座位",
+    "탑승구에서 이 번호를 부르면 줄을 서요": "登機門叫到這個號碼時去排隊",
+    "탑승권 크게 보기": "放大查看登機證",
+    "탑승권을 읽어 보고 '닫기'를 눌러 보세요": "看完登機證後點「關閉」",
+    "짐 부치기": "託運行李",
+    "연습은 하늘길항공으로 해요. 하늘길항공을 찾아 눌러 보세요": "練習使用天路航空。請找到並點天路航空",
+    "연습에서는 여권으로 찾아 보세요": "練習中請用護照查詢",
+    "여권을 넣은 분은 뺄 수 없어요": "已放入護照的人不能取消",
+    "정보가 틀리면 이 기계로는 고칠 수 없어요. 항공사 카운터에 가서 고쳐요": "資料有誤的話,這台機器不能修改,請到航空公司櫃檯修改",
+    "연습에서는 건너뛰어요. 실제로는 회원 카드나 번호를 넣어요": "練習中略過。實際上要輸入會員卡或號碼",
+    "함께 가는 분이 고른 자리예요": "這是同行者選的座位",
+    "이미 팔린 자리예요. 다른 빈자리를 골라 보세요": "這個座位已售出,請選別的空位",
+    "비상구 자리는 비상시 승무원을 도울 수 있는 분만 앉을 수 있어서 카운터에서 정해요": "緊急出口座位只能由緊急時能協助機組人員的人坐,所以在櫃檯安排",
+    "앞쪽 추가 요금 자리는 이 기계에서 고를 수 없어요": "前方需加價的座位不能在這台機器上選",
+    "물건을 보고 '위 내용을 확인했어요'를 먼저 눌러 주세요": "請先看物品,再點「我已確認以上內容」",
+    "무료보다 많아요. 추가 요금이 있는 짐은 짐 부치는 기계에서 낼 수 없어서 항공사 카운터로 가야 해요": "超過免費件數了。需付費的行李不能在自助託運機付款,要去航空公司櫃檯",
+    "무게가 넘는 짐은 항공사 카운터에서 부쳐요": "超重行李要在航空公司櫃檯託運",
   },
 });
 /* @@LANG-PACKS@@ */
@@ -5933,6 +7107,10 @@ const subPays = s => s.subMode === 'single' || s.subMode === 'charge';
 const subCashPay = s => s.subMode === 'charge' || (s.subMode === 'single' && s.subPay === 'cash');
 const subCardPay = s => s.subMode === 'single' && s.subPay === 'card';
 const subRefund = s => s.subMode === 'refund';
+// 공항 체크인: 체크인 기계를 거치는지, 짐 부치는 기계를 거치는지
+const ckChecking = st => st.ckMode === 'checkin';
+const ckDropping = st => st.bdQueue.length > 0;
+
 const PRACTICES = {
   cafe: {
     title: '카페 주문', emoji: '☕', desc: '커피·디저트 주문하기', store: 'cafe',
@@ -5992,6 +7170,17 @@ const PRACTICES = {
     // 시작 → 민원 분류 → 서류 → 주민등록번호 → 본인 확인(지문·모바일 신분증) → 발급 내용 → 부수 → 확인 → 수수료(현금·카드) → 서류 출력
     flow: ['civilStart', 'civilCategory', 'civilDoc', 'civilNumber', 'civilAuth', 'civilOptions', 'civilCopies', 'civilConfirm', 'civilPayWay',
       { screen: 'civilCash', when: st => st.civilPay === 'cash' }, { screen: 'insert', when: st => st.civilPay === 'card' }, 'civilDone'],
+  },
+  checkin: {
+    title: '공항 체크인', emoji: '✈️', desc: '탑승권 받고 짐 부치기', checkin: true,
+    // 항공사 → 메뉴 → (체크인) 예약 찾기 → 여권 → 승객 → (동반자 여권) → 정보 확인 → 항공편 → 마일리지 → 좌석 → 위험물 → 짐 개수 → 확인 → 탑승권
+    // → (짐이 있으면) 짐 부치는 기계: 탑승권 → 여권 → 배터리 질문 → 짐 올리기 → 짐표 → 보내기 → 확인증 → 끝
+    flow: ['ckStart', 'ckMenu',
+      ...['ckFind', 'ckPassport', 'ckPassengers'].map(screen => ({ screen, when: ckChecking })),
+      { screen: 'ckPassport2', when: st => ckChecking(st) && st.ckPax.length === 2 },
+      ...['ckInfo', 'ckFlight', 'ckMiles', 'ckSeat', 'ckDanger', 'ckBags', 'ckConfirm', 'ckPass'].map(screen => ({ screen, when: ckChecking })),
+      ...['bdStart', 'bdPassport', 'bdCheck', 'bdPut', 'bdTag', 'bdSend', 'bdReceipt'].map(screen => ({ screen, when: ckDropping })),
+      'ckDone'],
   },
 };
 
@@ -6605,6 +7794,18 @@ const MISSIONS = [
     expect: { doc: 'chobon', copies: 1, auth: 'mobile' } },
   { id: 'sub-refund', practice: 'subway', text: '다 쓴 1회용 교통카드로 보증금 500원 돌려받기',
     expect: { mode: 'refund' } },
+  { id: 'checkin-basic', practice: 'checkin', text: '혼자 체크인하고 창가 자리에 앉아 짐 1개 부치기',
+    expect: { mode: 'checkin', people: 1, seat: 'window', bags: 1 } },
+  { id: 'checkin-nobag', practice: 'checkin', text: '짐 없이 통로 자리 탑승권만 받기',
+    expect: { mode: 'checkin', people: 1, seat: 'aisle', bags: 0 } },
+  { id: 'checkin-pair', practice: 'checkin', text: '김바다 님과 함께 체크인하고 나란히 앉아 짐 2개 부치기',
+    expect: { mode: 'checkin', people: 2, together: true, bags: 2 } },
+  { id: 'checkin-heavy', practice: 'checkin', text: '23kg이 넘는 짐에서 물건을 덜어 내고 부치기',
+    expect: { mode: 'checkin', people: 1, bags: 1, lighten: true } },
+  { id: 'checkin-battery', practice: 'checkin', text: '짐에 든 보조배터리를 꺼내 들고 타고, 짐 1개 부치기',
+    expect: { mode: 'checkin', people: 1, bags: 1, battery: true } },
+  { id: 'checkin-drop', practice: 'checkin', text: '휴대폰으로 체크인했어요. 짐 1개만 부치기',
+    expect: { mode: 'drop', bags: 1 } },
 ];
 
 /* =====================================================================
@@ -6647,6 +7848,66 @@ const CIVIL = {
   money: [100, 500, 1000],
   fee: 200,
   maxCopies: 5,
+};
+
+// 공항 셀프 체크인·짐 부치는 기계 (항공사·편명·사람은 모두 연습용)
+const CHECKIN = {
+  name: '하늘길항공',
+  emoji: '✈️',
+  theme: { brand: '#0C4A6E', action: '#0277BD', press: '#01579B', soft: '#E1F5FE', pulse: '2, 119, 189' },
+  // 공용 체크인 기계는 항공사부터 고름 (모두 가상 이름, 연습은 하늘길항공만)
+  airlines: [
+    { id: 'haneulgil', label: '하늘길항공', color: '#0277BD' },
+    { id: 'baram', label: '바람항공', color: '#2E7D32' },
+    { id: 'byeolbit', label: '별빛항공', color: '#6A1B9A' },
+    { id: 'pado', label: '파도항공', color: '#00838F' },
+    { id: 'noeul', label: '노을항공', color: '#D84315' },
+    { id: 'gureum', label: '구름항공', color: '#546E7A' },
+  ],
+  menu: [
+    { id: 'checkin', label: '체크인', sub: '탑승권을 받고 짐을 부쳐요', emoji: '🎫' },
+    { id: 'drop', label: '짐만 부치기', sub: '휴대폰으로 체크인을 이미 하셨으면', emoji: '🧳' },
+  ],
+  findWays: [
+    { id: 'passport', label: '여권', sub: '여권 사진면을 넣으면 예약을 찾아요', emoji: '🛂' },
+    { id: 'booking', label: '예약번호', sub: '영문과 숫자 6자리', emoji: '🔤' },
+    { id: 'qr', label: 'QR·바코드', sub: '휴대폰이나 종이 항공권의 QR', emoji: '🔳' },
+    { id: 'ticket', label: '항공권 번호', sub: '숫자 13자리', emoji: '🎟️' },
+  ],
+  // 연습용 승객 (다른 연습의 김하늘·김바다와 같은 사람, 여권 번호는 쓰지 않음)
+  passengers: [
+    { id: 'haneul', name: '김하늘', en: 'KIM HANEUL', sex: '남', birth: '1965.03.15', expiry: '2031.05.20' },
+    { id: 'bada', name: '김바다', en: 'KIM BADA', sex: '여', birth: '1995.08.20', expiry: '2033.09.02' },
+  ],
+  booking: 'HG7K2P',
+  // after: 연습을 시작한 때부터 출발까지(분), minutes: 걸리는 시간(분), 도쿄는 한국과 같은 시간대
+  flight: { no: '701', from: '인천', fromCode: 'ICN', terminal: '제1터미널', to: '도쿄 나리타', toCode: 'NRT',
+    after: 150, minutes: 140, boardBefore: 40, gateClose: 10, gate: 27, group: 3, cls: '일반석' },
+  rows: { first: 31, last: 44, exit: 31, extra: [32, 33, 34], wing: 38 },
+  taken: ['31C', '32A', '32F', '33D', '34B', '35A', '35B', '35C', '35D', '35F', '36C', '36D', '36F', '38A', '38B', '38E', '38F',
+    '39C', '39D', '40A', '40F', '41B', '41C', '41D', '41E', '42A', '42F', '43C', '43D', '44A', '44B', '44E', '44F'],
+  // 처음에 배정되어 있는 자리 (가운데 자리)
+  seatDefault: { haneul: '37B', bada: '37E' },
+  allow: { count: 1, kg: 23 },
+  // 짐 무게(kg): 보통 짐, 무거운 짐(덜어 내기 미션에서만)
+  bags: { normal: 18.4, heavy: 26.1 },
+  takeOut: [
+    { id: 'gift', label: '기념품 상자', emoji: '🎁', kg: 4.0 },
+    { id: 'books', label: '책 묶음', emoji: '📚', kg: 2.1 },
+    { id: 'shoes', label: '신발', emoji: '👟', kg: 1.2 },
+  ],
+  // 가방 속 물건 (보조배터리는 배터리 미션의 첫 짐에만 들어 있음)
+  contents: [{ label: '옷', emoji: '👕' }, { label: '화장품', emoji: '🧴' }, { label: '선물', emoji: '🎁' }],
+  bagNoBase: 412300,
+  // where: cabin = 들고 타기만, checked = 부치는 짐에만, ask = 항공사에 확인
+  danger: [
+    { id: 'battery', label: '보조배터리', emoji: '🔋', where: 'cabin' },
+    { id: 'ecig', label: '전자담배', emoji: '🚬', where: 'cabin' },
+    { id: 'lighter', label: '라이터(1개)', emoji: '🔥', where: 'cabin' },
+    { id: 'liquid', label: '100ml 넘는 화장품·음료', emoji: '🧴', where: 'checked' },
+    { id: 'knife', label: '칼·가위', emoji: '✂️', where: 'checked' },
+    { id: 'spray', label: '스프레이', emoji: '💨', where: 'ask' },
+  ],
 };
 
 const svg = body => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -6875,7 +8136,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = () => PRACTICES[app.practice];
 const place = () => store || (app.practice && P().bus ? BUS : app.practice && P().subway ? SUBWAY
-  : app.practice && P().train ? TRAIN : app.practice && P().civil ? CIVIL : HOSPITAL);
+  : app.practice && P().train ? TRAIN : app.practice && P().civil ? CIVIL : app.practice && P().checkin ? CHECKIN : HOSPITAL);
 const currentMission = () => (app.mission ? MISSIONS.find(m => m.id === app.mission) : null);
 const missionExpect = () => (currentMission() || { expect: {} }).expect;
 const labelOf = (list, id) => { const x = list.find(o => o.id === id); return x ? x.label : '고르지 않음'; };
@@ -7198,7 +8459,68 @@ function durationText(min) {
   return msg('duration', h, m);
 }
 const civilDue = () => CIVIL.fee * state.civilCopies;
+
+/* ----- 공항 체크인 계산 ----- */
+const CK_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const seatKind = id => ({ A: 'window', F: 'window', C: 'aisle', D: 'aisle' }[id.slice(-1)] || 'middle');
+const SEAT_KIND_LABEL = { window: '창가', aisle: '통로', middle: '가운데' };
+const seatRow = id => Number(id.slice(0, -1));
+const ckSpecial = row => (row === CHECKIN.rows.exit ? 'exit' : CHECKIN.rows.extra.includes(row) ? 'extra' : null);
+const ckTaken = id => CHECKIN.taken.includes(id);
+const ckPaxOf = id => CHECKIN.passengers.find(p => p.id === id);
+const ckMate = (paxId, seatId) => state.ckPax.some(p => p !== paxId && state.ckSeats[p] === seatId);
+const ckFreeFor = (paxId, seatId) => !ckTaken(seatId) && !ckSpecial(seatRow(seatId)) && !ckMate(paxId, seatId);
+function ckAllSeats() {
+  const out = [];
+  for (let r = CHECKIN.rows.first; r <= CHECKIN.rows.last; r++) CK_LETTERS.forEach(l => out.push(r + l));
+  return out;
+}
+const ckAdjacent = (a, b) => seatRow(a) === seatRow(b) && ['AB', 'BC', 'DE', 'EF'].includes([a.slice(-1), b.slice(-1)].sort().join(''));
+// 두 사람이 나란히 앉을 수 있는 첫 줄의 두 자리 (비상구·추가 요금 줄은 빼고)
+function ckPairSeats() {
+  for (let r = CHECKIN.rows.first; r <= CHECKIN.rows.last; r++) {
+    if (ckSpecial(r)) continue;
+    for (const [x, y] of [['A', 'B'], ['B', 'C'], ['D', 'E'], ['E', 'F']]) {
+      if (!ckTaken(r + x) && !ckTaken(r + y)) return [r + x, r + y];
+    }
+  }
+  return null;
+}
+const ckPairRows = () => {
+  const rows = new Set();
+  for (let r = CHECKIN.rows.first; r <= CHECKIN.rows.last; r++) {
+    if (!ckSpecial(r) && [['A', 'B'], ['B', 'C'], ['D', 'E'], ['E', 'F']].some(([x, y]) => !ckTaken(r + x) && !ckTaken(r + y))) rows.add(r);
+  }
+  return rows;
+};
+const ckDepart = () => new Date(state.ckBase + CHECKIN.flight.after * 60000);
+const ckHM = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const ckTimeAt = min => ckHM(new Date(ckDepart().getTime() + min * 60000));
+const ckBagTotal = () => state.ckPax.reduce((n, p) => n + (state.ckBags[p] || 0), 0);
+const ckWantMode = () => missionExpect().mode || 'checkin';
+const ckPaxNames = () => state.ckPax.map(p => T(ckPaxOf(p).name)).join(', ');
+// 짐 하나를 부칠 때마다 처음으로 돌리는 상태
+function bdBagState() {
+  return { bdPassStep: 'place', bdIdStep: 'place', bdAsk: 'ask', bdPut: 'place', bdOut: [], bdTagStep: 0, bdBelt: 'ready' };
+}
+const bdOwner = () => ckPaxOf(state.bdQueue[state.bdIdx] || 'haneul');
+// 덜어 내기 미션의 첫 짐만 무거움
+const bdHeavyBag = () => !!missionExpect().lighten && state.bdIdx === 0;
+const bdWeight = () => {
+  const base = bdHeavyBag() ? CHECKIN.bags.heavy : CHECKIN.bags.normal;
+  const out = state.bdOut.reduce((n, id) => n + CHECKIN.takeOut.find(t => t.id === id).kg, 0);
+  return Math.round((base - out) * 10) / 10;
+};
+const bdKg = w => `${w.toFixed(1)} kg`;
+const bdBatteryIn = () => state.bdHasBattery && !state.bdBattery && state.bdIdx === 0;
 const isLocked = () => (state.screen === 'insert' && state.payStep !== 'ready')
+  || (state.screen === 'ckPassport' && state.ckScan.step === 'reading')
+  || (state.screen === 'ckPassport2' && state.ckScan2.step === 'reading')
+  || (state.screen === 'ckPass' && state.ckPrint === 'printing')
+  || (state.screen === 'bdStart' && state.bdPassStep === 'reading')
+  || (state.screen === 'bdPassport' && state.bdIdStep === 'reading')
+  || (state.screen === 'bdPut' && state.bdPut === 'weighing')
+  || (state.screen === 'bdSend' && state.bdBelt === 'moving')
   || (state.screen === 'civilCash' && state.cashStep !== 'ready')
   || (state.screen === 'civilAuth' && state.civilAuth.step === 'scanning')
   || (state.screen === 'subCash' && state.cashStep !== 'ready')
@@ -7273,7 +8595,8 @@ function saveDone() {
 
 function evaluateMission(m) {
   const diffs = store ? (store.table ? evaluateTable(m.expect) : evaluateOrder(m.expect)) : P().bus ? evaluateBus(m.expect)
-    : P().subway ? evaluateSubway(m.expect) : P().train ? evaluateTrain(m.expect) : P().civil ? evaluateCivil(m.expect) : evaluateHospital(m.expect);
+    : P().subway ? evaluateSubway(m.expect) : P().train ? evaluateTrain(m.expect) : P().civil ? evaluateCivil(m.expect)
+    : P().checkin ? evaluateCheckin(m.expect) : evaluateHospital(m.expect);
   const seen = new Set();
   return diffs.filter(d => { const key = JSON.stringify(d); if (seen.has(key)) return false; seen.add(key); return true; });
 }
@@ -7357,6 +8680,20 @@ function evaluateCivil(ex) {
   if (ex.copies && ex.copies !== state.civilCopies) out.push({ k: 'copies', w: ex.copies, g: state.civilCopies });
   pick('결제 방법', CIVIL.payWays, ex.pay, state.civilPay);
   if (ex.coins && ex.coins.join() !== state.civilCoins.join()) out.push({ k: 'civilCoin' });
+  return out;
+}
+
+function evaluateCheckin(ex) {
+  const out = [];
+  if (ex.mode && ex.mode !== state.ckMode) out.push({ k: 'pick', what: '메뉴', w: labelOf(CHECKIN.menu, ex.mode), g: labelOf(CHECKIN.menu, state.ckMode) });
+  if (ex.people && ex.people !== state.ckPax.length) out.push({ k: 'ckPeople', w: ex.people, g: state.ckPax.length });
+  if (ex.seat && seatKind(state.ckSeats.haneul) !== ex.seat) {
+    out.push({ k: 'pick', what: '자리', w: SEAT_KIND_LABEL[ex.seat], g: SEAT_KIND_LABEL[seatKind(state.ckSeats.haneul)] });
+  }
+  if (ex.together && !(state.ckPax.length === 2 && ckAdjacent(state.ckSeats.haneul, state.ckSeats.bada))) out.push({ k: 'together' });
+  if (ex.bags != null && ex.bags !== state.bdSent) out.push({ k: 'ckBags', w: ex.bags, g: state.bdSent });
+  if (ex.lighten && !state.bdLight) out.push({ k: 'ckLighten' });
+  if (ex.battery && !state.bdBattery) out.push({ k: 'ckBattery' });
   return out;
 }
 
@@ -7458,6 +8795,10 @@ function fmtDiff(x) {
     case 'forward': return msg('dForward');
     case 'tMissing': return msg('dTMissing', T(x.n));
     case 'civilCoin': return T('500원 동전 하나로 내지 않으셨어요');
+    case 'ckPeople': return msg('dCkPeople', x.w, x.g);
+    case 'ckBags': return msg('dCkBags', x.w, x.g);
+    case 'ckLighten': return T('짐 무게를 23kg 아래로 덜어 내지 않으셨어요');
+    case 'ckBattery': return T('짐에서 보조배터리를 꺼내지 않으셨어요');
     case 'tQty': return msg('dTQty', T(x.n), x.w, x.g, T(x.u));
     case 'tExtra': return msg('dTExtra', T(x.n));
     case 'tLater': return msg('dLater', T(x.n));
@@ -7616,6 +8957,159 @@ const footNext = (label = '다음', action = 'next', ready = true) => `
 const kioskLangBtn = () => `
   <button class="kiosk-lang" data-app="lang-open" aria-haspopup="dialog"><span class="flag sm">${flagSVG(curLang().flag)}</span>${esc(msg('langBtn'))}</button>`;
 const patientText = () => msg('patientLine', T(HOSPITAL.patient.name));
+
+// 여권 그림 (표지) — 연습용, 번호 없음
+const passportSVG = () => `<svg class="ck-passport" viewBox="0 0 70 96" aria-hidden="true" focusable="false">
+  <rect x="2" y="2" width="66" height="92" rx="7" fill="#1E3A5F"/>
+  <rect x="7" y="7" width="56" height="82" rx="4" fill="none" stroke="#D4AF37" stroke-width="1.2" opacity=".6"/>
+  <circle cx="35" cy="40" r="13" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+  <path d="M26 40h18M35 31v18" stroke="#D4AF37" stroke-width="2"/>
+  <text x="35" y="71" text-anchor="middle" font-size="8.5" font-weight="700" fill="#D4AF37" font-family="sans-serif">PASSPORT</text>
+</svg>`;
+// 여행 가방 (옆에서 본 모양)
+const bagSVG = () => `<svg class="bd-bag-svg" viewBox="0 0 80 72" aria-hidden="true" focusable="false">
+  <rect x="28" y="3" width="24" height="12" rx="4" fill="none" stroke="#374151" stroke-width="4"/>
+  <rect x="4" y="12" width="72" height="50" rx="9" fill="#0EA5E9" stroke="#0369A1" stroke-width="3"/>
+  <path d="M24 12v50M56 12v50" stroke="#0369A1" stroke-width="3"/>
+  <circle cx="16" cy="66" r="4" fill="#374151"/><circle cx="64" cy="66" r="4" fill="#374151"/>
+</svg>`;
+// 바코드 막대 (x, y 자리에 w×h 크기)
+const CK_BARS = [3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 1, 2, 1];
+function barsSVG(x, y, w, h) {
+  const unit = w / (CK_BARS.reduce((a, b) => a + b, 0) * 2);
+  let cx = x;
+  return `<g fill="#111827">${CK_BARS.map(b => { const r = `<rect x="${cx.toFixed(1)}" y="${y}" width="${(b * unit).toFixed(1)}" height="${h}"/>`; cx += b * unit * 2; return r; }).join('')}</g>`;
+}
+// 가방과 짐표 (n: 0 필름 붙은 짐표가 나옴, 1 필름을 뗌, 2 손잡이에 감아 붙임, 3 작은 바코드 스티커까지 붙임)
+function bagTagSVG(n, cls = 'bd-tag-svg') {
+  const f = CHECKIN.flight;
+  const tag = (x, y, rot, film) => `
+    <g transform="translate(${x} ${y}) rotate(${rot})">
+      <rect width="56" height="98" rx="5" fill="#fff" stroke="#F59E0B" stroke-width="2"/>
+      <rect x="1" y="1" width="54" height="14" rx="4" fill="#FDE68A"/>
+      <text x="28" y="11.5" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E" font-family="sans-serif">${f.fromCode} → ${f.toCode}</text>
+      <text x="28" y="40" text-anchor="middle" font-size="21" font-weight="900" fill="#111827" font-family="sans-serif">${f.toCode}</text>
+      <text x="28" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#374151" font-family="sans-serif">${esc(msg('ckFlightNo', f.no))}</text>
+      <text x="28" y="65" text-anchor="middle" font-size="7" fill="#374151" font-family="sans-serif">${bdOwner().en}</text>
+      ${barsSVG(6, 72, 44, 18)}
+      ${film ? '<rect x="2" y="2" width="52" height="94" rx="4" fill="#7DD3FC" opacity=".35"/><path d="M54 76 L54 96 L36 96 Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.2"/>' : ''}
+    </g>`;
+  return `<svg class="${cls}" viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+    <rect x="48" y="16" width="38" height="26" rx="7" fill="none" stroke="#374151" stroke-width="6"/>
+    <rect x="8" y="38" width="118" height="80" rx="12" fill="#0EA5E9" stroke="#0369A1" stroke-width="3"/>
+    <path d="M38 38v80M96 38v80" stroke="#0369A1" stroke-width="3"/>
+    <circle cx="24" cy="124" r="6" fill="#374151"/><circle cx="110" cy="124" r="6" fill="#374151"/>
+    ${n >= 3 ? `<g transform="translate(44 90) rotate(-4)"><rect width="36" height="20" rx="3" fill="#fff" stroke="#F59E0B" stroke-width="1.5"/>${barsSVG(4, 4, 28, 12)}</g>` : ''}
+    ${n >= 2 ? `<path d="M70 14 C 92 -2, 130 -2, 152 12" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>${tag(128, 10, 6, false)}` : tag(138, 16, 0, n === 0)}
+    ${n === 1 ? '<path d="M138 124 q 14 -9 28 0 q -14 6 -28 0 z" fill="#BAE6FD" stroke="#38BDF8" stroke-width="1.2"/>' : ''}
+  </svg>`;
+}
+// 모바일 탑승권 QR (연습용 무늬)
+const CK_QR = '111010111101001101111011111000101000110110101001011010111001101101010011111011010';
+// 벨트와 저울 (weight: 숫자, null이면 0.0)
+const beltHTML = (inner, weight, cls = '') => `
+  <div class="bd-belt ${cls}">
+    <div class="bd-scale" aria-label="${E('무게')}"><span>${weight == null ? '0.0 kg' : bdKg(weight)}</span></div>
+    <div class="bd-belt-top">${inner}<span class="bd-curtain" aria-hidden="true"></span></div>
+    <div class="bd-rollers" aria-hidden="true"></div>
+  </div>`;
+// 탑승권·여권 읽는 화면 (짐 부치는 기계)
+function bdScanHTML(stepKey, what) {
+  const st = state[stepKey];
+  const tappable = st === 'place';
+  const itemClass = tappable ? 'hint' : (once.placeAnim ? 'placing' : 'placed');
+  const drop = state.ckMode === 'drop';
+  const item = what === 'pass'
+    ? (drop ? `<span class="phone bd-phone"><span class="qr">${[...CK_QR].map(b => `<i${b === '0' ? ' class="w"' : ''}></i>`).join('')}</span>${E('모바일 탑승권')}</span>` : `<span class="bd-mini-pass">${E('탑승권')}<b>${CHECKIN.flight.toCode}</b></span>`)
+    : passportSVG();
+  return `
+    <div class="scan-stage step-${st}">
+      <div class="scanner"><div class="scan-glass"></div><span>${E(what === 'pass' ? '탑승권 읽는 곳' : '여권 읽는 곳')}</span></div>
+      <button class="scan-item ${itemClass}" data-action="bd-scan" data-arg="${stepKey}" aria-label="${E(what === 'pass' ? '탑승권 대기' : '여권 대기')}"${tappable ? '' : ' disabled'}>${item}</button>
+    </div>`;
+}
+const bdHead = () => (state.bdQueue.length > 1 ? `<p class="ck-tag bd-count">${esc(msg('bdBagOf', T(bdOwner().name), state.bdIdx + 1, state.bdQueue.length))}</p>` : '');
+const ckStepsHTML = list => `<ol class="steps">${list.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+// 탑승권 다음에 할 일 (after: 짐까지 다 부친 뒤)
+function ckNextSteps(after) {
+  const f = CHECKIN.flight;
+  const list = [];
+  if (!after && ckBagTotal()) list.push(T('짐 부치는 기계(셀프 백드랍)로 가서 짐을 부쳐요'));
+  if (after && state.ckCounter) list.push(T('항공사 카운터에 가서 짐을 부쳐요'));
+  list.push(T('출국장에서 탑승권과 여권을 보여 주고 보안 검색을 받아요'));
+  list.push(T('출국 심사를 받아요'));
+  list.push(msg('ckGoGate', f.gate, ckTimeAt(-f.boardBefore)));
+  return list;
+}
+function boardingPassHTML(id) {
+  const p = ckPaxOf(id);
+  const f = CHECKIN.flight;
+  return `
+    <p class="r-store">${lang === 'en' ? '' : E('탑승권') + ' · '}BOARDING PASS</p>
+    <p class="r-line">${E(CHECKIN.name)} · ${E('연습용')}</p>
+    <div class="r-sep"></div>
+    <p class="ck-bp-route"><b>${f.fromCode}</b> <span aria-hidden="true">✈</span> <b>${f.toCode}</b></p>
+    <p class="r-line">${E(f.from)} → ${E(f.to)}</p>
+    <div class="r-sep"></div>
+    <div class="r-row"><span>${E('이름')}</span><b>${p.en}</b></div>
+    <div class="r-row"><span>${E('편명')}</span><b>${esc(msg('ckFlightNo', f.no))}</b></div>
+    <div class="r-row"><span>${E('날짜')}</span><b>${fmtDot(ckDepart())}</b></div>
+    <div class="r-row"><span>${E('출발 시각')}</span><b>${ckTimeAt(0)}</b></div>
+    <div class="r-row ck-strong"><span>${E('탑승 시각')}</span><b>${ckTimeAt(-f.boardBefore)}</b></div>
+    <div class="r-row ck-strong"><span>${E('탑승구')}</span><b>${f.gate}</b></div>
+    <div class="r-row ck-strong"><span>${E('좌석')}</span><b>${state.ckSeats[id]}</b></div>
+    <div class="r-row"><span>${E('탑승 그룹')}</span><b>${f.group}</b></div>
+    <p class="r-note">${esc(msg('ckGateClose', ckTimeAt(-f.gateClose)))}</p>
+    <div class="ck-bp-code" aria-hidden="true"></div>`;
+}
+// 여권 넣기 화면 (key: ckScan = 처음 넣은 사람, ckScan2 = 함께 가는 사람)
+function ckScanScreen(key) {
+  const second = key === 'ckScan2';
+  return {
+    render: () => {
+      const sc = state[key];
+      const who = ckPaxOf(second ? 'bada' : 'haneul');
+      const tappable = sc.step === 'place' || sc.step === 'retry';
+      const itemClass = tappable ? 'hint' : (once.placeAnim ? 'placing' : 'placed');
+      const title = sc.step === 'place' && second ? msg('ckPassportOf', T(who.name))
+        : T({ place: '여권을 넣어 주세요', reading: '여권을 읽고 있어요', retry: '여권을 끝까지 넣어 주세요', done: '여권을 확인했어요' }[sc.step]);
+      const sub = {
+        place: E('사진이 있는 면을 아래로 펼쳐서 넣어요. 아래 여권 그림을 눌러 보세요'),
+        reading: `<span class="spinner" role="img" aria-label="${E('읽는 중')}"></span> ${E('여권을 빼지 말고 잠시 기다려 주세요')}`,
+        retry: E('여권이 덜 들어갔어요. 여권 그림을 다시 눌러 끝까지 밀어 넣어 보세요'),
+        done: `<span class="ok-mark">${E('✓ 확인 완료')}</span> ${who.en}`,
+      }[sc.step];
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="${key}-${sc.step}">
+          <div class="center-inner">
+            <h2 class="title">${esc(title)}</h2>
+            <p class="sub">${sub}</p>
+            <div class="scan-stage step-${sc.step === 'retry' ? 'place' : sc.step}">
+              <div class="scanner"><div class="scan-glass ck-slot"></div><span>${E('여권 넣는 곳')}</span></div>
+              <button class="scan-item ${itemClass}" data-action="ck-scan" data-arg="${key}" aria-label="${E('여권 넣기')}"${tappable ? '' : ' disabled'}>${passportSVG()}</button>
+            </div>
+            <p class="note">${E('연습용이에요. 진짜 여권 정보는 읽지 않아요.')}</p>
+          </div>
+        </div>
+        ${sc.step === 'done' ? footNext() : ''}
+      </div>`;
+    },
+    guide: () => {
+      const st = state[key].step;
+      if (st === 'reading') return T('여권을 읽고 있어요. 잠시 기다려 주세요');
+      if (st === 'retry') return T('여권이 덜 들어갔어요. 여권 그림을 다시 눌러 보세요');
+      if (st === 'done') return T("여권 확인 끝! '다음'을 눌러 보세요");
+      return T('여권 그림을 눌러 여권을 넣어 보세요');
+    },
+    help: () => {
+      const st = state[key].step;
+      if (st === 'place' || st === 'retry') return '[data-action="ck-scan"]';
+      if (st === 'done') return '[data-action="next"]';
+      return null;
+    },
+  };
+}
 
 // 처방전 (약국 제출용) — 연습용
 function prescriptionHTML(src) {
@@ -8228,6 +9722,610 @@ const SCREENS = {
       </div>`;
     },
     guide: () => T('서류가 나왔어요. 서류와 거스름돈을 챙겨요'),
+    help: () => '[data-action="restart"]',
+  },
+
+  /* ================= 공항 셀프 체크인 ================= */
+  ckStart: {
+    render: () => `
+      <div class="screen center" data-scroll="ckStart">
+        <div class="center-inner">
+          <p class="ck-kiosk-label">${E('셀프 체크인')}${lang === 'en' ? '' : ' · Self Check-in'}</p>
+          <h2 class="title">${E('이용하실 항공사를 골라 주세요')}</h2>
+          <div class="ck-airlines">
+            ${CHECKIN.airlines.map(a => `
+              <button class="ck-airline" data-action="ck-airline" data-arg="${a.id}" style="--al:${a.color}">
+                <span class="ck-al-mark" aria-hidden="true">✈</span><span>${E(a.label)}</span></button>`).join('')}
+          </div>
+          <p class="note">${E('국제선은 출발 1시간 전까지 체크인할 수 있어요')}</p>
+          <p class="note">${E('연습용 화면이에요. 실제 항공권은 없어요.')}</p>
+          ${kioskLangBtn()}
+        </div>
+      </div>`,
+    guide: () => T('하늘길항공을 찾아 눌러 보세요'),
+    help: () => '[data-action="ck-airline"][data-arg="haneulgil"]',
+  },
+
+  ckMenu: {
+    render: () => `
+      <div class="screen center" data-scroll="ckMenu">
+        <div class="center-inner">
+          <h2 class="title">${T('원하시는 메뉴를<br>골라 주세요')}</h2>
+          <div class="hosp-menu">
+            ${CHECKIN.menu.map(m => `
+              <button class="hosp-btn" data-action="ck-mode" data-arg="${m.id}">
+                <span class="hosp-emoji" aria-hidden="true">${m.emoji}</span>
+                <span class="hosp-text"><b>${E(m.label)}</b><span>${E(m.sub)}</span></span>
+              </button>`).join('')}
+          </div>
+        </div>
+      </div>`,
+    guide: () => msg('tap', T(labelOf(CHECKIN.menu, ckWantMode()))),
+    help: () => `[data-action="ck-mode"][data-arg="${ckWantMode()}"]`,
+  },
+
+  ckFind: {
+    render: () => `
+      <div class="screen center" data-scroll="ckFind">
+        <div class="center-inner">
+          <h2 class="title">${E('예약을 어떻게 찾을까요?')}</h2>
+          <div class="choice-list">
+            ${CHECKIN.findWays.map(w => `
+              <button class="choice-card" data-action="ck-find" data-arg="${w.id}">
+                <span class="choice-emoji" aria-hidden="true">${w.emoji}</span>
+                <span class="choice-text"><b>${E(w.label)}</b><span>${E(w.sub)}</span></span>
+              </button>`).join('')}
+          </div>
+          <p class="note">${E('여권으로 찾는 게 가장 쉬워요')}</p>
+        </div>
+      </div>`,
+    guide: () => T('여권으로 예약을 찾아 보세요'),
+    help: () => '[data-action="ck-find"][data-arg="passport"]',
+  },
+
+  ckPassport: ckScanScreen('ckScan'),
+
+  ckPassengers: {
+    render: () => `
+      <div class="screen">
+        <h2 class="title pad">${E('오늘 함께 체크인할 분을 골라 주세요')}</h2>
+        <div class="scroll-body" data-scroll="ckPassengers">
+          <p class="ck-booking">${E('예약번호')} <b>${CHECKIN.booking}</b> <span class="ck-tag">${E('연습용')}</span></p>
+          ${CHECKIN.passengers.map((p, i) => {
+            const on = state.ckPax.includes(p.id);
+            return `
+            <button class="ck-pax${on ? ' on' : ''}" data-action="ck-pax" data-arg="${p.id}" aria-pressed="${on}">
+              <span class="ck-check" aria-hidden="true">${on ? '✓' : ''}</span>
+              <span class="ck-pax-text"><b>${E(p.name)}</b><span>${p.en} · ${E('성인')}</span>${i === 0 ? `<span class="ck-pax-note">${E('여권을 넣은 분')}</span>` : ''}</span>
+            </button>`;
+          }).join('')}
+          <p class="note">${E('같은 예약에 있는 분은 함께 체크인할 수 있어요. 함께 가는 분의 여권도 넣어야 해요')}</p>
+        </div>
+        ${footNext()}
+      </div>`,
+    guide: () => T("함께 체크인할 분을 고르고 '다음'을 눌러 보세요"),
+    help: ex => {
+      if (((ex.people || 1) === 2) !== state.ckPax.includes('bada')) return '[data-action="ck-pax"][data-arg="bada"]';
+      return '[data-action="next"]';
+    },
+  },
+
+  ckPassport2: ckScanScreen('ckScan2'),
+
+  ckInfo: {
+    render: () => `
+      <div class="screen">
+        <h2 class="title pad">${E('승객 정보가 맞는지 확인해 주세요')}</h2>
+        <div class="scroll-body" data-scroll="ckInfo">
+          ${state.ckPax.map(id => {
+            const p = ckPaxOf(id);
+            return `
+            <div class="info-table">
+              <div class="info-row"><span>${E('영문 이름')}</span><b>${p.en}</b></div>
+              <div class="info-row"><span>${E('성별')}</span><b>${E(p.sex)}</b></div>
+              <div class="info-row"><span>${E('생년월일')}</span><b>${p.birth}</b></div>
+              <div class="info-row"><span>${E('국적')}</span><b>${E('대한민국')}</b></div>
+              <div class="info-row"><span>${E('여권 만료일')}</span><b>${p.expiry}</b></div>
+            </div>`;
+          }).join('')}
+          <p class="note">${E('이름 철자가 여권과 같은지 꼭 보세요. 항공권과 여권의 이름이 다르면 비행기를 탈 수 없어요')}</p>
+        </div>
+        <div class="cart-foot ordered-foot">
+          <button class="btn btn-secondary big" data-action="ck-info-no">${E('틀려요')}</button>
+          <button class="btn btn-primary big" data-action="next">${E('맞아요')}</button>
+        </div>
+      </div>`,
+    guide: () => T("내용이 맞으면 '맞아요'를 눌러 보세요"),
+    help: () => '[data-action="next"]',
+  },
+
+  ckFlight: {
+    render: () => {
+      const f = CHECKIN.flight;
+      return `
+      <div class="screen">
+        <h2 class="title pad">${E('항공편을 확인해 주세요')}</h2>
+        <div class="scroll-body" data-scroll="ckFlight">
+          <div class="ck-flight">
+            <p class="ck-fl-air">${E(CHECKIN.name)} · ${esc(msg('ckFlightNo', f.no))}</p>
+            <div class="ck-fl-route">
+              <div><b>${f.fromCode}</b><span>${E(f.from)}</span><strong>${ckTimeAt(0)}</strong></div>
+              <span class="ck-fl-plane" aria-hidden="true">✈</span>
+              <div><b>${f.toCode}</b><span>${E(f.to)}</span><strong>${ckTimeAt(f.minutes)}</strong></div>
+            </div>
+            <p class="ck-fl-dur">${esc(msg('ckDuration', Math.floor(f.minutes / 60), f.minutes % 60))}</p>
+          </div>
+          <div class="info-table">
+            <div class="info-row"><span>${E('날짜')}</span><b>${fmtDot(ckDepart())}</b></div>
+            <div class="info-row"><span>${E('출발')}</span><b>${E(f.from)} ${E(f.terminal)}</b></div>
+            <div class="info-row"><span>${E('좌석 등급')}</span><b>${E(f.cls)}</b></div>
+            <div class="info-row"><span>${E('무료로 부치는 짐')}</span><b>${esc(msg('ckAllow', CHECKIN.allow.count, CHECKIN.allow.kg))}</b></div>
+            <div class="info-row"><span>${E('체크인 마감')}</span><b>${ckTimeAt(-60)}</b></div>
+          </div>
+          <p class="note">${E('도착 시각은 도착하는 곳의 시각이에요')}</p>
+        </div>
+        ${footNext('확인')}
+      </div>`;
+    },
+    guide: () => T("가는 곳과 시각을 보고 '확인'을 눌러 보세요"),
+    help: () => '[data-action="next"]',
+  },
+
+  ckMiles: {
+    render: () => `
+      <div class="screen center" data-scroll="ckMiles">
+        <div class="center-inner">
+          <h2 class="title">${E('마일리지를 쌓을 회원 번호가 있나요?')}</h2>
+          <p class="sub">${E('없거나 모르면 건너뛰어도 비행기는 탈 수 있어요')}</p>
+          <div class="choice-list">
+            <button class="choice-card" data-action="ck-miles" data-arg="enter">
+              <span class="choice-emoji" aria-hidden="true">💳</span>
+              <span class="choice-text"><b>${E('회원 번호 넣기')}</b><span>${E('회원 카드나 번호가 있어요')}</span></span>
+            </button>
+            <button class="choice-card" data-action="ck-miles" data-arg="skip">
+              <span class="choice-emoji" aria-hidden="true">⏭️</span>
+              <span class="choice-text"><b>${E('건너뛰기')}</b><span>${E('회원 번호가 없거나 나중에 할게요')}</span></span>
+            </button>
+          </div>
+        </div>
+      </div>`,
+    guide: () => msg('tap', T('건너뛰기')),
+    help: () => '[data-action="ck-miles"][data-arg="skip"]',
+  },
+
+  ckSeat: {
+    render: () => {
+      const tab = state.ckSeatTab;
+      const pairRows = state.ckPax.length === 2 ? ckPairRows() : new Set();
+      const seatBtn = id => {
+        const mate = state.ckPax.find(p => state.ckSeats[p] === id);
+        const sp = ckSpecial(seatRow(id));
+        const status = mate ? (mate === tab ? 'sel' : 'mate') : ckTaken(id) ? 'taken' : sp || 'free';
+        const label = T({ sel: '고른 자리', mate: '함께 가는 분 자리', taken: '팔린 자리', exit: '비상구 자리', extra: '추가 요금 자리', free: '빈자리' }[status]);
+        return `<button class="seat ck ${status}" data-action="ck-seat" data-arg="${id}" aria-pressed="${status === 'sel'}"
+          aria-label="${esc(msg('ckSeatAria', id, label))}, ${E(SEAT_KIND_LABEL[seatKind(id)])}">${id.slice(-1)}</button>`;
+      };
+      let cells = `<p class="dir-row">${E('▲ 앞쪽')}</p>`;
+      for (let r = CHECKIN.rows.first; r <= CHECKIN.rows.last; r++) {
+        if (r === CHECKIN.rows.exit) cells += `<p class="dir-row ck-exit-row">🚪 ${E('비상구')} 🚪</p>`;
+        if (r === CHECKIN.rows.wing) cells += `<p class="dir-row">${E('— 날개 —')}</p>`;
+        const seat = l => seatBtn(r + l);
+        cells += `${seat('A')}${seat('B')}${seat('C')}<span class="ck-row-no${pairRows.has(r) ? ' pair' : ''}">${r}</span>${seat('D')}${seat('E')}${seat('F')}`;
+      }
+      cells += `<p class="dir-row">${E('▼ 뒤쪽 · 화장실')}</p>`;
+      return `
+      <div class="screen">
+        <h2 class="title pad">${E('자리를 확인해 주세요')}</h2>
+        ${state.ckPax.length > 1 ? `<div class="tabs" aria-label="${E('승객')}">
+          ${state.ckPax.map(p => `<button class="tab" aria-pressed="${p === tab}" data-action="ck-seat-tab" data-arg="${p}">${E(ckPaxOf(p).name)}</button>`).join('')}
+        </div>` : ''}
+        <div class="scroll-body" data-scroll="ckSeat">
+          <div class="ck-seat-now">${state.ckPax.map(p => `<p>${esc(msg('ckSeatOf', T(ckPaxOf(p).name), state.ckSeats[p], T(SEAT_KIND_LABEL[seatKind(state.ckSeats[p])])))}</p>`).join('')}</div>
+          <p class="note">${E('바꾸려면 빈자리를 누르세요')}</p>
+          <div class="bus-body ck-cabin">
+            <div class="seatmap plane">${cells}</div>
+          </div>
+          <div class="seat-legend">
+            <span><i class="seat-dot free"></i>${E('빈자리')}</span>
+            <span><i class="seat-dot sel"></i>${E('고른 자리')}</span>
+            <span><i class="seat-dot taken"></i>${E('팔린 자리')}</span>
+            <span><i class="seat-dot exit"></i>${E('비상구')}</span>
+            <span><i class="seat-dot extra"></i>${E('추가 요금')}</span>
+          </div>
+          <p class="note">${E('A·F는 창가, C·D는 통로 쪽, B·E는 가운데 자리예요')}</p>
+          ${state.ckPax.length > 1 ? `<p class="note">${E('줄 번호가 초록색인 줄에 나란히 앉을 수 있는 두 자리가 있어요')}</p>` : ''}
+        </div>
+        ${footNext('이 자리로 할게요')}
+      </div>`;
+    },
+    guide: () => (state.ckPax.length > 1 ? T("사람을 고르고 자리를 누른 뒤 '이 자리로 할게요'") : T("바꿀 자리를 누르거나 '이 자리로 할게요'를 눌러 보세요")),
+    help: ex => {
+      if (ex.together && state.ckPax.length === 2) {
+        const [a, b] = ckPairSeats();
+        const want = { haneul: a, bada: b };
+        for (const p of state.ckPax) {
+          if (state.ckSeats[p] !== want[p]) {
+            return state.ckSeatTab !== p ? `[data-action="ck-seat-tab"][data-arg="${p}"]` : `[data-action="ck-seat"][data-arg="${want[p]}"]`;
+          }
+        }
+        return '[data-action="next"]';
+      }
+      if (ex.seat && seatKind(state.ckSeats.haneul) !== ex.seat) {
+        if (state.ckSeatTab !== 'haneul') return '[data-action="ck-seat-tab"][data-arg="haneul"]';
+        const id = ckAllSeats().find(x => seatKind(x) === ex.seat && ckFreeFor('haneul', x));
+        return `[data-action="ck-seat"][data-arg="${id}"]`;
+      }
+      return '[data-action="next"]';
+    },
+  },
+
+  ckDanger: {
+    render: () => `
+      <div class="screen">
+        <h2 class="title pad">${E('부치는 짐에 넣으면 안 되는 물건을 확인해 주세요')}</h2>
+        <div class="scroll-body" data-scroll="ckDanger">
+          <div class="ck-danger">
+            ${CHECKIN.danger.map(d => `
+              <div class="ck-dg ${d.where}">
+                <span class="ck-dg-emoji" aria-hidden="true">${d.emoji}</span>
+                <b>${E(d.label)}</b>
+                ${d.where === 'ask' ? `<span class="ck-dg-rule">${E('항공사에 확인')}</span>` : `
+                <span class="ck-dg-rule">${E('부치는 짐')} <b class="${d.where === 'checked' ? 'ok' : 'no'}">${d.where === 'checked' ? '○' : '✕'}</b></span>
+                <span class="ck-dg-rule">${E('들고 타기')} <b class="${d.where === 'cabin' ? 'ok' : 'no'}">${d.where === 'cabin' ? '○' : '✕'}</b></span>`}
+              </div>`).join('')}
+          </div>
+          <p class="note">${E('보조배터리는 부치는 짐에 넣으면 안 되고, 들고 탈 때도 개수와 용량 제한이 있어요')}</p>
+          <button class="ck-agree${state.ckDangerOk ? ' on' : ''}" data-action="ck-danger-ok" aria-pressed="${state.ckDangerOk}">
+            <span class="ck-check" aria-hidden="true">${state.ckDangerOk ? '✓' : ''}</span><span>${E('위 내용을 확인했어요')}</span></button>
+        </div>
+        ${footNext('다음', 'ck-danger-next', state.ckDangerOk)}
+      </div>`,
+    guide: () => (state.ckDangerOk ? T("'다음'을 눌러 보세요") : T("물건 그림을 보고 '위 내용을 확인했어요'를 눌러 보세요")),
+    help: () => (state.ckDangerOk ? '[data-action="ck-danger-next"]' : '[data-action="ck-danger-ok"]'),
+  },
+
+  ckBags: {
+    render: () => `
+      <div class="screen">
+        <h2 class="title pad">${E('부치실 짐은 몇 개인가요?')}</h2>
+        <div class="scroll-body" data-scroll="ckBags">
+          <p class="ck-allow">🧳 ${esc(msg('ckAllow', CHECKIN.allow.count, CHECKIN.allow.kg))}</p>
+          ${state.ckPax.map(id => {
+            const n = state.ckBags[id];
+            const name = T(ckPaxOf(id).name);
+            return `
+            <div class="qty-row"><span class="qty-label">${esc(name)}</span>
+              <div class="qty" role="group" aria-label="${esc(msg('ckBagsOf', name))}">
+                <button class="qty-btn" data-action="ck-bag-dec" data-arg="${id}" aria-label="${E('하나 줄이기')}"${n <= 0 ? ' disabled' : ''}>−</button>
+                <span class="qty-num">${n}</span>
+                <button class="qty-btn" data-action="ck-bag-inc" data-arg="${id}" aria-label="${E('하나 늘리기')}">+</button>
+              </div>
+            </div>`;
+          }).join('')}
+          <p class="note">${E(ckBagTotal() ? '짐은 탑승권을 받은 뒤 짐 부치는 기계(셀프 백드랍)에서 부쳐요' : '들고 타는 가방만 있으면 0개로 두세요')}</p>
+          <p class="note">${E('비행기에 들고 타는 가방은 여기에 세지 않아요')}</p>
+        </div>
+        ${footNext('다음', 'ck-bags-next')}
+      </div>`,
+    guide: () => T("부칠 짐 개수를 맞추고 '다음'을 눌러 보세요"),
+    help: ex => {
+      let left = ex.bags != null ? ex.bags : 1;
+      for (const id of state.ckPax) {
+        const w = Math.min(CHECKIN.allow.count, left);
+        left -= w;
+        if (state.ckBags[id] < w) return `[data-action="ck-bag-inc"][data-arg="${id}"]`;
+        if (state.ckBags[id] > w) return `[data-action="ck-bag-dec"][data-arg="${id}"]`;
+      }
+      return '[data-action="ck-bags-next"]';
+    },
+  },
+
+  ckConfirm: {
+    render: () => {
+      const f = CHECKIN.flight;
+      const rows = [
+        ['승객', ckPaxNames()],
+        ['항공편', `${msg('ckFlightNo', f.no)} · ${T(f.to)}`],
+        ['출발 시각', ckTimeAt(0)],
+        ['좌석', state.ckPax.map(p => state.ckSeats[p]).join(', ')],
+        ['부칠 짐', msg('ckBagCount', ckBagTotal())],
+      ];
+      return `
+      <div class="screen">
+        <h2 class="title pad">${E('체크인 내용을 확인해 주세요')}</h2>
+        <div class="scroll-body" data-scroll="ckConfirm">
+          <div class="info-table">
+            ${rows.map(([k, val]) => `<div class="info-row"><span>${E(k)}</span><b>${esc(val)}</b></div>`).join('')}
+          </div>
+          <p class="note">${E("내용이 다르면 아래 '이전'을 눌러 다시 고르세요.")}</p>
+        </div>
+        ${footNext('탑승권 받기', 'ck-print')}
+      </div>`;
+    },
+    guide: () => msg('tap', T('탑승권 받기')),
+    help: () => '[data-action="ck-print"]',
+  },
+
+  ckPass: {
+    render: () => {
+      const printing = state.ckPrint === 'printing';
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="ckPass">
+          <div class="center-inner">
+            <p class="done-msg"><span class="done-emoji" aria-hidden="true">🎫</span> ${E(printing ? '탑승권을 뽑고 있어요' : '탑승권이 나왔어요')}</p>
+            ${printing ? `<p class="sub"><span class="spinner" role="img" aria-label="${E('뽑는 중')}"></span> ${E('잠시 기다려 주세요')}</p>` : `
+            <p class="pair-warn">${E('탑승권과 여권을 꼭 챙기세요')}</p>
+            ${state.ckPax.map(id => `${printerHTML(boardingPassHTML(id), true)}
+            <button class="open-paper" data-action="ck-pass-big" data-arg="${id}">${esc(msg('ckPassBigOf', T(ckPaxOf(id).name)))}</button>`).join('')}
+            <h3 class="ck-next-h">${E('이제 할 일')}</h3>
+            ${ckStepsHTML(ckNextSteps(false))}`}
+          </div>
+        </div>
+        ${printing ? '' : footNext(ckBagTotal() ? '짐 부치러 가기' : '출국장으로 가기')}
+      </div>`;
+    },
+    guide: () => (state.ckPrint === 'printing' ? T('탑승권을 뽑고 있어요. 잠시 기다려 주세요')
+      : msg('tap', T(ckBagTotal() ? '짐 부치러 가기' : '출국장으로 가기'))),
+    help: () => (state.ckPrint === 'printing' ? null : '[data-action="next"]'),
+  },
+
+  /* ---------- 짐 부치는 기계 (셀프 백드랍) ---------- */
+  bdStart: {
+    render: () => {
+      const st = state.bdPassStep;
+      const drop = state.ckMode === 'drop';
+      const title = { place: drop ? '휴대폰의 모바일 탑승권을 읽는 곳에 대 주세요' : '탑승권을 읽는 곳에 대 주세요', reading: '탑승권을 읽고 있어요', done: '탑승권을 확인했어요' }[st];
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdStart-${st}">
+          <div class="center-inner">
+            <p class="ck-kiosk-label bd">${E('짐 부치는 기계')}${lang === 'en' ? '' : ' · Self Bag Drop'}</p>
+            ${bdHead()}
+            <h2 class="title">${E(title)}</h2>
+            <p class="sub">${st === 'reading' ? `<span class="spinner" role="img" aria-label="${E('읽는 중')}"></span> ${E('잠시 기다려 주세요')}`
+              : st === 'done' ? `<span class="ok-mark">${E('✓ 확인 완료')}</span>` : E(drop ? '아래 휴대폰 그림을 누르면 QR을 읽어요' : '아래 탑승권 그림을 누르면 바코드를 읽어요')}</p>
+            ${bdScanHTML('bdPassStep', 'pass')}
+          </div>
+        </div>
+        ${st === 'done' ? footNext() : ''}
+      </div>`;
+    },
+    guide: () => (state.bdPassStep === 'done' ? T("탑승권 확인 끝! '다음'을 눌러 보세요")
+      : state.bdPassStep === 'reading' ? T('탑승권을 읽고 있어요. 잠시 기다려 주세요') : T('탑승권 그림을 눌러 읽는 곳에 대 보세요')),
+    help: () => (state.bdPassStep === 'place' ? '[data-action="bd-scan"]' : state.bdPassStep === 'done' ? '[data-action="next"]' : null),
+  },
+
+  bdPassport: {
+    render: () => {
+      const st = state.bdIdStep;
+      const p = bdOwner();
+      const f = CHECKIN.flight;
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdPassport-${st}">
+          <div class="center-inner">
+            ${bdHead()}
+            <h2 class="title">${E({ place: '여권 사진면을 읽는 곳에 대 주세요', reading: '여권을 읽고 있어요', done: '본인 확인이 끝났어요' }[st])}</h2>
+            ${st === 'done' ? `
+            <div class="info-table">
+              <div class="info-row"><span>${E('이름')}</span><b>${p.en}</b></div>
+              <div class="info-row"><span>${E('편명')}</span><b>${esc(msg('ckFlightNo', f.no))}</b></div>
+              <div class="info-row"><span>${E('도착')}</span><b>${E(f.to)} (${f.toCode})</b></div>
+            </div>
+            <p class="note">${E('이름과 가는 곳이 맞는지 보세요')}</p>` : `
+            <p class="sub">${st === 'reading' ? `<span class="spinner" role="img" aria-label="${E('읽는 중')}"></span> ${E('잠시 기다려 주세요')}` : E('아래 여권 그림을 눌러 보세요')}</p>
+            ${bdScanHTML('bdIdStep', 'passport')}`}
+          </div>
+        </div>
+        ${st === 'done' ? footNext() : ''}
+      </div>`;
+    },
+    guide: () => (state.bdIdStep === 'done' ? T("이름과 가는 곳을 보고 '다음'을 눌러 보세요")
+      : state.bdIdStep === 'reading' ? T('여권을 읽고 있어요. 잠시 기다려 주세요') : T('여권 그림을 눌러 읽는 곳에 대 보세요')),
+    help: () => (state.bdIdStep === 'place' ? '[data-action="bd-scan"]' : state.bdIdStep === 'done' ? '[data-action="next"]' : null),
+  },
+
+  bdCheck: {
+    render: () => {
+      if (state.bdAsk === 'takeout') {
+        return `
+        <div class="screen center" data-scroll="bdCheck-out">
+          <div class="center-inner">
+            <h2 class="title">${E('짐에서 꺼내 들고 타세요')}</h2>
+            <div class="bd-move" aria-hidden="true"><span class="bd-move-item">🔋</span><span>➜</span><span class="bd-move-to">👜</span></div>
+            <p class="sub">${E('보조배터리·전자담배·라이터는 부치는 짐에 넣으면 안 돼요. 들고 타는 가방으로 옮겨요')}</p>
+            <button class="btn btn-primary big" data-action="bd-takeout">${E('꺼냈어요')}</button>
+          </div>
+        </div>`;
+      }
+      const items = [...CHECKIN.contents, ...(bdBatteryIn() ? [{ label: '보조배터리', emoji: '🔋' }] : [])];
+      return `
+      <div class="screen center" data-scroll="bdCheck">
+        <div class="center-inner">
+          ${bdHead()}
+          <h2 class="title">${E('부치는 짐에 보조배터리·전자담배·라이터가 들어 있나요?')}</h2>
+          <div class="bd-contents">
+            <p>${E('가방 속 물건')}</p>
+            <div>${items.map(i => `<span><i aria-hidden="true">${i.emoji}</i>${E(i.label)}</span>`).join('')}</div>
+          </div>
+          <div class="choice-list">
+            <button class="choice-card" data-action="bd-check" data-arg="yes">
+              <span class="choice-emoji" aria-hidden="true">🔋</span><span class="choice-text"><b>${E('있어요')}</b><span>${E('꺼내서 들고 탈게요')}</span></span>
+            </button>
+            <button class="choice-card" data-action="bd-check" data-arg="no">
+              <span class="choice-emoji" aria-hidden="true">🙆</span><span class="choice-text"><b>${E('없어요')}</b><span>${E('짐에 넣지 않았어요')}</span></span>
+            </button>
+          </div>
+        </div>
+      </div>`;
+    },
+    guide: () => (state.bdAsk === 'takeout' ? msg('tap', T('꺼냈어요')) : T("가방 속 물건을 보고 '있어요'나 '없어요'를 눌러 보세요")),
+    help: () => {
+      if (state.bdAsk === 'takeout') return '[data-action="bd-takeout"]';
+      return `[data-action="bd-check"][data-arg="${bdBatteryIn() ? 'yes' : 'no'}"]`;
+    },
+  },
+
+  bdPut: {
+    render: () => {
+      const st = state.bdPut;
+      const w = bdWeight();
+      const onBelt = st !== 'place';
+      const shown = st === 'place' || st === 'weighing' ? null : w;
+      const bag = `<button class="scan-item bd-bag-btn ${st === 'place' ? 'hint' : once.placeAnim ? 'placing' : 'placed'}" data-action="bd-put" aria-label="${E('짐 올리기')}"${st === 'place' ? '' : ' disabled'}>${bagSVG()}</button>`;
+      let body = '';
+      if (st === 'place') body = `<p class="sub">${E('여행 가방은 눕혀서 하나씩 올려요. 아래 가방 그림을 눌러 보세요')}</p>`;
+      if (st === 'weighing') body = `<p class="sub"><span class="spinner" role="img" aria-label="${E('재는 중')}"></span> ${E('무게를 재고 있어요')}</p>`;
+      if (st === 'ok') body = `<p class="ok-mark">${E('✓ 무게 통과')}</p>${state.bdOut.length ? `<p class="note">${E('꺼낸 물건은 들고 타는 가방에 넣어요')}</p>` : ''}`;
+      if (st === 'heavy') {
+        body = `
+          <p class="bd-over">${esc(msg('bdOver', CHECKIN.allow.kg))}</p>
+          <p class="note">${E('무게를 넘으면 추가 요금이 있어요. 이 기계에서는 낼 수 없어요')}</p>`;
+      }
+      if (st === 'lighten') {
+        body = `
+          <p class="sub">${esc(msg('bdOver', CHECKIN.allow.kg))}<br>${E('꺼낼 물건을 골라 주세요')}</p>
+          <div class="choice-list">
+            ${CHECKIN.takeOut.map(t => {
+              const out = state.bdOut.includes(t.id);
+              return `<button class="choice-card${out ? ' counter-only' : ''}" data-action="bd-out" data-arg="${t.id}"${out ? ' disabled' : ''}>
+                <span class="choice-emoji" aria-hidden="true">${t.emoji}</span><span class="choice-text"><b>${esc(msg('bdTakeOut', T(t.label), t.kg.toFixed(1)))}</b></span></button>`;
+            }).join('')}
+          </div>`;
+      }
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdPut-${st}">
+          <div class="center-inner">
+            ${bdHead()}
+            <h2 class="title">${E({ place: '짐을 하나만 벨트 위에 올려 주세요', weighing: '무게를 재고 있어요', ok: '무게가 괜찮아요', heavy: '짐이 너무 무거워요', lighten: '짐에서 물건을 꺼내 주세요' }[st])}</h2>
+            ${beltHTML(onBelt ? bag : '', shown, (st === 'heavy' || st === 'lighten') ? 'over' : st === 'ok' ? 'pass' : '')}
+            ${st === 'place' ? bag : ''}
+            ${body}
+          </div>
+        </div>
+        ${st === 'ok' ? footNext() : ''}
+        ${st === 'heavy' ? `<div class="cart-foot ordered-foot">
+          <button class="btn btn-secondary big" data-action="bd-counter">${E('카운터로 가기')}</button>
+          <button class="btn btn-primary big" data-action="bd-lighten">${E('짐 덜어 내기')}</button>
+        </div>` : ''}
+      </div>`;
+    },
+    guide: () => {
+      const st = state.bdPut;
+      if (st === 'place') return T('가방 그림을 눌러 벨트 위에 올려 보세요');
+      if (st === 'weighing') return T('무게를 재고 있어요. 잠시 기다려 주세요');
+      if (st === 'heavy') return T("무게가 넘었어요. '짐 덜어 내기'를 눌러 보세요");
+      if (st === 'lighten') return T('꺼낼 물건을 눌러 무게를 줄여 보세요');
+      return T("무게 통과! '다음'을 눌러 보세요");
+    },
+    help: () => {
+      const st = state.bdPut;
+      if (st === 'place') return '[data-action="bd-put"]';
+      if (st === 'heavy') return '[data-action="bd-lighten"]';
+      if (st === 'lighten') {
+        const t = CHECKIN.takeOut.find(x => !state.bdOut.includes(x.id));
+        return t ? `[data-action="bd-out"][data-arg="${t.id}"]` : null;
+      }
+      if (st === 'ok') return '[data-action="next"]';
+      return null;
+    },
+  },
+
+  bdTag: {
+    render: () => {
+      const n = state.bdTagStep;
+      const steps = ['짐표 뒷면의 필름을 떼 주세요', '짐표를 손잡이에 감아 붙여 주세요', '작은 바코드 스티커를 떼서 짐 옆면에 붙여 주세요', '짐표를 다 붙였어요'];
+      const btns = ['필름 떼기', '손잡이에 붙이기', '작은 스티커 붙이기'];
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdTag">
+          <div class="center-inner">
+            ${bdHead()}
+            ${n === 0 ? `<p class="done-msg"><span class="done-emoji" aria-hidden="true">🏷️</span> ${E('짐표가 나왔어요')}</p>` : ''}
+            <h2 class="title">${E(steps[n])}</h2>
+            ${bagTagSVG(n)}
+            <ol class="bd-tagsteps">${btns.map((b, i) => `<li class="${i < n ? 'done' : i === n ? 'now' : ''}">${E(b)}</li>`).join('')}</ol>
+            ${n >= 3 ? `<p class="ok-mark">${E('✓ 바코드가 잘 보이게 붙였어요')}</p>` : ''}
+          </div>
+        </div>
+        ${n < 3 ? footNext(btns[n], 'bd-tag') : footNext()}
+      </div>`;
+    },
+    guide: () => (state.bdTagStep < 3 ? msg('tap', T(['필름 떼기', '손잡이에 붙이기', '작은 스티커 붙이기'][state.bdTagStep])) : T("다 붙였어요. '다음'을 눌러 보세요")),
+    help: () => (state.bdTagStep < 3 ? '[data-action="bd-tag"]' : '[data-action="next"]'),
+  },
+
+  bdSend: {
+    render: () => {
+      const moving = state.bdBelt === 'moving';
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdSend">
+          <div class="center-inner">
+            ${bdHead()}
+            <h2 class="title">${E(moving ? '짐을 보내고 있어요' : "짐표가 잘 보이는지 확인하고 '보내기'를 눌러 주세요")}</h2>
+            ${beltHTML(`<span class="bd-bag-on">${bagTagSVG(3, 'bd-bag-svg wide')}</span>`, bdWeight(), moving ? 'moving pass' : 'pass')}
+            ${moving ? `<p class="sub"><span class="spinner" role="img" aria-label="${E('보내는 중')}"></span> ${E('벨트가 움직여요. 잠시 기다려 주세요')}</p>`
+              : `<p class="note">${E('보내면 짐을 다시 꺼낼 수 없어요')}</p>`}
+          </div>
+        </div>
+        ${moving ? '' : footNext('보내기', 'bd-send')}
+      </div>`;
+    },
+    guide: () => (state.bdBelt === 'moving' ? T('짐을 보내고 있어요. 잠시 기다려 주세요') : msg('tap', T('보내기'))),
+    help: () => (state.bdBelt === 'moving' ? null : '[data-action="bd-send"]'),
+  },
+
+  bdReceipt: {
+    render: () => {
+      const p = bdOwner();
+      const f = CHECKIN.flight;
+      const more = state.bdIdx < state.bdQueue.length - 1;
+      return `
+      <div class="screen">
+        <div class="screen center" data-scroll="bdReceipt">
+          <div class="center-inner">
+            <p class="done-msg"><span class="done-emoji" aria-hidden="true">🧾</span> ${E('짐을 보냈어요')}</p>
+            <p class="pair-warn">${E('확인증은 도착해서 짐을 찾을 때까지 버리지 마세요')}</p>
+            ${printerHTML(`
+              <p class="r-store">${E('수하물 확인증')}</p>
+              <p class="r-line">${E(CHECKIN.name)} · ${E('연습용')}</p>
+              <div class="r-sep"></div>
+              <div class="r-row"><span>${E('이름')}</span><b>${p.en}</b></div>
+              <div class="r-row"><span>${E('편명')}</span><b>${esc(msg('ckFlightNo', f.no))}</b></div>
+              <div class="r-row"><span>${E('도착')}</span><b>${f.toCode}</b></div>
+              <div class="r-row"><span>${E('짐 번호')}</span><b>${CHECKIN.bagNoBase + state.bdIdx + 1}</b></div>
+              <div class="r-row"><span>${E('무게')}</span><b>${bdKg(state.bdWeights[state.bdIdx] || bdWeight())}</b></div>`, true)}
+            <p class="note">${E('짐을 보낸 뒤 5분쯤 근처에서 기다려 주세요. 짐 검사에서 부를 수 있어요')}</p>
+          </div>
+        </div>
+        ${more ? footNext('다음 짐 부치기', 'bd-next-bag') : footNext('다 부쳤어요')}
+      </div>`;
+    },
+    guide: () => (state.bdIdx < state.bdQueue.length - 1 ? msg('tap', T('다음 짐 부치기')) : msg('tap', T('다 부쳤어요'))),
+    help: () => (state.bdIdx < state.bdQueue.length - 1 ? '[data-action="bd-next-bag"]' : '[data-action="next"]'),
+    // 보낸 짐은 되돌릴 수 없음
+    back: () => { toast(T('짐은 이미 보냈어요. 다시 꺼낼 수 없어요')); return true; },
+  },
+
+  ckDone: {
+    render: () => `
+      <div class="screen">
+        <div class="screen center" data-scroll="ckDone">
+          <div class="center-inner">
+            <p class="done-msg"><span class="done-emoji" aria-hidden="true">🛫</span> ${E(state.ckCounter ? '항공사 카운터로 가요' : state.bdSent ? '짐까지 다 부쳤어요' : '체크인을 마쳤어요')}</p>
+            ${state.ckCounter ? `<p class="note">${E('무게가 넘는 짐은 카운터에서 추가 요금을 내고 부쳐요')}</p>` : ''}
+            ${state.bdSent ? `<p class="pair-warn">${E('짐 확인증은 도착해서 짐을 찾을 때까지 버리지 마세요')}</p>` : ''}
+            <p class="praise">${E('잘하셨어요! 👏')}</p>
+            <h3 class="ck-next-h">${E('이제 할 일')}</h3>
+            ${ckStepsHTML(ckNextSteps(true))}
+          </div>
+        </div>
+        ${restartFoot()}
+      </div>`,
+    guide: () => T('이제 출국장으로 가요. 탑승권과 여권을 손에 들고 가요'),
     help: () => '[data-action="restart"]',
   },
 
@@ -10146,6 +12244,40 @@ const SHEETS = {
     help: ex => `[data-action="installment"][data-arg="${ex.installment || 'once'}"]`,
   },
 
+  ckPassBig: {
+    render: () => {
+      const id = state.sheet.id;
+      const p = ckPaxOf(id);
+      const f = CHECKIN.flight;
+      const rows = [
+        ['이름', 'NAME', p.en, '여권의 영문 이름과 같아야 해요'],
+        ['편명', 'FLIGHT', msg('ckFlightNo', f.no), '공항 안내판에서 이 편명을 찾아요'],
+        ['탑승구', 'GATE', f.gate, '비행기를 타러 가는 문 번호예요. 바뀔 수 있으니 안내판을 다시 봐요', true],
+        ['탑승 시각', 'BOARDING', ckTimeAt(-f.boardBefore), { raw: msg('ckBoardNote', f.boardBefore) }, true],
+        ['출발 시각', 'DEPARTURE', ckTimeAt(0), '비행기가 움직이기 시작하는 시각이에요. 이때 가면 늦어요'],
+        ['좌석', 'SEAT', state.ckSeats[id], '숫자는 줄, 글자는 그 줄의 자리예요', true],
+        ['탑승 그룹', 'GROUP', f.group, '탑승구에서 이 번호를 부르면 줄을 서요'],
+      ];
+      return `
+      <div class="sheet-body" data-scroll="ckPassBig">
+        <h3 class="sheet-title" id="sheetTitle">${E('탑승권 크게 보기')}</h3>
+        <p class="sheet-sub">${esc(T(p.name))} · ${p.en}</p>
+        <div class="bp-big">
+          ${rows.map(([k, en, v, d, key]) => `
+            <div class="bp-row${key ? ' key' : ''}">
+              <p class="bp-k">${E(k)}<span>${en}</span></p>
+              <b class="bp-v">${esc(String(v))}</b>
+              <p class="bp-d">${esc(d.raw || T(d))}</p>
+            </div>`).join('')}
+        </div>
+        <p class="pair-warn">${esc(msg('ckGateClose', ckTimeAt(-f.gateClose)))}</p>
+      </div>
+      <div class="sheet-foot one"><button class="btn btn-primary big" data-action="sheet-close">${E('닫기')}</button></div>`;
+    },
+    guide: () => T("탑승권을 읽어 보고 '닫기'를 눌러 보세요"),
+    help: () => '[data-action="sheet-close"]',
+  },
+
   paper: {
     render: () => `
       <div class="sheet-body" data-scroll="paper">
@@ -10372,6 +12504,8 @@ function renderChrome() {
     if (state.screen !== 'subStart') badgeText = T(SUBWAY.menu.find(m => m.id === (state.subMode || 'single')).badge);
   } else if (P().civil) {
     if (state.screen !== 'civilStart') badgeText = T(state.civilDoc ? CIVIL.docs.find(d => d.id === state.civilDoc).badge : '민원 발급');
+  } else if (P().checkin) {
+    if (!['ckStart', 'ckMenu'].includes(state.screen)) badgeText = T(state.screen.startsWith('bd') || state.ckMode === 'drop' ? '짐 부치기' : '체크인');
   } else if (state.screen !== 'hospitalStart') {
     badgeText = T(labelOf(HOSPITAL.menu, P().hospital));
   }
@@ -10459,6 +12593,25 @@ function freshState() {
     civilCopies: 1,
     civilPay: null,
     civilCoins: [],
+    ckBase: busBaseTime(),
+    ckMode: null,
+    ckPax: ['haneul'],
+    ckScan: { step: 'place', tries: 0 },
+    ckScan2: { step: 'place', tries: 0 },
+    ckSeats: { ...CHECKIN.seatDefault },
+    ckSeatTab: 'haneul',
+    ckDangerOk: false,
+    ckBags: { haneul: 0, bada: 0 },
+    ckPrint: 'ready',
+    ckCounter: false,
+    bdQueue: [],
+    bdIdx: 0,
+    bdSent: 0,
+    bdHasBattery: !!missionExpect().battery,
+    bdBattery: false,
+    bdLight: false,
+    bdWeights: [],
+    ...bdBagState(),
     calls: {},
     removed: [],
     upsellShown: false,
@@ -11193,6 +13346,149 @@ const actions = {
     }
     render();
   },
+  // 공항 셀프 체크인
+  'ck-airline': id => {
+    if (id === 'haneulgil') { goNext(); return; }
+    toast(T('연습은 하늘길항공으로 해요. 하늘길항공을 찾아 눌러 보세요'));
+  },
+  'ck-mode': id => {
+    state.ckMode = id;
+    state.ckPax = ['haneul'];
+    state.bdQueue = id === 'drop' ? ['haneul'] : [];
+    state.bdIdx = 0;
+    state.bdSent = 0;
+    Object.assign(state, bdBagState());
+    goNext();
+  },
+  'ck-find': id => {
+    if (id === 'passport') { goNext(); return; }
+    toast(T('연습에서는 여권으로 찾아 보세요'));
+  },
+  'ck-scan': key => {
+    const sc = state[key];
+    if (!sc || (sc.step !== 'place' && sc.step !== 'retry')) return;
+    sc.step = 'reading';
+    once.placeAnim = true;
+    render();
+    // 처음 넣는 여권은 한 번 덜 들어가서 다시 밀어 넣는 연습을 함
+    stepTimer = setTimeout(() => {
+      if (key === 'ckScan' && sc.tries === 0) { sc.tries = 1; sc.step = 'retry'; } else sc.step = 'done';
+      render();
+    }, 1400);
+  },
+  'ck-pax': id => {
+    if (id === 'haneul') { toast(T('여권을 넣은 분은 뺄 수 없어요')); return; }
+    if (state.ckPax.includes('bada')) {
+      state.ckPax = ['haneul'];
+      state.ckSeatTab = 'haneul';
+      state.ckBags.bada = 0;
+    } else {
+      state.ckPax = ['haneul', 'bada'];
+      state.ckScan2 = { step: 'place', tries: 0 };
+    }
+    render();
+  },
+  'ck-info-no': () => toast(T('정보가 틀리면 이 기계로는 고칠 수 없어요. 항공사 카운터에 가서 고쳐요')),
+  'ck-miles': id => {
+    if (id === 'skip') { goNext(); return; }
+    toast(T('연습에서는 건너뛰어요. 실제로는 회원 카드나 번호를 넣어요'));
+  },
+  'ck-seat-tab': p => { state.ckSeatTab = p; render(); },
+  'ck-pass-big': id => openSheet({ type: 'ckPassBig', id }),
+  'ck-seat': id => {
+    const sp = ckSpecial(seatRow(id));
+    const mine = state.ckSeats[state.ckSeatTab] === id;
+    if (mine) return;
+    if (ckMate(state.ckSeatTab, id)) { toast(T('함께 가는 분이 고른 자리예요')); return; }
+    if (ckTaken(id)) { toast(T('이미 팔린 자리예요. 다른 빈자리를 골라 보세요')); return; }
+    if (sp === 'exit') { toast(T('비상구 자리는 비상시 승무원을 도울 수 있는 분만 앉을 수 있어서 카운터에서 정해요')); return; }
+    if (sp === 'extra') { toast(T('앞쪽 추가 요금 자리는 이 기계에서 고를 수 없어요')); return; }
+    state.ckSeats[state.ckSeatTab] = id;
+    render();
+  },
+  'ck-danger-ok': () => { state.ckDangerOk = !state.ckDangerOk; render(); },
+  'ck-danger-next': () => {
+    if (!state.ckDangerOk) { toast(T("물건을 보고 '위 내용을 확인했어요'를 먼저 눌러 주세요")); return; }
+    goNext();
+  },
+  'ck-bag-inc': id => {
+    if (state.ckBags[id] + 1 > CHECKIN.allow.count) {
+      toast(T('무료보다 많아요. 추가 요금이 있는 짐은 짐 부치는 기계에서 낼 수 없어서 항공사 카운터로 가야 해요'));
+      return;
+    }
+    state.ckBags[id] += 1;
+    render();
+  },
+  'ck-bag-dec': id => { state.ckBags[id] = Math.max(0, state.ckBags[id] - 1); render(); },
+  'ck-bags-next': () => {
+    // '이전'으로 돌아와 사람이나 짐 수를 바꿔도 매번 새로 만듦
+    state.bdQueue = state.ckPax.flatMap(p => Array(state.ckBags[p]).fill(p));
+    state.bdIdx = 0;
+    state.bdSent = 0;
+    Object.assign(state, bdBagState());
+    goNext();
+  },
+  'ck-print': () => {
+    state.ckPrint = 'printing';
+    goNext();
+    payTimer = setTimeout(() => { state.ckPrint = 'done'; once.printAnim = true; render(); }, 1600);
+  },
+  // 짐 부치는 기계
+  'bd-scan': key => {
+    if (state[key] !== 'place') return;
+    state[key] = 'reading';
+    once.placeAnim = true;
+    render();
+    stepTimer = setTimeout(() => { state[key] = 'done'; render(); }, 1100);
+  },
+  'bd-check': id => {
+    if (id === 'yes') { state.bdAsk = 'takeout'; render(); return; }
+    goNext();
+  },
+  'bd-takeout': () => {
+    if (bdBatteryIn()) state.bdBattery = true;
+    state.bdAsk = 'ask';
+    render();
+  },
+  'bd-put': () => {
+    if (state.bdPut !== 'place') return;
+    state.bdPut = 'weighing';
+    once.placeAnim = true;
+    render();
+    stepTimer = setTimeout(() => { state.bdPut = bdWeight() > CHECKIN.allow.kg ? 'heavy' : 'ok'; render(); }, 1200);
+  },
+  'bd-lighten': () => { state.bdPut = 'lighten'; render(); },
+  'bd-out': id => {
+    if (state.bdOut.includes(id)) return;
+    state.bdOut.push(id);
+    if (bdWeight() <= CHECKIN.allow.kg) { state.bdPut = 'ok'; state.bdLight = true; }
+    render();
+  },
+  'bd-counter': () => {
+    state.ckCounter = true;
+    toast(T('무게가 넘는 짐은 항공사 카운터에서 부쳐요'));
+    go('ckDone');
+  },
+  'bd-tag': () => { if (state.bdTagStep < 3) { state.bdTagStep += 1; render(); } },
+  'bd-send': () => {
+    if (state.bdBelt !== 'ready') return;
+    state.bdBelt = 'moving';
+    render();
+    payTimer = setTimeout(() => {
+      state.bdBelt = 'done';
+      state.bdWeights[state.bdIdx] = bdWeight();
+      state.bdSent += 1;
+      once.printAnim = true;
+      goNext();
+    }, 1800);
+  },
+  'bd-next-bag': () => {
+    if (state.bdIdx >= state.bdQueue.length - 1) return;
+    state.bdIdx += 1;
+    Object.assign(state, bdBagState());
+    // 보낸 짐의 화면으로는 '이전'으로 돌아가지 않게 함
+    tableGo('bdStart', state.history.filter(x => !x.startsWith('bd')));
+  },
   restart: () => restartPractice(),
   'mission-retry': () => restartPractice(),
   'mission-list': () => leavePractice('missions'),
@@ -11360,7 +13656,7 @@ function browserLang() {
   return 'ko';
 }
 
-const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
+const SITE_DESC = '카페·햄버거·식당 주문, 병원 접수·수납·증명서 발급, 공항버스 승차권, 공항 체크인·짐 부치기, 지하철 교통카드, 기차표, 주민등록등본 발급 키오스크를 실제와 비슷한 화면으로 미리 연습해 보세요. 한국어, English, 日本語, 简体中文, 繁體中文을 지원하고, 회원가입 없이 바로 시작해요. 실제로 결제되지 않아요.';
 // 문의하기: 한국어는 네이버 블로그 문의 글(댓글), 다른 언어는 GitHub 문의 게시판
 const CONTACT = { ko: 'https://blog.naver.com/goooomji/224492974990', other: 'https://github.com/gusnahs/kiosk-practice/issues' };
 // 검색용 대표 주소(canonical). index.html·?lang=ko·?practice= 같은 주소도 고른 언어의 첫 화면 주소 하나로 모음
